@@ -520,45 +520,21 @@ textarea {
 /* ---------- Footer ---------- */
 .site-footer {
   position: relative;
-  background:
-    radial-gradient(
-      900px 320px at 85% 0%,
-      rgba(0, 154, 255, 0.12),
-      transparent 70%
-    ),
-    linear-gradient(180deg, #1b1d21 0%, #111214 100%);
+  background: #1b1d21;
   color: #aab0b8;
   padding: 68px 0 24px;
   font-size: 0.95rem;
 }
-/* upar brand-blue gradient line */
-.site-footer::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--deep),
-    var(--blue-solid) 50%,
-    var(--accent)
-  );
-}
 .site-footer a {
   color: #aab0b8;
   text-decoration: none;
-  transition:
-    color 0.2s,
-    transform 0.2s;
+  transition: color 0.2s;
 }
 .site-footer a:hover {
-  color: var(--accent);
+  color: #fff;
 }
 .site-footer ul a {
   display: inline-block;
-}
-.site-footer ul a:hover {
-  transform: translateX(4px);
 }
 .site-footer h4 {
   position: relative;
@@ -567,18 +543,7 @@ textarea {
   font-size: 0.85rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin: 0 0 22px;
-  padding-bottom: 12px;
-}
-.site-footer h4::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 28px;
-  height: 2px;
-  background: var(--blue-solid);
-  border-radius: 2px;
+  margin: 0 0 18px;
 }
 .site-footer .grid {
   grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
@@ -595,7 +560,7 @@ textarea {
   line-height: 1.7;
 }
 .footer-logo {
-  height: 44px;
+  height: 72px;
   width: auto;
   margin-bottom: 16px;
   filter: brightness(0) invert(1);
@@ -614,6 +579,9 @@ textarea {
   }
 }
 @media (max-width: 600px) {
+  .footer-logo {
+    height: 56px;
+  }
   .site-footer {
     padding-top: 52px;
   }
@@ -624,9 +592,6 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .site-footer a {
     transition: none;
-  }
-  .site-footer ul a:hover {
-    transform: none;
   }
 }
 #top {
