@@ -595,16 +595,7 @@ textarea {
   }
 }
 #top {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  display: none;
-  background: var(--navy);
-  color: #fff;
-  border: 0;
-  padding: 10px 14px;
-  cursor: pointer;
-  border-radius: 3px;
+  display: none !important;
 }
 
 /* ---------- Hero 2 ---------- */
