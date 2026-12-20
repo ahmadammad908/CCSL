@@ -1,0 +1,973 @@
+/* =========================================================
+   CCSL – style.css
+   Theme: charcoal + grey, brand blue #009AFFCC, navy #013352
+   ========================================================= */
+:root {
+  --white: #fff;
+  --bg: #f4f5f6;
+  --navy: #1b1d21; /* charcoal */
+  --deep: #013352; /* deep navy */
+  --blue: #009affcc; /* brand color (80% opacity) */
+  --blue-solid: #009aff; /* same color, fully solid */
+  --blue-hover: #0083db; /* hover */
+  --blue-text: #0079cc; /* text/links on white (readable) */
+  --accent: #7fd0ff; /* light accent for dark sections */
+  --slate: #6b7078; /* grey */
+  --border: #e3e5e8;
+  --max: 1200px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: "Titillium Web", system-ui, sans-serif;
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.6;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: var(--blue-text);
+}
+:focus-visible {
+  outline: 2px solid var(--blue-solid);
+  outline-offset: 2px;
+}
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+h1 {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 16px;
+  letter-spacing: 0;
+}
+h2 {
+  font-size: 1.5rem;
+  margin: 0 0 12px;
+  letter-spacing: 0;
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+  font-family: "Titillium Web", sans-serif;
+}
+h1,
+h2,
+.logo {
+  font-family: Orbitron, "Titillium Web", sans-serif;
+}
+p {
+  margin: 0 0 14px;
+}
+.muted {
+  color: var(--slate);
+}
+section {
+  padding: 64px 0;
+}
+.alt {
+  background: var(--bg);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 3px;
+  text-decoration: none;
+  border: 1px solid var(--blue-solid);
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--blue-text);
+}
+.btn:hover {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+  color: #fff;
+}
+.btn.light {
+  color: #fff;
+  border-color: #fff;
+}
+.btn.light:hover {
+  background: #fff;
+  color: var(--navy);
+}
+.nav-btn,
+.dropdown a,
+.btn {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 106px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 800;
+  flex: none;
+}
+.logo img {
+  height: 90px;
+  width: auto;
+  display: block;
+}
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  background: var(--navy);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  border-radius: 3px;
+}
+.nav-list {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-item {
+  position: relative;
+}
+.nav-btn {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--navy);
+}
+.nav-btn::after {
+  content: "\25BE";
+  margin-left: 6px;
+  font-size: 0.7rem;
+  color: var(--slate);
+}
+.dropdown {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 260px;
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(27, 29, 33, 0.1);
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+.nav-item.open .dropdown {
+  display: block;
+}
+.dropdown a {
+  display: block;
+  padding: 9px 18px;
+  color: var(--navy);
+  text-decoration: none;
+}
+.dropdown a:hover {
+  background: var(--bg);
+}
+/* Align nav links and CTA with the lower part of the logo (desktop) */
+.nav-list,
+.header-cta {
+  position: relative;
+  top: 8px;
+}
+/* Desktop: nav links thora right side par (kam/zyada karne ke liye 40px badlo) */
+@media (min-width: 1100px) {
+  .nav-list {
+    left: 40px;
+  }
+}
+
+/* Hamburger */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 3px;
+}
+.burger {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 16px;
+}
+.burger i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition:
+    transform 0.2s,
+    opacity 0.2s,
+    top 0.2s;
+}
+.burger i:nth-child(1) {
+  top: 0;
+}
+.burger i:nth-child(2) {
+  top: 7px;
+}
+.burger i:nth-child(3) {
+  top: 14px;
+}
+.menu-toggle[aria-expanded="true"] .burger i:nth-child(1) {
+  top: 7px;
+  transform: rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .burger i:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle[aria-expanded="true"] .burger i:nth-child(3) {
+  top: 7px;
+  transform: rotate(-45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .burger i {
+    transition: none;
+  }
+}
+
+/* ---------- Hero (legacy) ---------- */
+.hero {
+  background: var(--bg);
+  padding: 72px 0;
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero .actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* ---------- Placeholders / Cards / Grid ---------- */
+.img-ph {
+  background: #eceef0;
+  border: 1px dashed #b9bec5;
+  color: var(--slate);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+  min-height: 260px;
+  font-size: 0.9rem;
+}
+.grid {
+  display: grid;
+  gap: 20px;
+}
+.g4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.g2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.card {
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 22px;
+  border-radius: 3px;
+  display: block;
+}
+.card .img-ph {
+  min-height: 130px;
+  margin-bottom: 14px;
+}
+.steps {
+  counter-reset: s;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.steps li {
+  counter-increment: s;
+  border-top: 3px solid var(--blue-solid);
+  padding-top: 12px;
+}
+.steps li::before {
+  content: counter(s) ".";
+  font-weight: 800;
+  color: var(--blue-text);
+}
+.note {
+  border-left: 4px solid var(--blue-solid);
+  background: var(--bg);
+  padding: 14px 18px;
+  font-size: 0.92rem;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+}
+th,
+td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--bg);
+  width: 32%;
+}
+.tag {
+  display: inline-block;
+  background: #fff;
+  border: 1px dashed var(--slate);
+  color: var(--slate);
+  padding: 1px 8px;
+  font-size: 0.82rem;
+  border-radius: 2px;
+}
+
+/* ---------- Tabs / Accordion / Gallery ---------- */
+.tabs [role="tablist"] {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.tabs [role="tab"] {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--slate);
+}
+.tabs [aria-selected="true"] {
+  color: var(--navy);
+  border-color: var(--blue-solid);
+}
+.tabs [role="tabpanel"] {
+  padding: 20px 0;
+}
+.acc {
+  border-bottom: 1px solid var(--border);
+}
+.acc button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  padding: 16px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  color: var(--navy);
+}
+.acc button::after {
+  content: "+";
+  color: var(--blue-text);
+}
+.acc button[aria-expanded="true"]::after {
+  content: "\2212";
+}
+.gallery {
+  display: grid;
+  gap: 10px;
+}
+.thumbs {
+  display: flex;
+  gap: 8px;
+}
+.thumbs button {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 0;
+  cursor: pointer;
+}
+.thumbs button[aria-current="true"] {
+  border-color: var(--blue-solid);
+}
+.thumbs .img-ph {
+  min-height: 60px;
+  padding: 4px;
+  font-size: 0.75rem;
+  border: 0;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.crumbs {
+  font-size: 0.88rem;
+  color: var(--slate);
+  padding-top: 18px;
+}
+
+/* ---------- Forms ---------- */
+form {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+}
+.full {
+  grid-column: 1/-1;
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #c9ced5;
+  border-radius: 3px;
+  width: 100%;
+}
+.touched:invalid {
+  border-color: #b3261e;
+}
+.err {
+  color: #b3261e;
+  font-size: 0.82rem;
+  font-weight: 500;
+  min-height: 1em;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: #c9ccd1;
+  padding: 48px 0 24px;
+  font-size: 0.92rem;
+}
+.site-footer a {
+  color: #c9ccd1;
+}
+.site-footer a:hover {
+  color: var(--accent);
+}
+.site-footer h4 {
+  color: #fff;
+  margin: 0 0 10px;
+}
+.site-footer .grid {
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+}
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.footer-logo {
+  height: 44px;
+  width: auto;
+  margin-bottom: 12px;
+  filter: brightness(0) invert(1);
+}
+.legal {
+  border-top: 1px solid #34383f;
+  margin-top: 28px;
+  padding-top: 16px;
+  font-size: 0.82rem;
+}
+#top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: none;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+/* ---------- Hero 2 ---------- */
+.hero2 {
+  background: #fff;
+  padding: 56px 0 48px;
+  overflow: visible;
+}
+.hero2 .wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.hero2-text {
+  padding: 40px 0 120px;
+}
+/* hero title: desktop + mobile dono par thora bada */
+.hero2 h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.15;
+}
+.hero2 .actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* ---------- Hero art: image slider (JS-driven, js/slider.js) ---------- */
+.hero2-art {
+  position: relative;
+  min-height: 440px;
+}
+/* .shape product page (.pdp .stage) ke liye rakha hai */
+.shape {
+  position: absolute;
+  inset: 0;
+}
+.hero2-img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.hero2-img .slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: translate3d(120px, 0, 0);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 0.8, 0.3, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+/* pehli image JS ke bina bhi dikhe */
+.hero2-img .slide:first-child {
+  opacity: 1;
+  transform: none;
+}
+.hero2-img .slide.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  z-index: 2;
+}
+.hero2-img .slide.is-prev {
+  opacity: 0;
+  transform: translate3d(-120px, 0, 0);
+}
+/* JS chalne par (is-active kisi aur par ho) pehli image ka default hata do */
+.hero2-img:has(.slide.is-active) .slide:first-child:not(.is-active):not(.is-prev) {
+  opacity: 0;
+  transform: translate3d(120px, 0, 0);
+}
+/* reduced motion: slide ki jagah sirf fade, slideshow phir bhi chalta hai */
+@media (prefers-reduced-motion: reduce) {
+  .hero2-img .slide,
+  .hero2-img .slide.is-active,
+  .hero2-img .slide.is-prev {
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+}
+
+/* ---------- Promo cards: brand blue #009AFFCC ---------- */
+.promo-row {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: -20px; /* desktop: aur neeche chahiye to 0 ya 16px karo */
+  position: relative;
+  z-index: 3;
+}
+.promo {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--blue);
+  color: #fff;
+  padding: 22px 26px 22px 10px; /* left padding kam: image left ke paas */
+  min-height: 168px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(0, 122, 204, 0.3);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.promo:hover {
+  background: var(--blue-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0, 122, 204, 0.4);
+}
+.promo h3 {
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 0 0 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.promo p {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: #fff;
+  opacity: 0.95;
+}
+.promo .more,
+.more {
+  font-weight: 700;
+  color: #fff;
+}
+.promo .img-ph {
+  min-height: 130px;
+  width: 170px;
+  flex: none;
+  align-self: stretch;
+  padding: 0;
+  font-size: 0.72rem;
+  background: none; /* transparent */
+  border: 0;
+  color: #fff;
+}
+.promo .img-ph img {
+  width: 100%;
+  height: 100%;
+  max-height: 125px;
+  object-fit: contain;
+  object-position: left center; /* image left side par */
+  display: block;
+}
+/* NVIDIA logo: top-right corner, chota, white pill ke saath */
+.promo-brand {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  height: 22px;
+  width: auto;
+  display: block;
+  background: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  box-sizing: content-box;
+}
+.promo-art {
+  width: 132px;
+  height: 132px;
+  flex: none;
+  padding: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #0b0f14;
+}
+.promo-art .art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.promo-badge {
+  flex: none;
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid #d3d6da;
+  padding: 10px 12px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  border-radius: 2px;
+}
+.promo-badge small {
+  display: block;
+  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--slate);
+}
+.promo-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo {
+    transition: none;
+  }
+  .promo:hover {
+    transform: none;
+  }
+}
+@media (max-width: 1000px) {
+  .hero2 .wrap {
+    grid-template-columns: 1fr;
+  }
+  .hero2 {
+    padding-bottom: 40px;
+  }
+  .hero2-text {
+    padding-bottom: 24px;
+  }
+  .hero2-art {
+    min-height: 320px;
+  }
+  .promo-row {
+    grid-template-columns: 1fr;
+    margin-top: 0; /* mobile/tablet: aur neeche chahiye to 16px karo */
+  }
+  /* dono hero buttons ka size bilkul same (tablet: ek row, barabar width) */
+  .hero2 .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .hero2 .actions .btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (max-width: 600px) {
+  /* Mobile promo: [product image | NVIDIA badge | title + Learn more] ek row mein */
+  .promo-row {
+    gap: 10px;
+  }
+  .promo {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px 0 0;
+    min-height: 130px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .promo .img-ph,
+  .promo > img:not(.promo-brand) {
+    order: 1;
+    flex: none;
+    align-self: stretch;
+    width: 104px;
+    min-height: 130px;
+    padding: 4px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    object-fit: contain;
+  }
+  .promo .img-ph {
+    padding-left: 0;
+  }
+  .promo .img-ph img {
+    max-height: none;
+  }
+  /* NVIDIA logo: chota, card ke bottom-right mein */
+  .promo-brand {
+    position: absolute;
+    top: auto;
+    bottom: 10px;
+    right: 12px;
+    width: 38px;
+    height: auto;
+    margin: 0;
+    padding: 2px 4px;
+    box-sizing: border-box;
+  }
+  .promo > div:last-child {
+    order: 3;
+    flex: 1;
+    min-width: 0;
+  }
+  .promo h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  .promo p {
+    display: none;
+  }
+  .promo .more {
+    font-size: 1rem;
+  }
+  .promo-art {
+    width: 96px;
+    height: 96px;
+  }
+  /* mobile: dono buttons upar neeche, full width, same height */
+  .hero2 .actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Product page (dark section) ---------- */
+.pdp {
+  background: var(--navy);
+  color: #fff;
+  padding: 56px 0;
+  overflow: hidden;
+}
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: center;
+}
+.pdp h1 {
+  color: #fff;
+}
+.pdp .tag {
+  background: transparent;
+  color: #d4d7db;
+  border-color: #8a9099;
+}
+.pdp .muted {
+  color: #a3a8af;
+}
+.pdp .cap {
+  margin: 10px 0 6px;
+  color: #d4d7db;
+}
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips li {
+  border: 1px solid #4a4f57;
+  padding: 4px 12px;
+  border-radius: 2px;
+  font-size: 0.88rem;
+  background: #262a30;
+}
+.acts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.pdp .stage {
+  position: relative;
+  aspect-ratio: 400/260;
+  background: #2b3037;
+  clip-path: polygon(4% 0, 100% 6%, 96% 100%, 0 94%);
+}
+.pdp .stage .s1 {
+  background: #3a414a;
+  inset: 0 0 40% 20%;
+  clip-path: polygon(18% 0, 100% 8%, 86% 100%, 0 92%);
+}
+.pdp .stage .s2 {
+  background: #1b1e23;
+  inset: 40% 0 0 0;
+  clip-path: polygon(0 18%, 100% 0, 92% 100%, 10% 100%);
+}
+.pdp .main-img {
+  position: absolute;
+  inset: 8% 8%;
+  display: grid;
+  place-items: center;
+}
+.pdp .main-img .v {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.4));
+}
+.pdp .thumbs button {
+  padding: 8px;
+  color: #fff;
+  background: #262a30;
+  border-color: #454a52;
+  font: inherit;
+  font-weight: 600;
+}
+.pdp .thumbs button[aria-current="true"] {
+  border-color: var(--accent);
+  background: #2f343b;
+}
+@media (max-width: 1000px) {
+  .pdp-grid {
+    grid-template-columns: 1fr;
+  }
+}
