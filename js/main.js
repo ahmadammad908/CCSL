@@ -2,22 +2,25 @@ document.addEventListener("DOMContentLoaded", function () {
   var $ = function (s, c) {
     return Array.prototype.slice.call((c || document).querySelectorAll(s));
   };
+  var cfg = window.CCSL || {};
+
+  /* ---------- Navigation ---------- */
   var toggle = document.querySelector(".menu-toggle"),
     nav = document.getElementById("nav");
-  if (toggle)
+  if (toggle && nav)
     toggle.addEventListener("click", function () {
       var o = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", o);
     });
   function closeAll(except) {
     $(".nav-item").forEach(function (i) {
+      var b = i.querySelector(".nav-btn");
       if (i !== except) {
         i.classList.remove("open");
-        i.querySelector(".nav-btn").setAttribute("aria-expanded", "false");
+        if (b) b.setAttribute("aria-expanded", "false");
       }
     });
   }
-  // Desktop = hamburger button chhupa hua hai aur device mein mouse hover hai
   function isDesktopHover() {
     var hamburgerHidden =
       !toggle || window.getComputedStyle(toggle).display === "none";
@@ -28,8 +31,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   $(".nav-item").forEach(function (item) {
     var b = item.querySelector(".nav-btn");
+    if (!b) return; // bina dropdown wale item par error nahi
     var closeTimer = null;
-    // Hover par menu open (desktop), mouse hatne par thori der baad band
     item.addEventListener("mouseenter", function () {
       if (!isDesktopHover()) return;
       clearTimeout(closeTimer);
@@ -46,7 +49,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     b.addEventListener("click", function (e) {
       e.stopPropagation();
-      // desktop par hover se already open hai, click se band na ho
       var o = isDesktopHover() ? true : !item.classList.contains("open");
       closeAll(item);
       item.classList.toggle("open", o);
@@ -63,21 +65,38 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("click", function () {
     closeAll();
   });
-  $(".acc button").forEach(function (b) {
+
+  /* ---------- Accordion (aria-controls + JS ke baghair content nazar aata hai) ---------- */
+  $(".acc").forEach(function (acc, n) {
+    var b = acc.querySelector("button"),
+      p = acc.querySelector(".panel");
+    if (!b || !p) return;
+    p.id = p.id || "acc-panel-" + n;
+    b.setAttribute("aria-controls", p.id);
+    p.hidden = b.getAttribute("aria-expanded") !== "true";
     b.addEventListener("click", function () {
       var o = b.getAttribute("aria-expanded") === "true";
       b.setAttribute("aria-expanded", !o);
-      b.nextElementSibling.hidden = o;
+      p.hidden = o;
     });
   });
-  $(".tabs").forEach(function (t) {
+
+  /* ---------- Tabs (aria-controls ke saath) ---------- */
+  $(".tabs").forEach(function (t, n) {
     var tabs = $("[role=tab]", t),
       panels = $("[role=tabpanel]", t);
+    tabs.forEach(function (x, j) {
+      if (!panels[j]) return;
+      panels[j].id = panels[j].id || "tabpanel-" + n + "-" + j;
+      x.id = x.id || "tab-" + n + "-" + j;
+      x.setAttribute("aria-controls", panels[j].id);
+      panels[j].setAttribute("aria-labelledby", x.id);
+    });
     function sel(i) {
       tabs.forEach(function (x, j) {
         x.setAttribute("aria-selected", i === j);
         x.tabIndex = i === j ? 0 : -1;
-        panels[j].hidden = i !== j;
+        if (panels[j]) panels[j].hidden = i !== j;
       });
     }
     tabs.forEach(function (x, i) {
@@ -85,48 +104,33 @@ document.addEventListener("DOMContentLoaded", function () {
         sel(i);
       });
       x.addEventListener("keydown", function (e) {
-        var n =
+        var k =
           e.key === "ArrowRight"
             ? (i + 1) % tabs.length
             : e.key === "ArrowLeft"
               ? (i + tabs.length - 1) % tabs.length
               : -1;
-        if (n > -1) {
-          sel(n);
-          tabs[n].focus();
+        if (k > -1) {
+          sel(k);
+          tabs[k].focus();
         }
       });
     });
     sel(0);
   });
-  $(".gallery").forEach(function (g) {
-    var main = g.querySelector(".main-img");
-    $(".thumbs button", g).forEach(function (b) {
-      b.addEventListener("click", function () {
-        main.textContent = b.dataset.label;
-        $(".thumbs button", g).forEach(function (x) {
-          x.removeAttribute("aria-current");
-        });
-        b.setAttribute("aria-current", "true");
-      });
-    });
-  });
 
-  /* ---------- Hero image slider ----------
-     JS-driven, so it keeps working even when the OS "reduce motion"
-     setting is on (CSS then uses a plain fade instead of a slide). */
+  /* ---------- Hero image slider (design ke mutabiq jaisa tha waisa hi) ---------- */
   $(".hero2-img.slider").forEach(function (slider) {
     var slides = $(".slide", slider);
     if (!slides.length) return;
     slides[0].classList.add("is-active");
     if (slides.length < 2) return;
-    // sab images pehle se load + decode karo, taake change karte waqt delay na ho
     slides.forEach(function (img) {
       img.loading = "eager";
       img.decoding = "async";
       if (img.decode) img.decode().catch(function () {});
     });
-    var INTERVAL = 2500; // ms per image
+    var INTERVAL = 2500;
     var current = 0,
       timer = null;
     function show(next) {
@@ -155,35 +159,76 @@ document.addEventListener("DOMContentLoaded", function () {
     start();
   });
 
-  var top = document.getElementById("top");
-  if (top) {
-    window.addEventListener("scroll", function () {
-      top.style.display = window.scrollY > 600 ? "block" : "none";
-    });
-    top.addEventListener("click", function () {
-      window.scrollTo({ top: 0 });
-    });
-  }
+  /* ---------- Inquiry forms: ab asal mein submit hote hain ---------- */
   $("form[data-inquiry]").forEach(function (f) {
     var st = f.querySelector(".form-status");
+    var btn = f.querySelector("button[type=submit]");
+
+    // spam trap: insaan ko nazar nahi aata, bots bhar dete hain
+    var hp = document.createElement("input");
+    hp.type = "text";
+    hp.name = "website";
+    hp.tabIndex = -1;
+    hp.autocomplete = "off";
+    hp.setAttribute("aria-hidden", "true");
+    hp.style.cssText =
+      "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    f.appendChild(hp);
+
+    function say(msg, ok) {
+      st.textContent = msg;
+      st.style.color = ok ? "#14243A" : "#b3261e";
+    }
+
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var ok = true;
       $("input,textarea", f).forEach(function (el) {
+        if (el === hp) return;
         el.classList.add("touched");
         var err = el.parentNode.querySelector(".err");
         var v = el.checkValidity();
         if (err) err.textContent = v ? "" : el.validationMessage;
         if (!v) ok = false;
       });
-      if (!ok) {
-        st.textContent = "Please correct the highlighted fields.";
-        st.style.color = "#b3261e";
-        return;
-      }
-      st.style.color = "#14243A";
-      st.textContent =
-        "Validation passed. Submission is not connected: an approved backend or form service must be configured before this form sends anything.";
+      if (!ok) return say("Please correct the highlighted fields.", false);
+
+      if (hp.value) return say("Thank you. Your requirement has been submitted.", true); // bot: chupke se ignore
+
+      if (!cfg.formEndpoint)
+        return say(
+          "Online submission is temporarily unavailable. Please try again later.",
+          false,
+        );
+
+      var data = new FormData(f);
+      data.append("page", location.pathname + location.search);
+      data.append("_subject", "CCSL procurement inquiry");
+      if (btn) btn.disabled = true;
+      say("Sending...", true);
+
+      fetch(cfg.formEndpoint, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          f.reset();
+          $("input,textarea", f).forEach(function (el) {
+            el.classList.remove("touched");
+          });
+          say("Thank you. Your requirement has been submitted.", true);
+        })
+        .catch(function () {
+          say(
+            "We could not send your requirement. Please try again later.",
+            false,
+          );
+        })
+        .then(function () {
+          if (btn) btn.disabled = false;
+        });
     });
   });
 });
