@@ -176,11 +176,26 @@ section {
   cursor: pointer;
   color: var(--navy);
 }
-.nav-btn::after {
+.nav-btn::after,
+.nav-item:has(.dropdown) > a::after {
   content: "\25BE";
+  display: inline-block;
   margin-left: 6px;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1;
   color: var(--slate);
+  transition: transform 0.2s;
+}
+/* menu open hone par arrow ulta */
+.nav-item.open > .nav-btn::after,
+.nav-item.open:has(.dropdown) > a::after {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-btn::after,
+  .nav-item:has(.dropdown) > a::after {
+    transition: none;
+  }
 }
 .dropdown {
   display: none;

@@ -17,11 +17,37 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+  // Desktop = hamburger button chhupa hua hai aur device mein mouse hover hai
+  function isDesktopHover() {
+    var hamburgerHidden =
+      !toggle || window.getComputedStyle(toggle).display === "none";
+    return (
+      hamburgerHidden &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    );
+  }
   $(".nav-item").forEach(function (item) {
     var b = item.querySelector(".nav-btn");
+    var closeTimer = null;
+    // Hover par menu open (desktop), mouse hatne par thori der baad band
+    item.addEventListener("mouseenter", function () {
+      if (!isDesktopHover()) return;
+      clearTimeout(closeTimer);
+      closeAll(item);
+      item.classList.add("open");
+      b.setAttribute("aria-expanded", "true");
+    });
+    item.addEventListener("mouseleave", function () {
+      if (!isDesktopHover()) return;
+      closeTimer = setTimeout(function () {
+        item.classList.remove("open");
+        b.setAttribute("aria-expanded", "false");
+      }, 150);
+    });
     b.addEventListener("click", function (e) {
       e.stopPropagation();
-      var o = !item.classList.contains("open");
+      // desktop par hover se already open hai, click se band na ho
+      var o = isDesktopHover() ? true : !item.classList.contains("open");
       closeAll(item);
       item.classList.toggle("open", o);
       b.setAttribute("aria-expanded", o);
