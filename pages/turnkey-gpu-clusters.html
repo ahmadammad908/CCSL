@@ -1,33 +1,143 @@
-<!DOCTYPE html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Turnkey GPU Clusters | CCSL</title><meta name="description" content="How CCSL evaluates multi-node and rack-scale GPU cluster procurement requirements: compute, networking, storage, cooling, validation and deployment."><link rel="canonical" href="https://central-computers.com/pages/turnkey-gpu-clusters.html">
-<meta property="og:title" content="Turnkey GPU Clusters | CCSL"><meta property="og:description" content="How CCSL evaluates multi-node and rack-scale GPU cluster procurement requirements: compute, networking, storage, cooling, validation and deployment."><meta property="og:type" content="website"><meta property="og:url" content="https://central-computers.com/pages/turnkey-gpu-clusters.html">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css"></head><body><div id="site-header"></div><main>
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Turnkey GPU Clusters | CCSL</title>
+<meta name="description" content="How CCSL evaluates multi-node and rack-scale GPU cluster procurement requirements: compute, networking, storage, cooling, validation and deployment." />
+<link rel="canonical" href="https://central-computers.com/pages/turnkey-gpu-clusters.html" />
+<meta property="og:title" content="Turnkey GPU Clusters | CCSL" />
+<meta property="og:description" content="How CCSL evaluates multi-node and rack-scale GPU cluster procurement requirements: compute, networking, storage, cooling, validation and deployment." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://central-computers.com/pages/turnkey-gpu-clusters.html" />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+<div id="site-header"></div>
+<main>
 <div class="wrap crumbs"><a href="../index.html">Home</a> / Solutions / Turnkey GPU Clusters</div>
-<section><div class="wrap"><h1>Turnkey GPU clusters</h1><p class="muted" style="max-width:70ch">Multi-node and rack-scale GPU infrastructure procurement, evaluated against your workload, site and timeline.</p>
-<p class="note">This page is a framework for evaluating requirements. It does not describe confirmed stock, delivered projects or CCSL service commitments.</p></div></section>
-<section class="alt"><div class="wrap"><h2>Illustrative cluster sizes</h2><p class="muted">Illustrative examples only, not confirmed stock or previous projects.</p>
-<div class="grid g4"><div class="card"><h3>8 nodes</h3><p class="muted">Single-rack scale</p></div><div class="card"><h3>32 nodes</h3><p class="muted">Multi-rack scale</p></div><div class="card"><h3>64 nodes</h3><p class="muted">Large deployment</p></div><div class="card" id="large-scale"><h3>128+ nodes</h3><p class="muted">Large-scale infrastructure</p></div></div></div></section>
-<section><div class="wrap"><h2>Evaluation areas</h2>
-<div class="acc"><button aria-expanded="false">Overview</button><div class="panel" hidden><p>Summary of the requirement: workload type, target scale, deployment site and timeline. Copy pending client approval.</p></div></div>
-<div class="acc"><button aria-expanded="false">Infrastructure architecture</button><div class="panel" hidden><p>Node count, rack layout and fabric topology are defined during requirements assessment. Copy pending approval.</p></div></div>
-<div class="acc"><button aria-expanded="false">Compute</button><div class="panel" hidden><p>GPU platform (Rubin, Blackwell or Hopper), CPU and system memory per node. Availability is confirmed per inquiry.</p></div></div>
-<div id="networking"><div class="acc"><button aria-expanded="false">Networking</button><div class="panel" hidden><p>Compute fabric, storage fabric and management network requirements. Specific products pending approval.</p></div></div></div>
-<div class="acc"><button aria-expanded="false">Storage</button><div class="panel" hidden><p>Capacity, throughput and data-protection requirements for training and inference workloads.</p></div></div>
-<div class="acc"><button aria-expanded="false">Cooling</button><div class="panel" hidden><p>Air-cooled and liquid-cooled options, and facility readiness at the deployment site.</p></div></div>
-<div class="acc"><button aria-expanded="false">Software and cluster management</button><div class="panel" hidden><p>Operating system, drivers, scheduler and monitoring requirements. CCSL service scope to be confirmed by client.</p></div></div>
-<div class="acc"><button aria-expanded="false">Equipment integration, validation and testing</button><div class="panel" hidden><p>Manufacturer validation where applicable. Testing scope is defined per project.</p></div></div>
-<div class="acc"><button aria-expanded="false">Deployment models and delivery</button><div class="panel" hidden><p>Delivery and support arrangements are confirmed per order. No standard commitments are published.</p></div></div>
-<div class="acc"><button aria-expanded="false">Procurement process</button><div class="panel" hidden><p>Requirements assessment, configuration and commercial review, compliance, sourcing and allocation, validation, delivery.</p></div></div>
-</div></section>
-<section class="alt"><div class="wrap split"><div><h2>Submit a procurement requirement</h2></div><div><form data-inquiry novalidate aria-label="Procurement inquiry">
-<label>Name<input name="name" required autocomplete="name"><span class="err"></span></label>
-<label>Company<input name="company" required autocomplete="organization"><span class="err"></span></label>
-<label>Business email<input type="email" name="email" required autocomplete="email"><span class="err"></span></label>
-<label>Quantity<input name="qty" inputmode="numeric" required><span class="err"></span></label>
-<label class="full">Product or infrastructure requirement<input name="req" required><span class="err"></span></label>
-<label>Deployment country or location<input name="loc" required><span class="err"></span></label>
-<label>Required delivery timeframe<input name="time" required><span class="err"></span></label>
+
+<!-- Hero -->
+<section>
+<div class="wrap">
+<h1>Turnkey GPU clusters</h1>
+<p class="muted" style="max-width:75ch">Multi-node and rack-scale GPU infrastructure procurement, evaluated against your workload, site and timeline.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+<a class="btn" href="#requirement">Submit requirement</a><a class="btn ghost" href="#deployment-models">Explore deployment models</a>
+</div>
+<figure style="margin:32px 0 0"><img src="../images/branding/cluster.png" alt="Illustrative interconnected GPU server racks" style="display:block;width:100%;height:auto;border-radius:3px" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+</div>
+</section>
+
+<!-- Overview -->
+<section class="alt">
+<div class="wrap">
+<h2>Overview</h2>
+<p style="max-width:75ch">A GPU cluster is more than a number of servers. GPU server nodes, interconnect fabric, storage, cooling, power, software and management tooling must be matched to one another and to the facility that will host them. Procurement therefore starts with the requirement: the workload, the target scale, the deployment site and the delivery timeframe.</p>
+<p style="max-width:75ch">CCSL supports organizations through this evaluation and through the procurement stages that follow, from configuration and compliance to allocation and delivery coordination.</p>
+<div class="grid g3" style="margin-top:20px">
+<div class="card"><h3>Scope</h3><p class="muted">Multi-node and rack-scale requirements, from a small cluster to very large deployments.</p></div>
+<div class="card"><h3>Validation</h3><p class="muted">Manufacturer validation where applicable to the order.</p></div>
+<div class="card"><h3>Support</h3><p class="muted">Warranty and support arrangements are confirmed for each order.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Who it's for -->
+<section id="deployment-models">
+<div class="wrap">
+<h2>Deployment models</h2>
+<p class="muted" style="max-width:75ch">Requirements differ by who is deploying the cluster. Select the model closest to your situation.</p>
+<div class="grid g3">
+<div class="card"><h3>GPU cloud providers</h3><p class="muted">Repeatable node configurations at scale, network fabric suited to multi-tenant use, and phased delivery schedules.</p></div>
+<div class="card"><h3>Data center operators</h3><p class="muted">Rack power density, liquid-cooling readiness, rack integration and commissioning at the facility.</p></div>
+<div class="card"><h3>Enterprise infrastructure</h3><p class="muted">On-premises training and inference, integration with the existing data center, and security and support requirements.</p></div>
+<div class="card"><h3>Research institutions</h3><p class="muted">Shared clusters for mixed HPC and AI workloads, with budgets that often call for phased expansion.</p></div>
+<div class="card"><h3>Private capital and infrastructure investors</h3><p class="muted">Evaluating infrastructure for deployment, including supply, delivery schedule and the documentation needed for due diligence.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Architecture -->
+<section class="alt" id="architecture">
+<div class="wrap">
+<h2>Infrastructure architecture</h2>
+<p class="muted" style="max-width:75ch">Every cluster is assessed as one system. These are the areas considered for each requirement.</p>
+<div class="grid g2">
+<div class="card"><h3>Compute</h3><p class="muted">GPU platform (NVIDIA Rubin, Blackwell or Hopper), with the CPU and system memory of each node. GPU memory and system memory are separate specifications and are always stated separately. Availability is confirmed per inquiry.</p></div>
+<div class="card" id="networking"><h3>Networking</h3><p class="muted">A cluster typically separates the compute fabric (InfiniBand or Ethernet) from the storage fabric and the management network. Topology, cabling and optics depend on node count and workload.</p></div>
+<div class="card"><h3>Storage</h3><p class="muted">Capacity, throughput and data-protection requirements for training and inference, including shared or parallel file systems and local node storage.</p></div>
+<div class="card"><h3>Cooling</h3><p class="muted">Air-cooled and liquid-cooled systems have different facility requirements. Power capacity, heat rejection, floor loading and service access are assessed together with the hardware.</p></div>
+<div class="card"><h3>Software</h3><p class="muted">Operating system, GPU drivers and libraries, and container runtimes for the intended workloads. The software scope is confirmed in the agreed arrangements.</p></div>
+<div class="card"><h3>Cluster management</h3><p class="muted">Provisioning, job scheduling and orchestration, and monitoring of nodes, GPUs and networks. The management approach is defined per project.</p></div>
+<div class="card"><h3>Equipment integration</h3><p class="muted">Rack layout, power distribution, cabling and network integration of servers, switches and storage. Responsibility is confirmed per project.</p></div>
+<div class="card"><h3>Validation and testing</h3><p class="muted">Manufacturer validation where applicable, and acceptance checks such as burn-in and network and storage performance testing. Scope is defined per project.</p></div>
+<div class="card"><h3>Deployment</h3><p class="muted">Delivery logistics, site readiness, installation and commissioning. Arrangements and timeframes are confirmed per order.</p></div>
+<div class="card"><h3>Support</h3><p class="muted">Warranty and support terms depend on the manufacturer and on the arrangements agreed for each order. No standard support commitments are published on this page.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Process -->
+<section>
+<div class="wrap">
+<h2>Procurement process</h2>
+<p class="muted" style="max-width:75ch">How a requirement progresses from first evaluation to delivery.</p>
+<div class="tabs">
+<div role="tablist" aria-label="Procurement stages">
+<button role="tab">Initial evaluation</button><button role="tab">Configuration</button><button role="tab">Compliance</button><button role="tab">Commercial confirmation</button><button role="tab">Allocation</button><button role="tab">Delivery</button>
+</div>
+<div role="tabpanel"><p>We review the workload, target scale, deployment site, facility constraints and delivery timeframe to define the scope of the requirement.</p></div>
+<div role="tabpanel"><p>The requirement is matched to manufacturer-validated configurations for compute, network and storage, and reviewed for fit with the facility.</p></div>
+<div role="tabpanel"><p>Export, sanctions and end-use checks are completed before any commercial commitment is made.</p></div>
+<div role="tabpanel"><p>The configuration, terms and delivery arrangements are reviewed and confirmed with the customer.</p></div>
+<div role="tabpanel"><p>Supply is secured from approved channels. Where applicable, this includes production and manufacturer validation.</p></div>
+<div role="tabpanel"><p>Logistics are coordinated, together with the support arrangements agreed for the order.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Large-scale -->
+<section class="alt" id="large-scale">
+<div class="wrap">
+<h2>Large-scale infrastructure</h2>
+<p class="muted" style="max-width:75ch">CCSL evaluates multi-node and rack-scale procurement requirements. The cluster sizes below are illustrative scales for discussion.</p>
+<div class="grid g4">
+<div class="card"><h3>8 nodes</h3><p class="muted">Small cluster</p></div>
+<div class="card"><h3>32 nodes</h3><p class="muted">Medium cluster</p></div>
+<div class="card"><h3>64 nodes</h3><p class="muted">Large cluster</p></div>
+<div class="card"><h3>128+ nodes</h3><p class="muted">Very large-scale</p></div>
+</div>
+<p class="muted" style="font-size:.85rem;margin-top:14px">Illustrative only. These sizes do not indicate stock, guaranteed availability or previously delivered projects.</p>
+</div>
+</section>
+
+<!-- Inquiry -->
+<section id="requirement">
+<div class="wrap split">
+<div><h2>Submit a procurement requirement</h2><p class="muted">Tell us the quantity, deployment location and delivery timeframe. Availability and specifications are confirmed per inquiry.</p></div>
+<div>
+<form data-inquiry novalidate aria-label="Procurement inquiry">
+<label>Name<input name="name" required autocomplete="name" /><span class="err"></span></label>
+<label>Company<input name="company" required autocomplete="organization" /><span class="err"></span></label>
+<label>Business email<input type="email" name="email" required autocomplete="email" /><span class="err"></span></label>
+<label>Quantity<input name="qty" inputmode="numeric" required /><span class="err"></span></label>
+<label class="full">Product or infrastructure requirement<input name="req" required /><span class="err"></span></label>
+<label>Deployment country or location<input name="loc" required /><span class="err"></span></label>
+<label>Required delivery timeframe<input name="time" required /><span class="err"></span></label>
 <label class="full">Additional requirements<textarea name="extra" rows="4"></textarea></label>
-<div class="full"><button class="btn" type="submit">Submit requirement</button></div><p class="form-status full" role="status"></p></form></div></div></section>
-</main><div id="site-footer"></div><script src="../js/navigation.js"></script><script src="../js/main.js"></script></body></html>
+<div class="full"><button class="btn" type="submit">Submit requirement</button></div>
+<p class="form-status full" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="../js/navigation.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
