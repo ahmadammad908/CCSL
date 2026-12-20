@@ -971,3 +971,77 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+/* ---------- Infrastructure capabilities (dark, 3 product cards) ---------- */
+.caps {
+  background: #0a0a0a;
+  padding: 72px 0;
+}
+.caps h2 {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  color: #8a8d93;
+  margin-bottom: 40px;
+}
+.caps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.cap-card {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+.cap-img {
+  aspect-ratio: 1 / 1;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin-bottom: 28px;
+}
+.cap-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.cap-card:hover .cap-img img {
+  transform: scale(1.04);
+}
+.cap-card h3 {
+  font-family: Orbitron, "Titillium Web", sans-serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: #8a8d93;
+  margin: 0 0 12px;
+}
+.cap-card p {
+  color: #6f737a;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  margin: 0 auto;
+}
+@media (max-width: 900px) {
+  .caps-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cap-img img {
+    transition: none;
+  }
+  .cap-card:hover .cap-img img {
+    transform: none;
+  }
+}
