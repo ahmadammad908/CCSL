@@ -34,120 +34,450 @@
     <div id="site-header"></div>
     <main>
       <div class="wrap crumbs">
-        <a href="../index.html">Home</a> / Systems &amp; Components / <span id="product-crumb">HGX B300</span>
+        <a href="../index.html">Home</a> / Systems &amp; Components /
+        <span id="product-crumb">HGX B300</span>
       </div>
-      <section>
-        <div class="wrap split">
-          <div class="gallery">
-            <div class="img-ph main-img has-img" style="min-height: 340px">
-              <img
-                id="product-img"
-                src="../images/branding/hero2.png"
-                alt="Nvidia HGX B300 Blackwell Ultra Air 2.3TB"
-              />
+
+      <!-- ========== Nvidia HGX B300 ========== -->
+      <!-- Datasheet file: datasheets/nvidia-hgx-b300-air.pdf
+           Source: https://www.supermicro.com/datasheet/Datasheet_Supermicro_NVIDIA_AI_Factories_HGX_B300.pdf -->
+      <div class="product-block" data-product="nvidia-hgx-b300" hidden>
+        <section>
+          <div class="wrap split">
+            <div class="gallery">
+              <div class="img-ph main-img has-img" style="min-height: 340px">
+                <img
+                  src="../images/branding/hero2.png"
+                  alt="Nvidia HGX B300 Blackwell Ultra Air 2.3TB"
+                />
+              </div>
+              <div class="pthumbs">
+                <button
+                  type="button"
+                  data-key="nvidia-hgx-b300"
+                  aria-current="true"
+                  aria-label="Nvidia HGX B300 Blackwell Ultra Air 2.3TB"
+                >
+                  <img src="../images/branding/hero2.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  data-key="supermicro-hgx-b300"
+                  aria-label="Supermicro HGX B300 NVL16 GPU Server"
+                >
+                  <img src="../images/branding/hero3.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  data-key="aivres-hgx-b300"
+                  aria-label="Aivres HGX B300 GPU Server"
+                >
+                  <img src="../images/branding/hero4copy.png" alt="" />
+                </button>
+              </div>
             </div>
-            <div class="pthumbs">
-              <button type="button" data-key="nvidia-hgx-b300" aria-current="true" aria-label="Nvidia HGX B300 Blackwell Ultra Air 2.3TB">
-                <img src="../images/branding/hero2.png" alt="" />
-              </button>
-              <button type="button" data-key="supermicro-hgx-b300" aria-label="Supermicro HGX B300 NVL16 GPU Server">
-                <img src="../images/branding/hero3.png" alt="" />
-              </button>
-              <button type="button" data-key="aivres-hgx-b300" aria-label="Aivres HGX B300 GPU Server">
-                <img src="../images/branding/hero4copy.png" alt="" />
-              </button>
+            <div>
+              <h1 class="product-title">
+                Nvidia HGX B300 Blackwell Ultra Air 2.3TB
+              </h1>
+              <p class="product-sub">8U AI &amp; HPC Rack Server | 8x B300 GP</p>
+              <p class="muted">
+                Complete 8-GPU servers built on the NVIDIA HGX B300 platform. The
+                HGX baseboard is a component of the server, not a server by
+                itself.
+              </p>
+              <p>
+                <span class="tag"
+                  >Price, availability, lead time: hidden until authorized</span
+                >
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap">
+                <a class="btn" href="../index.html#quote">Request a Quotation</a>
+                <a class="btn ghost" href="#specs-nvidia">View Specifications</a>
+                <a
+                  class="btn ghost"
+                  href="../datasheets/nvidia-hgx-b300-air.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >Download datasheet</a
+                >
+              </div>
             </div>
           </div>
-          <div>
-            <h1 id="product-title" class="product-title">Nvidia HGX B300 Blackwell Ultra Air 2.3TB</h1>
-            <p id="product-sub" class="product-sub">8U AI &amp; HPC Rack Server | 8x B300 GP</p>
-            <p class="muted">
-              Complete 8-GPU servers built on the NVIDIA HGX B300 platform. The
-              HGX baseboard is a component of the server, not a server by
-              itself.
+        </section>
+        <section class="alt" id="specs-nvidia">
+          <div class="wrap">
+            <h2>Specifications</h2>
+            <p class="note">
+              Values should be verified against the manufacturer datasheet for
+              this model. Specifications from different manufacturers must never
+              be combined.
             </p>
-            <p>
-              <span class="tag"
-                >Price, availability, lead time: hidden until authorized</span
-              >
-            </p>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap">
-              <a class="btn" href="../index.html#quote">Request a Quotation</a
-              ><a class="btn ghost" href="#specs">View Specifications</a
-              ><span
-                class="btn ghost"
-                aria-disabled="true"
-                style="opacity: 0.5; cursor: not-allowed"
-                >Datasheet pending</span
-              >
+            <br />
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <th>GPU model and quantity</th>
+                    <td>8× NVIDIA B300 (Blackwell Ultra)</td>
+                  </tr>
+                  <tr>
+                    <th>GPU memory (total)</th>
+                    <td>~2.3 TB HBM3e (288 GB per GPU)</td>
+                  </tr>
+                  <tr>
+                    <th>Form factor</th>
+                    <td>8U air-cooled rack server</td>
+                  </tr>
+                  <tr>
+                    <th>CPU configuration</th>
+                    <td>
+                      Dual Intel Xeon 6700-series P-cores (e.g. 6767P class)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>System memory</th>
+                    <td>Up to 4–8 TB DDR5 (OEM config dependent)</td>
+                  </tr>
+                  <tr>
+                    <th>Storage</th>
+                    <td>Hot-swap NVMe bays + M.2 (OEM config dependent)</td>
+                  </tr>
+                  <tr>
+                    <th>Networking</th>
+                    <td>
+                      Integrated ConnectX-8 SuperNICs up to 800 Gb/s per GPU
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Cooling</th>
+                    <td>Air</td>
+                  </tr>
+                  <tr>
+                    <th>Power and form factor</th>
+                    <td>~15 kW class node (full load; OEM dependent)</td>
+                  </tr>
+                  <tr>
+                    <th>Approved manufacturer model</th>
+                    <td><span class="tag">Pending client approval</span></td>
+                  </tr>
+                  <tr>
+                    <th>Warranty and support</th>
+                    <td><span class="tag">Pending client approval</span></td>
+                  </tr>
+                  <tr>
+                    <th>Datasheet</th>
+                    <td>
+                      <a
+                        href="../datasheets/nvidia-hgx-b300-air.pdf"
+                        target="_blank"
+                        rel="noopener"
+                        >Download PDF</a
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
-        </div>
-      </section>
-      <section class="alt" id="specs">
-        <div class="wrap">
-          <h2>Specifications</h2>
-          <p class="note">
-            All values are pending. Each must be verified against official
-            NVIDIA documents and one approved manufacturer datasheet.
-            Specifications from different manufacturers must never be combined.
-          </p>
-          <br />
-          <div class="table-scroll">
-            <table>
-              <tbody>
-                <tr>
-                  <th>GPU model and quantity</th>
-                  <td><span class="tag">Pending verification</span></td>
-                </tr>
-                <tr>
-                  <th>GPU memory (total)</th>
-                  <td><span class="tag">Pending verification</span></td>
-                </tr>
-                <tr>
-                  <th>CPU configuration</th>
-                  <td><span class="tag">Pending OEM model</span></td>
-                </tr>
-                <tr>
-                  <th>System memory (separate from GPU memory)</th>
-                  <td><span class="tag">Pending OEM model</span></td>
-                </tr>
-                <tr>
-                  <th>Storage</th>
-                  <td><span class="tag">Pending OEM model</span></td>
-                </tr>
-                <tr>
-                  <th>Networking</th>
-                  <td><span class="tag">Pending OEM model</span></td>
-                </tr>
-                <tr>
-                  <th>Cooling</th>
-                  <td><span class="tag">Pending OEM model</span></td>
-                </tr>
-                <tr>
-                  <th>Power and form factor</th>
-                  <td><span class="tag">Pending OEM model</span></td>
-                </tr>
-                <tr>
-                  <th>Approved manufacturer model</th>
-                  <td><span class="tag">Pending client approval</span></td>
-                </tr>
-                <tr>
-                  <th>Warranty and support</th>
-                  <td><span class="tag">Pending client approval</span></td>
-                </tr>
-              </tbody>
-            </table>
+        </section>
+      </div>
+
+      <!-- ========== Supermicro ========== -->
+      <!-- Datasheet file: datasheets/supermicro-hgx-b300.pdf
+           Source: https://www.cisco.com/c/dam/en/us/solutions/collateral/global-partners/supermicro/nvidia-hgx-b300-air-cooled-ds.pdf -->
+      <div class="product-block" data-product="supermicro-hgx-b300" hidden>
+        <section>
+          <div class="wrap split">
+            <div class="gallery">
+              <div class="img-ph main-img has-img" style="min-height: 340px">
+                <img
+                  src="../images/branding/hero3.png"
+                  alt="Supermicro HGX B300 NVL16 GPU Server"
+                />
+              </div>
+              <div class="pthumbs">
+                <button
+                  type="button"
+                  data-key="nvidia-hgx-b300"
+                  aria-label="Nvidia HGX B300 Blackwell Ultra Air 2.3TB"
+                >
+                  <img src="../images/branding/hero2.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  data-key="supermicro-hgx-b300"
+                  aria-current="true"
+                  aria-label="Supermicro HGX B300 NVL16 GPU Server"
+                >
+                  <img src="../images/branding/hero3.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  data-key="aivres-hgx-b300"
+                  aria-label="Aivres HGX B300 GPU Server"
+                >
+                  <img src="../images/branding/hero4copy.png" alt="" />
+                </button>
+              </div>
+            </div>
+            <div>
+              <h1 class="product-title">
+                Supermicro HGX B300 NVL16 GPU Server
+              </h1>
+              <p class="product-sub">
+                8× NVIDIA HGX B300 288 GB HBM3eAI
+              </p>
+              <p class="muted">
+                Complete 8-GPU servers built on the NVIDIA HGX B300 platform. The
+                HGX baseboard is a component of the server, not a server by
+                itself.
+              </p>
+              <p>
+                <span class="tag"
+                  >Price, availability, lead time: hidden until authorized</span
+                >
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap">
+                <a class="btn" href="../index.html#quote">Request a Quotation</a>
+                <a class="btn ghost" href="#specs-supermicro"
+                  >View Specifications</a
+                >
+                <a
+                  class="btn ghost"
+                  href="../datasheets/supermicro-hgx-b300.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >Download datasheet</a
+                >
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section class="alt" id="specs-supermicro">
+          <div class="wrap">
+            <h2>Specifications</h2>
+            <p class="note">
+              Based on Supermicro SYS-822GS-NB3RT class documentation. Verify
+              against the approved datasheet before quoting.
+            </p>
+            <br />
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <th>GPU model and quantity</th>
+                    <td>8× NVIDIA HGX B300 (288 GB HBM3e per GPU)</td>
+                  </tr>
+                  <tr>
+                    <th>GPU memory (total)</th>
+                    <td>~2.3 TB HBM3e</td>
+                  </tr>
+                  <tr>
+                    <th>CPU configuration</th>
+                    <td>Dual Intel Xeon 6700-series with P-cores</td>
+                  </tr>
+                  <tr>
+                    <th>System memory</th>
+                    <td>
+                      Up to 8 TB DDR5-5200 (2DPC) or 4 TB DDR5-6400 (1DPC)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Storage</th>
+                    <td>
+                      8× front hot-swap E1.S NVMe; 2× M.2 NVMe
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Networking</th>
+                    <td>
+                      8× ConnectX-8 SuperNIC up to 800 Gb/s; BlueField-3 options
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Cooling</th>
+                    <td>Air-cooled 8U (liquid-cooled variants available)</td>
+                  </tr>
+                  <tr>
+                    <th>Power and form factor</th>
+                    <td>
+                      8U; redundant Titanium PSUs (config dependent)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Approved manufacturer model</th>
+                    <td>Supermicro SYS-822GS-NB3RT class</td>
+                  </tr>
+                  <tr>
+                    <th>Warranty and support</th>
+                    <td><span class="tag">Pending client approval</span></td>
+                  </tr>
+                  <tr>
+                    <th>Datasheet</th>
+                    <td>
+                      <a
+                        href="../datasheets/supermicro-hgx-b300.pdf"
+                        target="_blank"
+                        rel="noopener"
+                        >Download PDF</a
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========== Aivres ========== -->
+      <!-- Datasheet file: datasheets/aivres-hgx-b300.pdf
+           Source: https://resources.arccompute.io/hubfs/Data%20Sheets/Datasheet%20-%20NVIDIA%20HGX%20B300%20(Aivres).pdf -->
+      <div class="product-block" data-product="aivres-hgx-b300" hidden>
+        <section>
+          <div class="wrap split">
+            <div class="gallery">
+              <div class="img-ph main-img has-img" style="min-height: 340px">
+                <img
+                  src="../images/branding/hero4copy.png"
+                  alt="Aivres HGX B300 GPU Server"
+                />
+              </div>
+              <div class="pthumbs">
+                <button
+                  type="button"
+                  data-key="nvidia-hgx-b300"
+                  aria-label="Nvidia HGX B300 Blackwell Ultra Air 2.3TB"
+                >
+                  <img src="../images/branding/hero2.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  data-key="supermicro-hgx-b300"
+                  aria-label="Supermicro HGX B300 NVL16 GPU Server"
+                >
+                  <img src="../images/branding/hero3.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  data-key="aivres-hgx-b300"
+                  aria-current="true"
+                  aria-label="Aivres HGX B300 GPU Server"
+                >
+                  <img src="../images/branding/hero4copy.png" alt="" />
+                </button>
+              </div>
+            </div>
+            <div>
+              <h1 class="product-title">Aivres HGX B300 GPU Server</h1>
+              <p class="product-sub">
+                NVIDIA Blackwell 8×288GB | Dual Xeon 48-Core | 2TB
+              </p>
+              <p class="muted">
+                Complete 8-GPU servers built on the NVIDIA HGX B300 platform. The
+                HGX baseboard is a component of the server, not a server by
+                itself.
+              </p>
+              <p>
+                <span class="tag"
+                  >Price, availability, lead time: hidden until authorized</span
+                >
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap">
+                <a class="btn" href="../index.html#quote">Request a Quotation</a>
+                <a class="btn ghost" href="#specs-aivres">View Specifications</a>
+                <a
+                  class="btn ghost"
+                  href="../datasheets/aivres-hgx-b300.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >Download datasheet</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="alt" id="specs-aivres">
+          <div class="wrap">
+            <h2>Specifications</h2>
+            <p class="note">
+              Based on Aivres KR9288-X3 class documentation. Verify against the
+              approved datasheet before quoting.
+            </p>
+            <br />
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <th>GPU model and quantity</th>
+                    <td>8× NVIDIA B300 / HGX B300 (up to ~1200W class)</td>
+                  </tr>
+                  <tr>
+                    <th>GPU memory (total)</th>
+                    <td>8× 288 GB HBM3e (~2.3 TB)</td>
+                  </tr>
+                  <tr>
+                    <th>CPU configuration</th>
+                    <td>2× Intel Xeon 6 (e.g. 6740P 48-core class)</td>
+                  </tr>
+                  <tr>
+                    <th>System memory</th>
+                    <td>Up to 8 TB DDR5 ECC (config dependent; 2 TB class common)</td>
+                  </tr>
+                  <tr>
+                    <th>Storage</th>
+                    <td>
+                      2× M.2 NVMe + up to 8× U.2 / 2.5&quot; NVMe (config
+                      dependent)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Networking</th>
+                    <td><span class="tag">Pending OEM model</span></td>
+                  </tr>
+                  <tr>
+                    <th>Cooling</th>
+                    <td>Air-cooled; liquid options available</td>
+                  </tr>
+                  <tr>
+                    <th>Power and form factor</th>
+                    <td>10U rack server; redundant PSUs</td>
+                  </tr>
+                  <tr>
+                    <th>Approved manufacturer model</th>
+                    <td>Aivres KR9288-X3 class</td>
+                  </tr>
+                  <tr>
+                    <th>Warranty and support</th>
+                    <td><span class="tag">Pending client approval</span></td>
+                  </tr>
+                  <tr>
+                    <th>Datasheet</th>
+                    <td>
+                      <a
+                        href="../datasheets/aivres-hgx-b300.pdf"
+                        target="_blank"
+                        rel="noopener"
+                        >Download PDF</a
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Shared tabs + inquiry -->
       <section>
         <div class="wrap">
           <div class="tabs">
             <div role="tablist" aria-label="Product information">
-              <button role="tab">Overview</button
-              ><button role="tab">Platform distinctions</button
-              ><button role="tab">Procurement</button>
+              <button role="tab">Overview</button>
+              <button role="tab">Platform distinctions</button>
+              <button role="tab">Procurement</button>
             </div>
             <div role="tabpanel">
               <p>
@@ -172,6 +502,7 @@
           </div>
         </div>
       </section>
+
       <section class="alt">
         <div class="wrap split">
           <div>
@@ -237,57 +568,46 @@
     <script src="../js/navigation.js"></script>
     <script src="../js/main.js"></script>
     <script>
-      /* Product switcher: ?product=... se ya thumbnail click se image + naam badalta hai */
       (function () {
-        var root = document.documentElement.getAttribute("data-root") || "";
-        var P = {
-          "nvidia-hgx-b300": {
-            name: "Nvidia HGX B300 Blackwell Ultra Air 2.3TB",
-            sub: "8U AI & HPC Rack Server | 8x B300 GP",
-            img: "images/branding/hero2.png",
-          },
-          "supermicro-hgx-b300": {
-            name: "Supermicro HGX B300 NVL16 GPU Server",
-            sub: "8× NVIDIA HGX B300 288 GB HBM3eAI",
-            img: "images/branding/hero3.png",
-          },
-          "aivres-hgx-b300": {
-            name: "Aivres HGX B300 GPU Server",
-            sub: "NVIDIA Blackwell 8×288GB | Dual Xeon 48-Core | 2TB",
-            img: "images/branding/hero4copy.png",
-          },
-        };
         var first = "nvidia-hgx-b300";
-        var img = document.getElementById("product-img"),
-          title = document.getElementById("product-title"),
-          sub = document.getElementById("product-sub"),
-          crumb = document.getElementById("product-crumb"),
-          thumbs = Array.prototype.slice.call(
-            document.querySelectorAll(".pthumbs button"),
-          );
+        var blocks = Array.prototype.slice.call(
+          document.querySelectorAll(".product-block"),
+        );
+        var crumb = document.getElementById("product-crumb");
+
         function show(key, updateUrl) {
-          if (!P[key]) key = first;
-          var p = P[key];
-          img.src = root + p.img;
-          img.alt = p.name;
-          title.textContent = p.name;
-          sub.textContent = p.sub;
-          crumb.textContent = p.name;
-          document.title = p.name + " | CCSL";
-          thumbs.forEach(function (t) {
-            if (t.dataset.key === key) t.setAttribute("aria-current", "true");
-            else t.removeAttribute("aria-current");
+          var matched = false;
+          blocks.forEach(function (el) {
+            var on = el.getAttribute("data-product") === key;
+            el.hidden = !on;
+            if (on) {
+              matched = true;
+              var h1 = el.querySelector(".product-title");
+              var name = h1 ? h1.textContent.trim() : key;
+              if (crumb) crumb.textContent = name;
+              document.title = name + " | CCSL";
+              Array.prototype.slice
+                .call(el.querySelectorAll(".pthumbs button"))
+                .forEach(function (t) {
+                  if (t.getAttribute("data-key") === key)
+                    t.setAttribute("aria-current", "true");
+                  else t.removeAttribute("aria-current");
+                });
+            }
           });
-          if (updateUrl && window.history && history.replaceState)
+          if (!matched) show(first, false);
+          else if (updateUrl && window.history && history.replaceState)
             history.replaceState(null, "", "?product=" + key + location.hash);
         }
-        thumbs.forEach(function (t) {
-          t.addEventListener("click", function () {
-            show(t.dataset.key, true);
-          });
+
+        document.addEventListener("click", function (e) {
+          var btn = e.target.closest(".pthumbs button[data-key]");
+          if (!btn) return;
+          show(btn.getAttribute("data-key"), true);
         });
+
         var q = new URLSearchParams(location.search).get("product");
-        show(q, false);
+        show(q || first, false);
       })();
     </script>
   </body>
