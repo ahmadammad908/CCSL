@@ -7,11 +7,28 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---------- Navigation ---------- */
   var toggle = document.querySelector(".menu-toggle"),
     nav = document.getElementById("nav");
-  if (toggle && nav)
-    toggle.addEventListener("click", function () {
-      var o = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", o);
+
+  function setNavOpen(open) {
+    if (!nav || !toggle) return;
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    document.documentElement.classList.toggle("nav-open", open);
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setNavOpen(!nav.classList.contains("open"));
     });
+
+    // Escape pe animated close
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        setNavOpen(false);
+      }
+    });
+  }
+
   function closeAll(except) {
     $(".nav-item").forEach(function (i) {
       var b = i.querySelector(".nav-btn");
@@ -31,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   $(".nav-item").forEach(function (item) {
     var b = item.querySelector(".nav-btn");
-    if (!b) return; // bina dropdown wale item par error nahi
+    if (!b) return;
     var closeTimer = null;
     item.addEventListener("mouseenter", function () {
       if (!isDesktopHover()) return;
@@ -66,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
     closeAll();
   });
 
-  /* ---------- Accordion (aria-controls + JS ke baghair content nazar aata hai) ---------- */
+  /* ---------- Accordion ---------- */
   $(".acc").forEach(function (acc, n) {
     var b = acc.querySelector("button"),
       p = acc.querySelector(".panel");
@@ -81,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  /* ---------- Tabs (aria-controls ke saath) ---------- */
+  /* ---------- Tabs ---------- */
   $(".tabs").forEach(function (t, n) {
     var tabs = $("[role=tab]", t),
       panels = $("[role=tabpanel]", t);
@@ -119,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
     sel(0);
   });
 
-  /* ---------- Hero image slider (design ke mutabiq jaisa tha waisa hi) ---------- */
+  /* ---------- Hero image slider ---------- */
   $(".hero2-img.slider").forEach(function (slider) {
     var slides = $(".slide", slider);
     if (!slides.length) return;
@@ -159,12 +176,11 @@ document.addEventListener("DOMContentLoaded", function () {
     start();
   });
 
-  /* ---------- Inquiry forms: ab asal mein submit hote hain ---------- */
+  /* ---------- Inquiry forms ---------- */
   $("form[data-inquiry]").forEach(function (f) {
     var st = f.querySelector(".form-status");
     var btn = f.querySelector("button[type=submit]");
 
-    // spam trap: insaan ko nazar nahi aata, bots bhar dete hain
     var hp = document.createElement("input");
     hp.type = "text";
     hp.name = "website";
@@ -193,7 +209,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       if (!ok) return say("Please correct the highlighted fields.", false);
 
-      if (hp.value) return say("Thank you. Your requirement has been submitted.", true); // bot: chupke se ignore
+      if (hp.value)
+        return say("Thank you. Your requirement has been submitted.", true);
 
       if (!cfg.formEndpoint)
         return say(
