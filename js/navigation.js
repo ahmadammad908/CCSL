@@ -24,7 +24,7 @@
   var h = document.getElementById('site-header');
   if (h) {
     h.outerHTML = '<header class="site-header"><div class="wrap">' +
-      '<a class="logo" href="' + root + 'index.html"><img src="' + root + 'images/branding/logo.png" alt="Central Computers Sub LLC (CCSL)" height="44"></a>' +
+      '<a class="logo" href="' + root + 'index.html"><img src="' + root + 'images/branding/logo.webp" alt="Central Computers Sub LLC (CCSL)" height="44"></a>' +
       '<button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
       '<nav class="nav" id="nav" aria-label="Primary"><ul class="nav-list">' + menu + '</ul></nav>' +
       '<a class="btn header-cta" href="' + root + 'index.html#quote">Procurement Inquiry</a>' +

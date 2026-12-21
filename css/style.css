@@ -1365,4 +1365,84 @@ textarea {
   .industries .card {
     transition: none;
   }
+}/* CCSL polish layer: layout aur images same. Sab CSS files ke BAAD load karein. */
+
+/* ---------- Typography rhythm ---------- */
+h1, h2 { text-wrap: balance; }
+#capabilities h2,
+.platforms h2,
+.process h2,
+.industries h2,
+#about h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.25; }
+
+/* ---------- Hero ---------- */
+.hero2 { background: #f4f8fb; }
+.hero2 h1 { color: var(--deep); }
+.hero2-text .muted { font-size: 1.12rem; max-width: 52ch; }
+
+/* ---------- Buttons ---------- */
+.btn { padding: 14px 26px; transition: background 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.btn:not(.ghost):not(.light) {
+  background: #0079cc;
+  box-shadow: 0 8px 20px rgba(0, 122, 204, 0.28);
 }
+.btn:not(.ghost):not(.light):hover { background: #0068b5; }
+
+/* ---------- Promo cards ---------- */
+.promo { background: #013352; }
+.promo:hover { background: #012840; }
+
+/* ---------- Capabilities ---------- */
+.caps { background: #07090c; }
+.caps h2 { color: #fff; }
+.cap-card h3 { color: #e8ebef; transition: color 0.2s; }
+.cap-card p { color: #9aa1ab; font-size: 1rem; }
+.cap-card:hover h3 { color: var(--accent); }
+
+/* ---------- Industries: navy band ---------- */
+section.industries {
+  background: #013352;
+  color: #fff;
+}
+.industries .muted { color: #b8c7d6; }
+.industries .card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  border-top: 2px solid var(--blue-solid);
+}
+.industries .card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(127, 208, 255, 0.5);
+}
+
+/* ---------- Quote form ---------- */
+#about form {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--blue-solid);
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 18px 48px rgba(1, 51, 82, 0.1);
+}
+#about input,
+#about textarea { background: #f7f9fb; transition: border-color 0.2s, box-shadow 0.2s; }
+#about input:focus,
+#about textarea:focus {
+  background: #fff;
+  border-color: var(--blue-solid);
+  box-shadow: 0 0 0 3px rgba(0, 154, 255, 0.15);
+}
+
+@media (max-width: 600px) {
+  #about form { grid-template-columns: 1fr; padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .cap-card h3, #about input, #about textarea { transition: none; }
+}
+
+/* ---------- style.css ke purane gradients bhi solid ---------- */
+.platforms { background: var(--bg); }
+.platforms h2::after,
+.platforms .card::before,
+.process h2::after,
+.industries h2::after { background: var(--blue-solid); }
