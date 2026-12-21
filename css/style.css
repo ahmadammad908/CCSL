@@ -1481,4 +1481,22 @@ p { text-wrap: pretty; }
   }
 
   .btn:hover { translate: 0 -2px; }
+}/* ---------- Basic animation ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; translate: 0 30px; }
+  to   { opacity: 1; translate: 0 0; }
 }
+
+.hero2-text,
+.hero2-art,
+.promo-row,
+.caps-grid,
+.platforms .grid,
+.process .steps,
+.industries .grid,
+#about .split {
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero2-art { animation-delay: 0.2s; }
+.promo-row { animation-delay: 0.4s; }
