@@ -10,10 +10,116 @@
 <meta property="og:description" content="How CCSL evaluates multi-node and rack-scale GPU cluster procurement requirements: compute, networking, storage, cooling, validation and deployment." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://central-computers.com/pages/turnkey-gpu-clusters.html" />
+<link rel="preload" as="image" href="../images/branding/cluster2.jpg" fetchpriority="high" />
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../css/style.css" />
 <link rel="stylesheet" href="../css/components.css" />
 <link rel="stylesheet" href="../css/responsive.css" />
+<style>
+.hero-bg {
+  padding: 16px 0 56px;
+}
+.hero-stage {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 40px;
+}
+.hero-card {
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.94);
+  border-left: 4px solid var(--blue-solid);
+  border-radius: 4px;
+  padding: 30px 32px 34px;
+  box-shadow: 0 12px 32px rgba(27, 29, 33, 0.18);
+}
+.hero-card h1 {
+  margin-bottom: 12px;
+}
+.hero-card p {
+  margin-bottom: 0;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .hero-overlay {
+    padding-left: 24px;
+  }
+  .hero-card {
+    max-width: 440px;
+    padding: 24px 24px 28px;
+  }
+}
+
+/* Mobile: poori image upar (bina crop), card neeche */
+@media (max-width: 800px) {
+  .hero-bg {
+    padding: 0 0 32px;
+  }
+  .hero-bg > .wrap {
+    padding: 0;
+  }
+  .hero-stage {
+    border-radius: 0;
+    overflow: visible;
+    background: none;
+  }
+  .hero-img {
+    max-height: none;
+    object-fit: initial;
+  }
+  .hero-overlay {
+    position: relative;
+    inset: auto;
+    display: block;
+    padding: 0 16px;
+    margin-top: -48px;
+  }
+  .hero-card {
+    max-width: none;
+    padding: 24px 20px 26px;
+    background: #fff;
+    border-left: 0;
+    border-top: 4px solid var(--blue-solid);
+    box-shadow: 0 10px 28px rgba(27, 29, 33, 0.16);
+  }
+  .hero-card h1 {
+    font-size: 1.7rem;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+    padding: 14px 16px;
+  }
+}
+</style>
 </head>
 <body>
 <div id="site-header"></div>
@@ -21,14 +127,20 @@
 <div class="wrap crumbs"><a href="../index.html">Home</a> / Solutions / Turnkey GPU Clusters</div>
 
 <!-- Hero -->
-<section>
+<section class="hero-bg">
 <div class="wrap">
+<div class="hero-stage">
+<img class="hero-img" src="../images/branding/cluster2.jpg" alt="Illustrative interconnected GPU server racks" fetchpriority="high" decoding="async" />
+<div class="hero-overlay">
+<div class="hero-card">
 <h1>Turnkey GPU clusters</h1>
 <p class="muted" style="max-width:75ch">Multi-node and rack-scale GPU infrastructure procurement, evaluated against your workload, site and timeline.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+<div class="hero-actions">
 <a class="btn" href="#requirement">Submit requirement</a><a class="btn ghost" href="#deployment-models">Explore deployment models</a>
 </div>
-<figure style="margin:32px 0 0"><img src="../images/branding/cluster.webp" alt="Illustrative interconnected GPU server racks" style="display:block;width:100%;height:auto;border-radius:3px" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -82,21 +194,35 @@
 </section>
 
 <!-- Process -->
-<section>
+<section class="process" id="procurement-process">
 <div class="wrap">
 <h2>Procurement process</h2>
-<p class="muted" style="max-width:75ch">How a requirement progresses from first evaluation to delivery.</p>
-<div class="tabs">
-<div role="tablist" aria-label="Procurement stages">
-<button role="tab">Initial evaluation</button><button role="tab">Configuration</button><button role="tab">Compliance</button><button role="tab">Commercial confirmation</button><button role="tab">Allocation</button><button role="tab">Delivery</button>
-</div>
-<div role="tabpanel"><p>We review the workload, target scale, deployment site, facility constraints and delivery timeframe to define the scope of the requirement.</p></div>
-<div role="tabpanel"><p>The requirement is matched to manufacturer-validated configurations for compute, network and storage, and reviewed for fit with the facility.</p></div>
-<div role="tabpanel"><p>Export, sanctions and end-use checks are completed before any commercial commitment is made.</p></div>
-<div role="tabpanel"><p>The configuration, terms and delivery arrangements are reviewed and confirmed with the customer.</p></div>
-<div role="tabpanel"><p>Supply is secured from approved channels. Where applicable, this includes production and manufacturer validation.</p></div>
-<div role="tabpanel"><p>Logistics are coordinated, together with the support arrangements agreed for the order.</p></div>
-</div>
+<ol class="steps">
+<li>
+<h3>Initial evaluation</h3>
+<p class="muted">We review the workload, target scale, deployment site, facility constraints and delivery timeframe to define the scope of the requirement.</p>
+</li>
+<li>
+<h3>Configuration</h3>
+<p class="muted">The requirement is matched to manufacturer-validated configurations for compute, network and storage, and reviewed for fit with the facility.</p>
+</li>
+<li>
+<h3>Compliance</h3>
+<p class="muted">Export, sanctions and end-use checks are completed before any commercial commitment is made.</p>
+</li>
+<li>
+<h3>Commercial confirmation</h3>
+<p class="muted">The configuration, terms and delivery arrangements are reviewed and confirmed with the customer.</p>
+</li>
+<li>
+<h3>Allocation</h3>
+<p class="muted">Supply is secured from approved channels. Where applicable, this includes production and manufacturer validation.</p>
+</li>
+<li>
+<h3>Delivery</h3>
+<p class="muted">Logistics are coordinated, together with the support arrangements agreed for the order.</p>
+</li>
+</ol>
 </div>
 </section>
 
@@ -111,7 +237,6 @@
 <div class="card"><h3>64 nodes</h3><p class="muted">Large cluster</p></div>
 <div class="card"><h3>128+ nodes</h3><p class="muted">Very large-scale</p></div>
 </div>
-<p class="muted" style="font-size:.85rem;margin-top:14px">Illustrative only. These sizes do not indicate stock, guaranteed availability or previously delivered projects.</p>
 </div>
 </section>
 

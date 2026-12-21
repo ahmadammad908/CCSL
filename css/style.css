@@ -1242,7 +1242,20 @@ textarea {
 
 /* ---------- Procurement process (sirf ye section) ---------- */
 .process h2 {
+  position: relative;
+  padding-bottom: 16px;
   margin-bottom: 32px;
+}
+/* title ke neeche wohi neeli underline jo NVIDIA GPU platforms par hai */
+.process h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--blue-solid), var(--accent));
 }
 .process .steps {
   grid-template-columns: repeat(3, 1fr);
@@ -1291,6 +1304,65 @@ textarea {
 }
 @media (prefers-reduced-motion: reduce) {
   .process .steps li {
+    transition: none;
+  }
+}
+
+/* ---------- Industries we are equipped to support (sirf ye section) ---------- */
+.industries h2 {
+  position: relative;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.industries h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--blue-solid), var(--accent));
+}
+.industries .intro {
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+.industries .grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.industries .card {
+  border-radius: 6px;
+  padding: 22px 22px 24px;
+  transition: border-color 0.2s ease;
+}
+.industries .card:hover {
+  border-color: #c9ced5;
+}
+.industries .card h3 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.industries .card p {
+  margin: 0;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+@media (max-width: 1000px) {
+  .industries .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .industries .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .industries .card {
     transition: none;
   }
 }
