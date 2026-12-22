@@ -710,7 +710,6 @@
             ["Cooling", "Air-cooled platform"],
             ["Warranty (datasheet)", "3-year labour / parts terms as stated on datasheet; 3-year on-site NBD service listed on sheet"],
             ["CCSL commercial terms", '<span class="tag">Pending client approval</span>'],
-            ["Datasheet", pdfLink("https://resources.arccompute.io/hubfs/Data%20Sheets/Datasheet%20-%20NVIDIA%20HGX%20B300%20(Aivres).pdf")],
           ],
         },
       };
@@ -830,7 +829,7 @@
               <a class="btn" href="../index.html#quote">Request a Quotation</a>
               <a class="btn ghost" id="view-specs" href="#specs">View Specifications</a>
               ${
-                p.datasheet
+                p.datasheet && p.model !== "Aivres HGX B300 GPU Server"
                   ? `<a class="btn ghost" href="${p.datasheet}" target="_blank" rel="noopener">Download datasheet</a>`
                   : ""
               }
