@@ -53,7 +53,7 @@
 @media(max-width:700px){.banner{background-size:80% auto;background-position:center bottom;align-items:flex-start;padding-top:32px;min-height:340px}.banner h1{max-width:100%}}
 .catalog .ph img{width:100%;height:100%;object-fit:contain;min-height:0}
 .catalog .ph{overflow:hidden;min-width:0}
-.banner[hidden]{display:none}
+.banner[hidden]{display:none !important}
 /* Poori chaurai wali banner image */
 .banner.full{background-size:cover;background-position:center}
 /* Bara banner aur title */
@@ -985,11 +985,11 @@ function detail(i) {
   const main = d.image
     ? `<div class="img-ph main-img has-img" style="min-height:340px"><img src="${d.image}" alt="${p.model}"></div>`
     : `<div class="img-ph main-img" style="min-height:340px">Image pending</div>`;
-  /* 3 slots: pehla is product ki image, baqi is product ki extra photos (GALLERY) ya khali */
+  /* sirf is product ki photos (main + GALLERY), koi khali slot nahi */
   const photos = [d.image, ...(GALLERY[p.model] || [])];
-  const thumbs = `<div class="pthumbs">${[0, 1, 2].map(n => photos[n]
+  const thumbs = `<div class="pthumbs">${photos.filter(Boolean).map((src, n) => photos[n]
     ? `<button type="button" data-src="${photos[n]}" aria-label="Photo ${n + 1}" ${n === 0 ? 'aria-current="true"' : ""}><img src="${photos[n]}" alt=""></button>`
-    : `<span class="slot" aria-hidden="true"></span>`).join("")}</div>`;
+    : "").join("")}</div>`;
   $("product-view").innerHTML = `
     <div class="product-block">
       <section>
