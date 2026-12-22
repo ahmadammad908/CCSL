@@ -289,6 +289,14 @@
         #product #specs th { padding: 0 0 0.2rem; font-size: 0.74rem; }
         #product #specs td { padding: 0; }
       }
+      /* Mobile banner: poori image upar, text neeche (desktop par koi farq nahi) */
+      @media (max-width: 700px) {
+        .banner, .banner.full { display: block; min-height: 0; padding: calc(var(--banner-h, 56vw) + 20px) 0 28px; background-size: 100% auto; background-position: center top; }
+        .banner.full::before { display: none; }
+        .banner .wrap { box-sizing: border-box; width: 100%; padding-inline: 20px; }
+        .banner h1 { max-width: 100%; font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1.2; margin: 0 0 10px; }
+        .banner p { max-width: 100%; margin: 0; font-size: 0.98rem; line-height: 1.55; }
+      }
 </style>
 </head>
 <body>
@@ -910,6 +918,10 @@ function setBanner(hash) {
   el.style.backgroundImage = "";
   el.classList.remove("full");
   const src = BANNER_IMG[hash];
+  /* image ki asal height/width, taake mobile par poori dikhe */
+  const size = new Image();
+  size.onload = () => el.style.setProperty("--banner-h", (100 * size.naturalHeight / size.naturalWidth) + "vw");
+  size.src = src || "../images/branding/hero2.webp";
   if (!src) return;
   const img = new Image();
   img.onload = () => { if (location.hash === "#" + hash) { el.style.backgroundImage = `url("${src}")`; el.classList.toggle("full", hash === "b300"); } };
