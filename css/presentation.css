@@ -1,6 +1,6 @@
-/* Presentation section styles (shared by hgx-b300.html & pages/presentations/*.html) */
+/* Presentation section styles (shared by hgx-b300.html, hgx-b200.html & pages/presentations/*.html) */
 #presentation {
-  font-family: "Inter", Lato, "Segoe UI", system-ui, sans-serif;
+  font-family: Lato, "Segoe UI", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -24,11 +24,11 @@
   margin: 0 0 0.55rem;
 }
 #presentation h2 {
-  font-family: "Plus Jakarta Sans", Lato, "Segoe UI", sans-serif;
+  font-family: Lato, "Segoe UI", Arial, sans-serif;
   font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.05rem);
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: #000;
   margin: 0 0 0.75rem;
 }
@@ -71,9 +71,9 @@
 }
 #presentation .pres-stats dd {
   margin: 0;
-  font-family: "Plus Jakarta Sans", Lato, "Segoe UI", sans-serif;
+  font-family: Lato, "Segoe UI", Arial, sans-serif;
   font-size: 1.06rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.01em;
   color: #013352;
   font-variant-numeric: tabular-nums;

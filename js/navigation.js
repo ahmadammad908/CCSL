@@ -6,7 +6,7 @@
     ]],
     ['Systems & Components', [
       ['HGX B300 Systems', '../pages/hgx-b300.html'],
-      // ['HGX B200 Systems', 'pages/catalog.html#b200'],
+      ['HGX B200 Systems', '../pages/hgx-b200.html'],
       // ['HGX H200 Systems', 'pages/catalog.html#h200'],
       // ['HGX H100 Systems', 'pages/catalog.html#h100'],
       // ['GB300 Rack-Scale Systems', 'pages/catalog.html#cluster'],

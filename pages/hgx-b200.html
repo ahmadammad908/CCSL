@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>NVIDIA HGX B200 Systems | CCSL</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/presentation.css" />
+    <style>
+      .catalog {
+        padding: 32px 24px 64px;
+      }
+      .catalog h1 {
+        margin-bottom: 4px;
+      }
+      .catalog .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        margin-top: 24px;
+      }
+      .catalog button {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid #dde2e7;
+        background: #fff;
+        border-radius: 4px;
+        padding: 9px 14px;
+        color: #1b1d21;
+      }
+      .catalog button.primary {
+        background: #0079cc;
+        border-color: #0079cc;
+        color: #fff;
+      }
+      .catalog .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .catalog .card,
+      .catalog .detail {
+        background: #fff;
+        border: 1px solid #dde2e7;
+        border-radius: 6px;
+        padding: 20px;
+        overflow-wrap: anywhere;
+      }
+      .catalog .card {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      .catalog .card:hover {
+        border-color: #0079cc;
+      }
+      .catalog .card h3,
+      .catalog .card p {
+        margin: 0;
+      }
+      .catalog .card button {
+        margin-top: auto;
+        border-color: #0079cc;
+        color: #0079cc;
+        font-weight: 700;
+      }
+      .catalog .card button:hover {
+        background: #0079cc;
+        color: #fff;
+      }
+      .catalog .card .muted {
+        color: #5b626c;
+        font-size: 0.9rem;
+      }
+      .catalog .ph {
+        display: grid;
+        place-items: center;
+        text-align: center;
+        aspect-ratio: 4/3;
+        background: #f4f6f8;
+        border: 0;
+        border-bottom: 1px solid #dde2e7;
+        color: #5b626c;
+        padding: 12px;
+        overflow: hidden;
+        min-width: 0;
+        font-size: 0.9rem;
+      }
+      .catalog .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        min-height: 0;
+      }
+      .catalog .card .body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+        padding: 20px;
+      }
+      .catalog .card .meta {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #0079cc;
+      }
+      .catalog .card h3 {
+        font-size: 1.15rem;
+        color: #013352;
+      }
+      .catalog .card p {
+        font-size: 0.95rem;
+        color: #5b626c;
+      }
+      .catalog .chips {
+        margin: 0;
+      }
+      .catalog .chips li {
+        background: #f4f6f8;
+        border-color: #dde2e7;
+        color: #1b1d21;
+        font-size: 0.8rem;
+      }
+      @media (max-width: 900px) {
+        .catalog .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        .catalog .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* Banner */
+      .banner {
+        background: #07090c url("../images/infrastructure/bs200.webp") no-repeat right
+          8% center/auto 90%;
+        min-height: 460px;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        position: relative;
+        isolation: isolate;
+      }
+      .banner.full {
+        background-size: cover;
+        background-position: center;
+      }
+      .banner.full::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          90deg,
+          rgba(7, 9, 12, 0.85) 0%,
+          rgba(7, 9, 12, 0.5) 45%,
+          rgba(7, 9, 12, 0) 75%
+        );
+      }
+      .banner .wrap {
+        width: 100%;
+      }
+      .banner h1 {
+        color: #fff;
+        margin: 0 0 16px;
+        max-width: 620px;
+        font-size: clamp(2rem, 4.2vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .banner p {
+        margin: 0;
+        color: #d5e0ea;
+        font-size: 1.1rem;
+        max-width: 500px;
+      }
+      @media (max-width: 700px) {
+        .banner,
+        .banner.full {
+          display: block;
+          min-height: 0;
+          padding: calc(var(--banner-h, 56vw) + 20px) 0 28px;
+          background-size: 100% auto;
+          background-position: center top;
+        }
+        .banner.full::before {
+          display: none;
+        }
+        .banner .wrap {
+          box-sizing: border-box;
+          width: 100%;
+          padding-inline: 20px;
+        }
+        .banner h1 {
+          max-width: 100%;
+          font-size: clamp(1.5rem, 7vw, 2rem);
+          line-height: 1.2;
+          margin: 0 0 10px;
+        }
+        .banner p {
+          max-width: 100%;
+          margin: 0;
+          font-size: 0.98rem;
+          line-height: 1.55;
+        }
+      }
+      .banner[hidden] {
+        display: none !important;
+      }
+      /* Product detail */
+      .product-block .gallery {
+        width: 100%;
+      }
+      .product-block .main-img {
+        overflow: hidden;
+        border-radius: 14px;
+      }
+      .product-block .main-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+      .product-block .pthumbs {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .product-block .pthumbs button {
+        flex: 0 0 auto;
+        width: 72px;
+        height: 72px;
+        padding: 0;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        overflow: hidden;
+        background: transparent;
+        cursor: pointer;
+        opacity: 0.75;
+        transition:
+          opacity 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.15s ease;
+      }
+      .product-block .pthumbs button img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .product-block .pthumbs button[aria-current="true"] {
+        opacity: 1;
+        border-color: currentColor;
+      }
+      .product-block .pthumbs button:hover,
+      .product-block .pthumbs button:focus-visible {
+        opacity: 1;
+        transform: translateY(-1px);
+        outline: none;
+      }
+      .product-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .product-block .product-title {
+        line-height: 1.25;
+        word-wrap: break-word;
+      }
+      .product-block .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 12px;
+      }
+      .product-block .table-scroll table {
+        width: 100%;
+        min-width: 480px;
+        border-collapse: collapse;
+      }
+      .product-block .table-scroll th,
+      .product-block .table-scroll td {
+        padding: 0.75rem 0.9rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      .product-block .table-scroll th {
+        width: 38%;
+        white-space: nowrap;
+      }
+      .crumbs {
+        padding-top: 1rem;
+        padding-bottom: 0.5rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        word-break: break-word;
+      }
+      @media (max-width: 980px) {
+        .product-block .wrap.split {
+          display: grid !important;
+          grid-template-columns: 1fr !important;
+          gap: 1.5rem !important;
+        }
+        .product-block .main-img {
+          min-height: 260px !important;
+        }
+        .product-block .pthumbs button {
+          width: 68px;
+          height: 68px;
+        }
+        .product-block .table-scroll th {
+          white-space: normal;
+          width: 42%;
+        }
+      }
+      @media (max-width: 640px) {
+        .crumbs {
+          font-size: 0.85rem;
+        }
+        .product-block section {
+          padding-top: 1rem;
+          padding-bottom: 1rem;
+        }
+        .product-block .wrap.split {
+          gap: 1.15rem !important;
+        }
+        .product-block .main-img {
+          min-height: 220px !important;
+          border-radius: 12px;
+        }
+        .product-block .pthumbs {
+          gap: 8px;
+          margin-top: 10px;
+        }
+        .product-block .pthumbs button {
+          width: 64px;
+          height: 64px;
+          border-radius: 8px;
+        }
+        .product-block .product-title {
+          font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+          margin-bottom: 0.35rem;
+        }
+        .product-block .product-sub {
+          font-size: 0.98rem;
+          margin-bottom: 0.75rem;
+        }
+        .product-actions {
+          gap: 10px;
+          width: 100%;
+        }
+        .product-actions .btn {
+          flex: 1 1 100%;
+          text-align: center;
+          justify-content: center;
+        }
+        .product-block .table-scroll {
+          margin: 0 -4px;
+          padding-bottom: 4px;
+        }
+        .product-block .table-scroll table {
+          min-width: 420px;
+          font-size: 0.92rem;
+        }
+        .product-block .table-scroll th,
+        .product-block .table-scroll td {
+          padding: 0.65rem 0.7rem;
+        }
+        .product-block .table-scroll th {
+          width: 40%;
+        }
+        form[data-inquiry] {
+          display: grid;
+          gap: 0.85rem;
+        }
+        form[data-inquiry] label {
+          display: block;
+          width: 100%;
+        }
+        form[data-inquiry] input,
+        form[data-inquiry] textarea {
+          width: 100%;
+          max-width: 100%;
+          box-sizing: border-box;
+        }
+      }
+      @media (max-width: 380px) {
+        .product-block .pthumbs button {
+          width: 56px;
+          height: 56px;
+        }
+        .product-block .table-scroll table {
+          min-width: 360px;
+          font-size: 0.88rem;
+        }
+      }
+      /* Specifications */
+      #product #specs {
+        font-family: Lato, "Segoe UI", Arial, sans-serif;
+        padding-block: clamp(1.5rem, 4vw, 3.5rem);
+      }
+      #product #specs h2 {
+        font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem);
+        font-weight: 900 !important;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        color: #013352;
+        margin: 0 0 1.25rem;
+      }
+      #product #specs .table-scroll {
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        border: 1px solid #dde2e7;
+        border-radius: 12px;
+      }
+      #product #specs table {
+        display: table;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1.02rem);
+      }
+      #product #specs tr + tr {
+        border-top: 1px solid #e6eaee;
+      }
+      #product #specs th,
+      #product #specs td {
+        border: 0;
+        background: transparent;
+        padding: 1rem clamp(0.9rem, 2vw, 1.5rem);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      #product #specs th {
+        width: 30%;
+        white-space: normal;
+        font-size: 0.78rem;
+        font-weight: 900 !important;
+        line-height: 1.9;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #013352 !important;
+      }
+      #product #specs td {
+        font-weight: 400;
+        line-height: 1.65;
+        letter-spacing: 0.012em;
+        color: #1b1d21;
+        font-variant-numeric: tabular-nums;
+      }
+      #product #specs td a {
+        font-weight: 700;
+        color: #0079cc;
+        text-underline-offset: 3px;
+      }
+      @media (max-width: 640px) {
+        #product #specs table,
+        #product #specs tbody,
+        #product #specs tr,
+        #product #specs th,
+        #product #specs td {
+          display: block;
+          width: 100%;
+          box-sizing: border-box;
+        }
+        #product #specs tr {
+          padding: 0.85rem 1rem;
+        }
+        #product #specs th {
+          padding: 0 0 0.2rem;
+          font-size: 0.74rem;
+        }
+        #product #specs td {
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <div class="banner full">
+      <div class="wrap">
+        <h1>NVIDIA HGX B200 Systems</h1>
+        <p>
+          8-GPU Blackwell servers for enterprise AI and HPC workloads.
+        </p>
+      </div>
+    </div>
+
+    <main id="product" hidden>
+      <div class="wrap crumbs">
+        <a href="../index.html">Home</a> /
+        <a id="back" href="#">HGX B200 Systems</a> /
+        <span id="product-crumb"></span>
+      </div>
+      <div id="product-view"></div>
+      <section class="alt">
+        <div class="wrap split">
+          <div>
+            <h2>Procurement inquiry</h2>
+            <p class="muted">
+              Tell us the quantity, location and timeline for your HGX B200
+              deployment, and share any configuration or networking requirements
+              you already have.
+            </p>
+            <p class="muted">
+              Our team will assess your requirements, review the configuration
+              and compliance needs, and coordinate sourcing and delivery with
+              you.
+            </p>
+          </div>
+          <div>
+            <form data-inquiry novalidate aria-label="Procurement inquiry">
+              <label
+                >Name<input name="name" required autocomplete="name" /><span
+                  class="err"
+                ></span
+              ></label>
+              <label
+                >Company<input
+                  name="company"
+                  required
+                  autocomplete="organization" /><span class="err"></span
+              ></label>
+              <label
+                >Business email<input
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email" /><span class="err"></span
+              ></label>
+              <label
+                >Quantity<input name="qty" inputmode="numeric" required /><span
+                  class="err"
+                ></span
+              ></label>
+              <label class="full"
+                >Product or infrastructure requirement<input
+                  name="req"
+                  required /><span class="err"></span
+              ></label>
+              <label
+                >Deployment country or location<input
+                  name="loc"
+                  required /><span class="err"></span
+              ></label>
+              <label
+                >Required delivery timeframe<input name="time" required /><span
+                  class="err"
+                ></span
+              ></label>
+              <label class="full"
+                >Additional technical or compliance notes<textarea
+                  name="notes"
+                  rows="4"
+                ></textarea>
+              </label>
+              <div class="full">
+                <button class="btn" type="submit">Submit requirement</button>
+              </div>
+              <p class="form-status full" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main class="wrap catalog">
+      <div class="layout">
+        <div>
+          <div id="view"></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="../js/navigation.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+      /* ===== HGX B200 SYSTEMS ONLY ===== */
+
+      const item = (brand, model, description, specs = {}, datasheet = "") => ({
+        brand,
+        model,
+        description,
+        specs,
+        datasheet,
+      });
+
+      const PRODUCTS = [
+        item(
+          "Supermicro",
+          "Supermicro GPU SuperServer SYS-822GS-NBRT",
+          "NVIDIA HGX B200 8-GPU platform with 8× B200 GPUs (180GB each), NVLink with NVSwitch, and Dual Intel Xeon 6700/6500 series processors in an 8U air-cooled rackmount design.",
+          {
+            formFactor: "8U",
+            cooling: "Air",
+            gpus: 8,
+            memoryPerGpu: "180 GB",
+          },
+          "https://www.supermicro.com/en/products/system/datasheet/sys-822gs-nbrt?utm_source=chatgpt.com",
+        ),
+        item(
+          "ASUS",
+          "ASUS ESC NB8-E11",
+          "NVIDIA Blackwell HGX B200 8-GPU platform with 1,800GB/s GPU-to-GPU bandwidth, dedicated GPU-to-NIC topology, and Enterprise AI Factory architecture.",
+          {
+            formFactor: "10U",
+            cooling: "Air",
+            gpus: 8,
+            memoryPerGpu: "180 GB",
+          },
+          "https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NB8-E11/DataSheet/DataSheet_ESC_NB8-E11_20250529.pdf?utm_source=chatgpt.com",
+        ),
+        item(
+          "GIGABYTE",
+          "GIGABYTE G893-SD1-AAX5",
+          "NVIDIA HGX B200 8-GPU platform with 8× B200 SXM GPUs, 1,800GB/s GPU-to-GPU bandwidth, NVLink and NVSwitch, and NVIDIA BlueField-3 DPU compatibility.",
+          {
+            formFactor: "8U",
+            cooling: "Server cooling configuration",
+            gpus: 8,
+            "GPU memory": "1,440GB total",
+          },
+          "https://download.gigabyte.com/FileList/DataSheet/g893-sd1-aax5_datasheet_v1.0.pdf?utm_source=chatgpt.com",
+        ),
+      ];
+
+      const pdfLink = (url) =>
+        `<a href="${url}" target="_blank" rel="noopener">Download PDF</a>`;
+
+      const PAGE = {
+        "Supermicro GPU SuperServer SYS-822GS-NBRT": {
+          sub: "8U air-cooled | 8× B200 · 180 GB each (1,440 GB total)",
+          note: "NVIDIA HGX B200 8-GPU platform with NVIDIA NVLink with NVSwitch, Dual Intel Xeon 6700/6500 series processors, and air-cooled 8U rackmount design.",
+          image: "../images/infrastructure/bs200-2.webp",
+          rows: [
+            ["GPU", "8× B200 SXM6"],
+            ["GPU memory", "1,440GB total"],
+            ["CPU", "Dual Intel Xeon"],
+            ["Memory", "32 DDR5 ECC RDIMM slots"],
+            ["Maximum RAM", "Up to 8TB"],
+            ["Storage", "8× E1.S NVMe + 2× M.2"],
+            ["Networking", "2× 10GbE"],
+            ["Expansion", "PCIe 5.0"],
+            ["Power supply", "6× 6600W redundant"],
+            ["Cooling", "Air-cooled"],
+            ["Form factor", "8U"],
+            ["Warranty and support", '<span class="tag">Pending client approval</span>'],
+            ["Datasheet", pdfLink("https://www.supermicro.com/en/products/system/datasheet/sys-822gs-nbrt?utm_source=chatgpt.com")],
+          ],
+        },
+        "ASUS ESC NB8-E11": {
+          sub: "10U air-cooled | 8× NVIDIA B200 · 180 GB each (1,440 GB total)",
+          note: "NVIDIA Blackwell HGX B200 8-GPU platform with 1,800GB/s GPU-to-GPU bandwidth, dedicated GPU-to-NIC topology, air-cooled thermal design, and Enterprise AI Factory architecture.",
+          image: "../images/infrastructure/bs200.webp",
+          rows: [
+            ["GPU", "8× NVIDIA B200"],
+            ["GPU memory", "1,440GB total"],
+            ["CPU", "Dual 4th/5th Gen Intel Xeon"],
+            ["Memory", "32 DDR5 DIMM slots"],
+            ["Maximum RAM", "Up to 8TB"],
+            ["Storage", "10× 2.5-inch hot-swap bays"],
+            ["M.2", "2× M.2"],
+            ["Networking", "2× 10GbE"],
+            ["Expansion", "Up to 11 PCIe slots"],
+            ["Power supply", "5+1 3000W Titanium"],
+            ["Cooling", "Air-cooled"],
+            ["Form factor", "10U"],
+            ["Warranty and support", '<span class="tag">Pending client approval</span>'],
+            ["Datasheet", pdfLink("https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NB8-E11/DataSheet/DataSheet_ESC_NB8-E11_20250529.pdf?utm_source=chatgpt.com")],
+          ],
+        },
+        "GIGABYTE G893-SD1-AAX5": {
+          sub: "8U | 8× NVIDIA HGX B200 SXM · 1,800 GB/s GPU-to-GPU",
+          note: "NVIDIA HGX B200 8-GPU platform with NVIDIA NVLink and NVSwitch, Dual Intel Xeon Scalable processors, and compatibility with NVIDIA BlueField-3 DPUs for Enterprise AI and HPC architecture.",
+          image: "../images/infrastructure/bs200-1.webp",
+          rows: [
+            ["GPU", "8× NVIDIA HGX B200"],
+            ["GPU memory", "1,440GB total"],
+            ["CPU", "Dual 4th/5th Gen Intel Xeon"],
+            ["Memory", "32 DDR5 RDIMM slots"],
+            ["Chipset", "Intel C741"],
+            ["Storage", "8× 2.5-inch NVMe/SATA"],
+            ["M.2", "2× M.2"],
+            ["Networking", "2× 10GbE"],
+            ["Expansion", "PCIe Gen5"],
+            ["Power supply", "6+6 3000W Titanium"],
+            ["Cooling", "Server cooling configuration"],
+            ["Form factor", "8U"],
+            ["Warranty and support", '<span class="tag">Pending client approval</span>'],
+            ["Datasheet", pdfLink("https://download.gigabyte.com/FileList/DataSheet/g893-sd1-aax5_datasheet_v1.0.pdf?utm_source=chatgpt.com")],
+          ],
+        },
+      };
+
+      const GALLERY = {};
+
+      const IMAGES = {
+        "Supermicro GPU SuperServer SYS-822GS-NBRT":
+          "../images/infrastructure/bs200-2.webp",
+        "ASUS ESC NB8-E11": "../images/infrastructure/bs200.webp",
+        "GIGABYTE G893-SD1-AAX5": "../images/infrastructure/bs200-1.webp",
+      };
+
+      const LABELS = {
+        gpus: "GPUs",
+        memoryPerGpu: "Memory per GPU",
+        formFactor: "Form factor",
+        cooling: "Cooling",
+        cpu: "CPU",
+        cpus: "CPU",
+        dimms: "DIMM slots",
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      /* Banner height for mobile */
+      (function setBannerHeight() {
+        const el = document.querySelector(".banner");
+        const size = new Image();
+        size.onload = () =>
+          el.style.setProperty(
+            "--banner-h",
+            (100 * size.naturalHeight) / size.naturalWidth + "vw",
+          );
+        size.src = "../images/infrastructure/bs200.webp";
+      })();
+
+      function photo(p) {
+        const src = IMAGES[p.model];
+        if (src)
+          return `<div class="ph"><img src="${src}" alt="${p.model}" onerror="this.onerror=null;this.src=this.src.replace('.png','.webp')"></div>`;
+        return `<div class="ph">Image pending</div>`;
+      }
+
+      function cards() {
+        return `<div class="grid">${PRODUCTS.map(
+          (p, i) => `
+    <article class="card">
+      ${photo(p)}
+      <div class="body">
+        <span class="meta">${p.brand} · HGX B200</span>
+        <h3>${p.model}</h3>
+        <p>${p.description}</p>
+        <ul class="chips">${Object.entries(p.specs)
+          .slice(0, 3)
+          .map(([k, v]) => `<li>${LABELS[k] || k}: ${v}</li>`)
+          .join("")}</ul>
+        <button type="button" data-id="${i}">View details</button>
+      </div>
+    </article>`,
+        ).join("")}</div>`;
+      }
+
+      function pageData(p) {
+        const d = PAGE[p.model] || {
+          sub: `${p.specs.formFactor || ""} ${(p.specs.cooling || "").toLowerCase()}-cooled | 8× B200 · 180 GB each`,
+          note: p.description,
+          rows: [
+            ["Reference system model", p.model],
+            ["Datasheet", p.datasheet ? pdfLink(p.datasheet) : "Pending"],
+          ],
+        };
+        return {
+          ...d,
+          rows: d.rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join(""),
+        };
+      }
+
+      const slug = (s) =>
+        s
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+
+      function detail(i) {
+        const p = PRODUCTS[i];
+        const d = pageData(p);
+        document.querySelector(".banner").hidden = true;
+        document.querySelector("main.catalog").hidden = true;
+        $("product").hidden = false;
+        $("product-crumb").textContent = p.model;
+        document.title = p.model + " | CCSL";
+        const main = d.image
+          ? `<div class="img-ph main-img has-img" style="min-height:340px"><img src="${d.image}" alt="${p.model}"></div>`
+          : `<div class="img-ph main-img" style="min-height:340px">Image pending</div>`;
+        const photos = [d.image, ...(GALLERY[p.model] || [])].filter(Boolean);
+        const thumbs = photos.length
+          ? `<div class="pthumbs">${photos
+              .map(
+                (src, n) =>
+                  `<button type="button" data-src="${src}" aria-label="Photo ${n + 1}" ${
+                    n === 0 ? 'aria-current="true"' : ""
+                  }><img src="${src}" alt=""></button>`,
+              )
+              .join("")}</div>`
+          : "";
+        $("product-view").innerHTML = `
+    <div class="product-block">
+      <section>
+        <div class="wrap split">
+          <div class="gallery">${main}${thumbs}</div>
+          <div>
+            <h1 class="product-title">${p.model}</h1>
+            <p class="product-sub">${d.sub}</p>
+            <p class="muted">${d.note}</p>
+            <div class="product-actions">
+              <a class="btn" href="../index.html#quote">Request a Quotation</a>
+              <a class="btn ghost" id="view-specs" href="#specs">View Specifications</a>
+              ${
+                p.datasheet
+                  ? `<a class="btn ghost" href="${p.datasheet}" target="_blank" rel="noopener">Download datasheet</a>`
+                  : ""
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="alt" id="specs">
+        <div class="wrap">
+          <h2>Specifications</h2>
+          <div class="table-scroll"><table><tbody>${d.rows}</tbody></table></div>
+        </div>
+      </section>
+      <div id="presentation-slot"></div>
+    </div>`;
+        loadPresentation(slug(p.model));
+        $("view-specs").onclick = (e) => {
+          e.preventDefault();
+          $("specs").scrollIntoView({ behavior: "smooth" });
+        };
+        scrollTo(0, 0);
+      }
+
+      let activePresentationSlug = "";
+      function loadPresentation(productSlug) {
+        const slot = $("presentation-slot");
+        if (!slot) return;
+        activePresentationSlug = productSlug;
+        const url = `presentations/${productSlug}.html`;
+        fetch(url)
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.text();
+          })
+          .then((html) => {
+            if (activePresentationSlug !== productSlug) return;
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const section = doc.querySelector("#presentation");
+            slot.innerHTML = section ? section.outerHTML : doc.body.innerHTML;
+          })
+          .catch(() => {
+            if (activePresentationSlug !== productSlug) return;
+            slot.innerHTML = `<iframe src="${url}" title="Product Presentation" style="width:100%;border:0;min-height:520px;display:block" onload="try{this.style.height=this.contentWindow.document.body.scrollHeight+'px'}catch(e){}"></iframe>`;
+          });
+      }
+
+      function showList() {
+        document.querySelector(".banner").hidden = false;
+        $("product").hidden = true;
+        document.querySelector("main.catalog").hidden = false;
+        document.title = "NVIDIA HGX B200 Systems | CCSL";
+        $("view").innerHTML = cards();
+      }
+
+      /* Event: view details */
+      $("view").onclick = (e) => {
+        const b = e.target.closest("[data-id]");
+        if (b) {
+          location.hash = "p/" + slug(PRODUCTS[+b.dataset.id].model);
+        }
+      };
+
+      /* Event: thumbnail switch */
+      $("product-view").onclick = (e) => {
+        const b = e.target.closest("[data-src]");
+        if (!b) return;
+        const img = document.querySelector("#product-view .main-img img");
+        if (img) img.src = b.dataset.src;
+        document
+          .querySelectorAll("#product-view [data-src]")
+          .forEach((t) => t.toggleAttribute("aria-current", false));
+        b.setAttribute("aria-current", "true");
+      };
+
+      /* Back to list */
+      $("back").onclick = (e) => {
+        e.preventDefault();
+        location.hash = "";
+      };
+
+      function route() {
+        const hash = location.hash.slice(1);
+        if (hash.startsWith("p/")) {
+          const i = PRODUCTS.findIndex((p) => slug(p.model) === hash.slice(2));
+          if (i >= 0) return detail(i);
+        }
+        showList();
+      }
+
+      window.addEventListener("hashchange", route);
+      route();
+    </script>
+  </body>
+</html>
