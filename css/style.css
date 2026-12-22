@@ -675,7 +675,8 @@ textarea {
   transform: translate3d(-120px, 0, 0);
 }
 /* JS chalne par (is-active kisi aur par ho) pehli image ka default hata do */
-.hero2-img:has(.slide.is-active) .slide:first-child:not(.is-active):not(.is-prev) {
+.hero2-img:has(.slide.is-active)
+  .slide:first-child:not(.is-active):not(.is-prev) {
   opacity: 0;
   transform: translate3d(120px, 0, 0);
 }
@@ -1365,50 +1366,91 @@ textarea {
   .industries .card {
     transition: none;
   }
-}/* CCSL polish layer: layout aur images same. Sab CSS files ke BAAD load karein. */
+} /* CCSL polish layer: layout aur images same. Sab CSS files ke BAAD load karein. */
 
 /* ---------- Typography rhythm ---------- */
-h1, h2 { text-wrap: balance; }
+h1,
+h2 {
+  text-wrap: balance;
+}
 #capabilities h2,
 .platforms h2,
 .process h2,
 .industries h2,
-#about h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.25; }
+#about h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.25;
+}
 
 /* ---------- Hero ---------- */
-.hero2 { background: #f4f8fb; }
-.hero2 h1 { color: var(--deep); }
-.hero2-text .muted { font-size: 1.12rem; max-width: 52ch; }
+.hero2 {
+  background: #f4f8fb;
+}
+.hero2 h1 {
+  color: var(--deep);
+}
+.hero2-text .muted {
+  font-size: 1.12rem;
+  max-width: 52ch;
+}
 
 /* ---------- Buttons ---------- */
-.btn { padding: 14px 26px; transition: background 0.2s, box-shadow 0.2s, border-color 0.2s, translate 0.2s; }
+.btn {
+  padding: 14px 26px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s,
+    translate 0.2s;
+}
 .btn:not(.ghost):not(.light) {
   background: #0079cc;
   box-shadow: 0 8px 20px rgba(0, 122, 204, 0.28);
 }
-.btn:not(.ghost):not(.light):hover { background: #0068b5; }
+.btn:not(.ghost):not(.light):hover {
+  background: #0068b5;
+}
 
 /* ---------- Promo cards ---------- */
-.promo { background: #013352; }
-.promo:hover { background: #012840; }
+.promo {
+    background: #0079cc;
+
+}
+.promo:hover {
+    background: #0068b5;
+
+}
 
 /* ---------- Capabilities ---------- */
-.caps { background: #07090c; }
-.caps h2 { color: #fff; }
-.cap-card h3 { color: #e8ebef; transition: color 0.2s; }
-.cap-card p { color: #9aa1ab; font-size: 1rem; }
-.cap-card:hover h3 { color: var(--accent); }
+.caps {
+  background: #07090c;
+}
+.caps h2 {
+  color: #fff;
+}
+.cap-card h3 {
+  color: #e8ebef;
+  transition: color 0.2s;
+}
+.cap-card p {
+  color: #9aa1ab;
+  font-size: 1rem;
+}
+.cap-card:hover h3 {
+  color: var(--accent);
+}
 
 /* ---------- Industries: navy band ---------- */
 section.industries {
-  background: #013352;
+ background: #07090c; /* pehle #013352 tha */
   color: #fff;
 }
-.industries .muted { color: #b8c7d6; }
+.industries .muted {
+  color: #b8c7d6;
+}
 .industries .card {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(255, 255, 255, 0.14);
-  border-top: 2px solid var(--blue-solid);
 }
 .industries .card:hover {
   background: rgba(255, 255, 255, 0.09);
@@ -1419,13 +1461,17 @@ section.industries {
 #about form {
   background: #fff;
   border: 1px solid var(--border);
-  border-top: 4px solid var(--blue-solid);
   border-radius: 8px;
   padding: 28px;
   box-shadow: 0 18px 48px rgba(1, 51, 82, 0.1);
 }
 #about input,
-#about textarea { background: #f7f9fb; transition: border-color 0.2s, box-shadow 0.2s; }
+#about textarea {
+  background: #f7f9fb;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
 #about input:focus,
 #about textarea:focus {
   background: #fff;
@@ -1434,45 +1480,105 @@ section.industries {
 }
 
 @media (max-width: 600px) {
-  #about form { grid-template-columns: 1fr; padding: 20px; }
+  #about form {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .cap-card h3, #about input, #about textarea { transition: none; }
+  .btn,
+  .cap-card h3,
+  #about input,
+  #about textarea {
+    transition: none;
+  }
 }
 
 /* ---------- style.css ke purane gradients bhi solid ---------- */
-.platforms { background: var(--bg); }
+.platforms {
+  background: var(--bg);
+}
 .platforms h2::after,
 .platforms .card::before,
 .process h2::after,
-.industries h2::after { background: var(--blue-solid); }
+.industries h2::after {
+  background: var(--blue-solid);
+}
 
 /* ---------- Typography ---------- */
-body { font-size: 1.05rem; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-h1, h2 { letter-spacing: -0.01em; }
-h3 { line-height: 1.35; }
-p { text-wrap: pretty; }
-.hero2 h1 { font-weight: 700; line-height: 1.18; }
-#capabilities h2, .platforms h2, .process h2, .industries h2, #about h2 { font-weight: 700; }
-.industries .intro, #about .split > div:first-child p { max-width: 62ch; }
-.btn { font-size: 0.95rem; letter-spacing: 0.06em; }
+body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2 {
+  letter-spacing: -0.01em;
+}
+h3 {
+  line-height: 1.35;
+}
+p {
+  text-wrap: pretty;
+}
+.hero2 h1 {
+  font-weight: 700;
+  line-height: 1.18;
+}
+#capabilities h2,
+.platforms h2,
+.process h2,
+.industries h2,
+#about h2 {
+  font-weight: 700;
+}
+.industries .intro,
+#about .split > div:first-child p {
+  max-width: 62ch;
+}
+.btn {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
 
 /* ---------- Animations ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
 
   /* page load: hero text aur promo cards */
-  .hero2-text > * { animation: rise 0.7s ease both; }
-  .hero2-text > .muted { animation-delay: 0.12s; }
-  .hero2-text > .actions { animation-delay: 0.24s; }
-  .promo { animation: rise 0.7s ease 0.35s both; }
+  .hero2-text > * {
+    animation: rise 0.7s ease both;
+  }
+  .hero2-text > .muted {
+    animation-delay: 0.12s;
+  }
+  .hero2-text > .actions {
+    animation-delay: 0.24s;
+  }
+  .promo {
+    animation: rise 0.7s ease 0.35s both;
+  }
 
   /* scroll par reveal (jo browser support na kare wahan content normal dikhega) */
   @supports (animation-timeline: view()) {
-    .caps h2, .cap-card,
-    .platforms h2, .platforms .card,
-    .process h2, .process .steps li,
-    .industries h2, .industries .card,
+    .caps h2,
+    .cap-card,
+    .platforms h2,
+    .platforms .card,
+    .process h2,
+    .process .steps li,
+    .industries h2,
+    .industries .card,
     #about .split > div {
       animation: rise linear both;
       animation-timeline: view();
@@ -1480,11 +1586,19 @@ p { text-wrap: pretty; }
     }
   }
 
-  .btn:hover { translate: 0 -2px; }
-}/* ---------- Basic animation ---------- */
+  .btn:hover {
+    translate: 0 -2px;
+  }
+} /* ---------- Basic animation ---------- */
 @keyframes fadeUp {
-  from { opacity: 0; translate: 0 30px; }
-  to   { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 .hero2-text,
@@ -1498,5 +1612,213 @@ p { text-wrap: pretty; }
   animation: fadeUp 0.8s ease both;
 }
 
-.hero2-art { animation-delay: 0.2s; }
-.promo-row { animation-delay: 0.4s; }
+.hero2-art {
+  animation-delay: 0.2s;
+}
+.promo-row {
+  animation-delay: 0.4s;
+}
+
+/* ========== Client fixes: apni style.css ke BILKUL END mein paste karein ==========
+   Design, colors, sections aur layout aap ke hi rehte hain. */
+
+/* 1. Font: futuristic ki jagah corporate */
+body,
+h1,
+h2,
+h3,
+h4,
+.logo,
+.cap-card h3,
+.platforms .card h3,
+.platforms .card::after,
+.site-footer h4,
+.process .steps li::before {
+  font-family: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
+}
+#capabilities h2,
+.platforms h2,
+.process h2,
+.industries h2,
+#about h2,
+.hero2 h1 {
+  font-weight: 600;
+}
+
+/* 2. Buttons */
+.nav-btn,
+.dropdown a,
+.btn {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.btn {
+  padding: 11px 22px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.btn:hover {
+  translate: none;
+}
+
+/* 3. Shadows */
+.btn:not(.ghost):not(.light),
+.promo,
+.promo:hover,
+.platforms .card,
+.platforms .card:hover,
+#about form {
+  box-shadow: none;
+}
+.dropdown {
+  box-shadow: 0 4px 12px rgba(27, 29, 33, 0.08);
+}
+.promo h3 {
+  text-shadow: none;
+}
+.pdp .main-img .v {
+  filter: none;
+}
+
+/* 4. Animations aur hover movement */
+*,
+*::before,
+*::after {
+  animation: none !important;
+}
+.promo:hover,
+.platforms .card:hover,
+.cap-card:hover .cap-img img {
+  transform: none;
+}
+.hero2-img .slide,
+.hero2-img .slide.is-active,
+.hero2-img .slide.is-prev {
+  transform: none !important;
+}
+
+/* 5. Spacing aur alignment */
+section,
+.hero2,
+.caps,
+.pdp {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+.caps h2 {
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#capabilities h2,
+.platforms h2,
+.process h2,
+#about h2 {
+  margin-bottom: 32px;
+}
+.caps-grid {
+  gap: 24px;
+}
+.hero2-text {
+  padding: 0;
+}
+.promo-row {
+  margin-top: 0;
+}
+.nav-list,
+.header-cta {
+  top: 0;
+  left: 0;
+}
+
+/* 6. Gaming/startup feel */
+.promo,
+.platforms .card {
+  border-radius: 6px;
+}
+.pdp .stage,
+.pdp .stage .s1,
+.pdp .stage .s2 {
+  clip-path: none;
+}
+.site-footer h4 {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@media (max-width: 600px) {
+  section,
+  .hero2,
+  .caps,
+  .pdp {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+/* =========================================================
+   CCSL – Corporate typography update
+   Microway-inspired Lato font system
+   ========================================================= */
+body {
+  font-family: "Lato", Arial, sans-serif;
+  font-weight: 400;
+}
+
+/* Professional, consistent heading typography */
+h1,
+h2,
+h3,
+h4,
+.logo,
+.cap-card h3,
+.platforms .card h3,
+.site-footer h4 {
+  font-family: "Lato", Arial, sans-serif;
+  font-weight: 700;
+}
+
+/* Body copy and technical/product descriptions */
+p,
+li,
+small,
+.muted,
+.product-sub,
+.pdp,
+.cap-card,
+.platforms .card,
+.site-footer {
+  font-family: "Lato", Arial, sans-serif;
+  font-weight: 400;
+}
+
+/* Navigation */
+.nav-btn,
+.dropdown a {
+  font-family: "Lato", Arial, sans-serif;
+  font-weight: 600;
+}
+
+/* Buttons and calls to action */
+.btn,
+button,
+input[type="submit"],
+input[type="button"] {
+  font-family: "Lato", Arial, sans-serif;
+  font-weight: 700;
+}
+
+/* Forms */
+input,
+select,
+textarea {
+  font-family: "Lato", Arial, sans-serif;
+  font-weight: 400;
+}
+
+/* Decorative counters use the same corporate typeface */
+.platforms .card::after,
+.process .steps li::before {
+  font-family: "Lato", Arial, sans-serif;
+  font-weight: 700;
+}

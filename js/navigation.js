@@ -5,8 +5,15 @@
       ['Turnkey GPU Clusters', 'pages/turnkey-gpu-clusters.html']
     ]],
     ['Systems & Components', [
-      ['HGX B300 Systems', 'pages/hgx-b300.html'],
-      ['HGX H100 SYSTEMS', 'pages/hgx-h200.html']
+      ['HGX B300 Systems', 'pages/catalog.html#b300'],
+      // ['HGX B200 Systems', 'pages/catalog.html#b200'],
+      // ['HGX H200 Systems', 'pages/catalog.html#h200'],
+      // ['HGX H100 Systems', 'pages/catalog.html#h100'],
+      // ['GB300 Rack-Scale Systems', 'pages/catalog.html#cluster'],
+      // ['Enterprise GPU Accelerators', 'pages/catalog.html#gpu'],
+      // ['Networking', 'pages/catalog.html#networking'],
+      // ['Storage', 'pages/catalog.html#storage'],
+      // ['Associated Server Components', 'pages/catalog.html#components']
     ]],
     ['Company', [
       ['Contact Us', 'index.html#contact']
@@ -38,8 +45,8 @@
       '<h4>Central Computers Sub LLC</h4><p>Enterprise AI Infrastructure &amp; HPC Procurement. Delaware, United States.</p></div>' +
       '<div><h4>Solutions</h4><ul><li><a href="' + root + 'pages/turnkey-gpu-clusters.html">Turnkey GPU Clusters</a></li></ul></div>' +
       '<div><h4>Systems & Components</h4><ul>' +
-        '<li><a href="' + root + 'pages/hgx-b300.html">HGX B300 Systems</a></li>' +
-        '<li><a href="' + root + 'pages/hgx-h200.html">HGX H100 SYSTEMS</a></li>' +
+        '<li><a href="' + root + 'pages/catalog.html#b300">HGX B300 Systems</a></li>' +
+        '<li><a href="' + root + 'pages/catalog.html#h200">HGX H200 Systems</a></li>' +
       '</ul></div>' +
       '<div><h4>Company</h4><ul>' +
         '<li><a href="' + root + 'index.html#about">About CCSL</a></li>' +
