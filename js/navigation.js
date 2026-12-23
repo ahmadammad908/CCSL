@@ -7,10 +7,10 @@
     ['Systems & Components', [
       ['HGX B300 Systems', '../pages/hgx-b300.html'],
       ['HGX B200 Systems', '../pages/hgx-b200.html'],
-      // ['HGX H200 Systems', 'pages/catalog.html#h200'],
-      // ['HGX H100 Systems', 'pages/catalog.html#h100'],
-      // ['GB300 Rack-Scale Systems', 'pages/catalog.html#cluster'],
-      // ['Enterprise GPU Accelerators', 'pages/catalog.html#gpu'],
+      ['HGX H200 Systems', '../pages/hgx-h200.html'],
+      ['HGX H100 Systems', '../pages/hgx-h100.html'],
+      ['GB300 Rack-Scale Systems', '../pages/GB300-systems.html'],
+      ['Enterprise GPU Accelerators', '../pages/enterprise-gpu-accelerators.html'],
       // ['Networking', 'pages/catalog.html#networking'],
       // ['Storage', 'pages/catalog.html#storage'],
       // ['Associated Server Components', 'pages/catalog.html#components']

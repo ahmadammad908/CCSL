@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Enterprise GPU Accelerators | CCSL</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+<link rel="stylesheet" href="../css/presentation.css" />
+<style>
+.catalog{padding:32px 24px 64px}
+.catalog h1{margin-bottom:4px}
+.catalog .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+.catalog button{font:inherit;cursor:pointer;border:1px solid #dde2e7;background:#fff;border-radius:4px;padding:9px 14px}
+.catalog .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.catalog .card{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;background:#fff;border:1px solid #dde2e7;border-radius:8px;overflow-wrap:anywhere}
+.catalog .card:hover{border-color:#0079cc}
+.catalog .card h3,.catalog .card p{margin:0}
+.catalog .card button{margin-top:auto;border-color:#0079cc;color:#0079cc;font-weight:700}
+.catalog .card button:hover{background:#0079cc;color:#fff}
+.catalog .ph{display:grid;place-items:center;aspect-ratio:4/3;background:#f4f6f8;border-bottom:1px solid #dde2e7;overflow:hidden}
+.catalog .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.catalog .card .body{display:flex;flex-direction:column;gap:10px;flex:1;padding:20px}
+.catalog .card .meta{font-size:.82rem;font-weight:700;color:#0079cc}
+.catalog .card h3{font-size:1.15rem;color:#013352}
+.catalog .card p{font-size:.95rem;color:#5b626c}
+.catalog .card .card-desc{font-size:.88rem;color:#5b626c;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.catalog .chips{margin:0}
+.catalog .chips li{background:#f4f6f8;border-color:#dde2e7;color:#1b1d21;font-size:.8rem}
+@media(max-width:900px){.catalog .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.catalog .grid{grid-template-columns:1fr}}
+
+/* ===== SIMPLE MODERN BANNER ===== */
+.banner{
+  background:#07090c;
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.banner .wrap{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+  gap:40px;
+  padding-block:56px;
+}
+.banner .copy h1{
+  color:#fff;
+  margin:0 0 12px;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:-.01em;
+}
+.banner .copy p{
+  margin:0;
+  color:#a8b6c4;
+  font-size:1.05rem;
+  line-height:1.6;
+  max-width:560px;
+}
+.banner .media{
+  border-radius:14px;
+  overflow:hidden;
+  background:#0d1117;
+  border:1px solid rgba(255,255,255,.08);
+  aspect-ratio:16/10;
+}
+.banner .media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+@media(max-width:800px){
+  .banner .wrap{grid-template-columns:1fr;gap:24px;padding-block:36px;padding-inline:20px}
+  .banner .copy p{max-width:none}
+}
+@media(max-width:600px){
+  .banner .wrap{padding-block:28px;gap:18px;padding-inline:16px}
+  .banner .copy h1{font-size:1.45rem;line-height:1.2;margin-bottom:8px}
+  .banner .copy p{font-size:.95rem;line-height:1.55}
+  .banner .media{border-radius:10px}
+}
+.banner[hidden]{display:none!important}
+
+/* ===== DETAIL PAGE: IMAGE SIZE FIX ===== */
+.product-block .wrap.split{
+  display:grid !important;
+  grid-template-columns:1.2fr 1fr !important;
+  gap:2rem !important;
+  align-items:start;
+}
+.product-block .gallery{width:100%}
+.product-block .main-img{
+  overflow:hidden;
+  border-radius:14px;
+  display:block;
+  aspect-ratio:16/10;
+  background:#f4f6f8;
+  width:100%;
+}
+.product-block .main-img img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:14px;
+}
+.gallery .thumbs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:10px;
+}
+.gallery .thumbs button{
+  padding:0;
+  border:1px solid #dde2e7;
+  border-radius:8px;
+  overflow:hidden;
+  background:#fff;
+  cursor:pointer;
+  aspect-ratio:4/3;
+}
+.gallery .thumbs button img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.gallery .thumbs button:hover{border-color:#0079cc}
+.gallery .thumbs button.active{border-color:#0079cc;box-shadow:0 0 0 2px rgba(0,121,204,.2)}
+.product-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.product-block .product-title{line-height:1.25;word-wrap:break-word}
+.crumbs{padding-top:1rem;padding-bottom:.5rem;font-size:.95rem;line-height:1.5;word-break:break-word}
+@media(max-width:980px){
+  .product-block .wrap.split{grid-template-columns:1fr !important}
+}
+@media(max-width:640px){
+  .crumbs{font-size:.85rem}
+  .product-actions .btn{flex:1 1 100%;text-align:center;justify-content:center}
+  form[data-inquiry]{display:grid;gap:.85rem}
+  form[data-inquiry] label{display:block}
+  form[data-inquiry] input,form[data-inquiry] textarea{width:100%;box-sizing:border-box}
+  .product-block .product-title{font-size:1.35rem}
+  .product-block .main-img{border-radius:10px}
+  .gallery .thumbs{gap:8px}
+}
+#product #specs{font-family:Lato,"Segoe UI",Arial,sans-serif;padding-block:clamp(1.5rem,4vw,3.5rem)}
+#product #specs h2{font-size:clamp(1.4rem,1.1rem + 1.4vw,2rem);font-weight:900!important;color:#013352;margin:0 0 1.25rem}
+#product #specs .table-scroll{background:#fff;border:1px solid #dde2e7;border-radius:12px}
+#product #specs table{width:100%;table-layout:fixed;border-collapse:collapse}
+#product #specs tr+tr{border-top:1px solid #e6eaee}
+#product #specs th,#product #specs td{border:0;background:transparent;padding:1rem clamp(.9rem,2vw,1.5rem);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+#product #specs th{width:30%;font-size:.78rem;font-weight:900!important;line-height:1.9;letter-spacing:.08em;text-transform:uppercase;color:#013352!important}
+#product #specs td{line-height:1.65;color:#1b1d21}
+#product #specs td a{font-weight:700;color:#0079cc}
+@media(max-width:640px){
+  #product #specs table,#product #specs tbody,#product #specs tr,#product #specs th,#product #specs td{display:block;width:100%;box-sizing:border-box}
+  #product #specs tr{padding:.85rem 1rem}
+  #product #specs th,#product #specs td{padding:0}
+  #product #specs th{margin-bottom:.25rem}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="banner">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Enterprise GPU Accelerators</h1>
+      <p>High-performance NVIDIA data-center GPUs for enterprise AI, visual computing, rendering, simulation and inference workloads. From Blackwell-generation RTX PRO and Hopper-based H200 accelerators to Ada Lovelace L40S graphics, these GPUs deliver the memory, compute and bandwidth required for production AI infrastructure and professional visualization.</p>
+    </div>
+    <div class="media">
+      <img src="../images/gpu-accelerators/gpu.webp" alt="Enterprise GPU Accelerators" loading="eager" />
+    </div>
+  </div>
+</div>
+
+<main id="product" hidden>
+  <div class="wrap crumbs">
+    <a href="../index.html">Home</a> / <a id="back" href="#">Enterprise GPU Accelerators</a> / <span id="product-crumb"></span>
+  </div>
+  <div id="product-view"></div>
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Procurement inquiry</h2>
+        <p class="muted">Tell us the quantity, location and timeline for your GPU accelerator deployment, and share any configuration or networking requirements you already have.</p>
+        <p class="muted">Our team will assess your requirements, review the configuration and compliance needs, and coordinate sourcing and delivery with you.</p>
+      </div>
+      <div>
+        <form data-inquiry novalidate aria-label="Procurement inquiry">
+          <label>Name<input name="name" required autocomplete="name" /><span class="err"></span></label>
+          <label>Company<input name="company" required autocomplete="organization" /><span class="err"></span></label>
+          <label>Business email<input type="email" name="email" required autocomplete="email" /><span class="err"></span></label>
+          <label>Quantity<input name="qty" inputmode="numeric" required /><span class="err"></span></label>
+          <label class="full">Product or infrastructure requirement<input name="req" required /><span class="err"></span></label>
+          <label>Deployment country or location<input name="loc" required /><span class="err"></span></label>
+          <label>Required delivery timeframe<input name="time" required /><span class="err"></span></label>
+          <label class="full">Additional technical or compliance notes<textarea name="notes" rows="4"></textarea></label>
+          <div class="full"><button class="btn" type="submit">Submit requirement</button></div>
+          <p class="form-status full" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="wrap catalog">
+  <div class="layout"><div><div id="view"></div></div></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../js/navigation.js"></script>
+<script src="../js/main.js"></script>
+<script>
+/* ===== ENTERPRISE GPU ACCELERATORS ===== */
+const TBC = "To be confirmed with vendor";
+const PRODUCTS = [
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    title: "Blackwell Server GPU for Enterprise AI and Visual Computing",
+    cardDesc: "High-performance Blackwell server GPU with 96 GB GDDR7 ECC memory for AI, rendering and simulation.\n24,064 CUDA cores, 752 Tensor cores and PCIe 5.0 x16 in a dual-slot FHFL form factor.",
+    description: "The NVIDIA RTX PRO 6000 Blackwell Server Edition is a high-performance GPU for enterprise AI, visual computing, rendering, simulation and inference workloads. Built on the NVIDIA Blackwell architecture, it combines 24,064 CUDA cores, 752 fifth-generation Tensor cores and 188 fourth-generation RT cores with 96 GB GDDR7 ECC memory. With 1,597 GB/s memory bandwidth, 120 TFLOPS FP32 and 4 PFLOPS FP4 AI performance, it delivers the compute and memory capacity required for demanding data-center workloads.",
+    formFactor: "Dual-slot, FHFL",
+    cooling: "Passive",
+    image: "../images/gpu-accelerators/gpu.webp",
+    images: [
+      "../images/gpu-accelerators/gpu.webp",
+      "../images/gpu-accelerators/gpu2.webp",
+      "../images/gpu-accelerators/gpu3.webp",
+    ],
+    url: "https://www.akamai.com/site/en/documents/corporate/nvidia-rtx-pro-6000-blackwell-server-edition-datasheet.pdf",
+    rows: [
+      ["Manufacturer", "NVIDIA"],
+      ["Model", "RTX PRO 6000 Blackwell Server Edition"],
+      ["GPU architecture", "NVIDIA Blackwell"],
+      ["CUDA cores", "24,064"],
+      ["Tensor cores", "752, 5th generation"],
+      ["RT cores", "188, 4th generation"],
+      ["GPU memory", "96 GB GDDR7 with ECC"],
+      ["Memory interface", "512-bit"],
+      ["Memory bandwidth", "1,597 GB/s"],
+      ["FP32 performance", "120 TFLOPS"],
+      ["FP4 AI performance", "4 PFLOPS"],
+      ["Power consumption", "Up to 600W"],
+      ["Interface", "PCIe 5.0 x16"],
+      ["Form factor", "Dual-slot, FHFL"],
+    ],
+  },
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA H200 Tensor Core GPU",
+    title: "Hopper GPU for AI and HPC",
+    cardDesc: "Hopper-generation GPU with 141 GB HBM3e and 4.8 TB/s bandwidth for LLM training and HPC.\nAvailable in SXM and NVL form factors with NVLink interconnect.",
+    description: "The NVIDIA H200 Tensor Core GPU is designed for large language models, generative AI training and inference, and high-performance computing. Built on the NVIDIA Hopper architecture, it features 141 GB HBM3e memory with 4.8 TB/s bandwidth, delivering the memory capacity and throughput required for demanding AI and HPC workloads. Available in SXM and NVL form factors with NVLink interconnect for multi-GPU scaling.",
+    formFactor: "SXM / PCIe dual-slot",
+    cooling: "Passive",
+    image: "../images/gpu-accelerators/gpu4.webp",
+    images: [
+      "../images/gpu-accelerators/gpu4.webp",
+      "../images/gpu-accelerators/gpu5.webp",
+      "../images/gpu-accelerators/gpu6.webp",
+    ],
+    url: "",
+    rows: [
+      ["Manufacturer", "NVIDIA"],
+      ["Model", "H200 Tensor Core GPU"],
+      ["GPU architecture", "NVIDIA Hopper"],
+      ["GPU memory", "141 GB HBM3e (SXM and NVL)"],
+      ["Memory bandwidth", "4.8 TB/s"],
+      ["FP32 performance", "67 TFLOPS (SXM) / 60 TFLOPS (NVL)"],
+      ["FP8 Tensor Core", "3,958 TFLOPS (SXM) / 3,341 TFLOPS (NVL)"],
+      ["Max power", "Up to 700W (SXM) / Up to 600W (NVL)"],
+      ["Form factor", "SXM / PCIe, dual-slot"],
+      ["Interconnect", "NVLink (SXM) / NVLink bridge or PCIe (NVL)"],
+    ],
+  },
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA L40S GPU",
+    title: "Ada Lovelace GPU for Enterprise Graphics and AI",
+    cardDesc: "Versatile Ada Lovelace data-center GPU with 48 GB GDDR6 ECC for AI inference, graphics and rendering.\n18,176 CUDA cores, 568 Tensor cores and 350W passive dual-slot design.",
+    description: "The NVIDIA L40S GPU is a versatile data-center GPU for AI inference, graphics, virtual workstations, rendering and multimedia workloads. Built on the NVIDIA Ada Lovelace architecture, it combines 18,176 CUDA cores, 568 fourth-generation Tensor cores and 142 third-generation RT cores with 48 GB GDDR6 ECC memory. With 864 GB/s memory bandwidth, 91.6 TFLOPS FP32 and 733 TFLOPS FP8 Tensor Core performance, it delivers balanced compute for enterprise AI and professional visualization.",
+    formFactor: "Dual-slot",
+    cooling: "Passive",
+    image: "../images/gpu-accelerators/gpu7.webp",
+    images: [
+      "../images/gpu-accelerators/gpu7.webp",
+      "../images/gpu-accelerators/gpu8.webp",
+      "../images/gpu-accelerators/gpu9.webp",
+    ],
+    url: "",
+    rows: [
+      ["Manufacturer", "NVIDIA"],
+      ["Model", "L40S GPU"],
+      ["GPU architecture", "NVIDIA Ada Lovelace"],
+      ["CUDA cores", "18,176"],
+      ["Tensor cores", "568, 4th generation"],
+      ["RT cores", "142, 3rd generation"],
+      ["GPU memory", "48 GB GDDR6 with ECC"],
+      ["Memory bandwidth", "864 GB/s"],
+      ["Interface", "PCIe Gen 4 x16"],
+      ["FP32 performance", "91.6 TFLOPS"],
+      ["FP8 Tensor Core", "733 TFLOPS"],
+      ["Power consumption", "350W"],
+      ["Form factor", "Dual-slot"],
+      ["Thermal solution", "Passive"],
+    ],
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function cards() {
+  return `<div class="grid">${PRODUCTS.map((p, i) => `
+    <article class="card">
+      <div class="ph">${p.image ? `<img src="${p.image}" alt="${p.model}" loading="lazy" />` : ""}</div>
+      <div class="body">
+        <span class="meta">${p.brand} · Enterprise GPU</span>
+        <h3>${p.model}</h3>
+        <p><strong>${p.title}</strong></p>
+        <p class="card-desc">${p.cardDesc.replace(/\n/g, " ")}</p>
+        <ul class="chips"><li>Form factor: ${p.formFactor}</li><li>Cooling: ${p.cooling}</li></ul>
+        <button type="button" data-id="${i}">View details</button>
+      </div>
+    </article>`).join("")}</div>`;
+}
+
+let active = "";
+function loadPresentation(name) {
+  active = name;
+  fetch(`presentations/${name}.html`)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((html) => {
+      const slot = $("presentation-slot");
+      const section = new DOMParser().parseFromString(html, "text/html").querySelector("#presentation");
+      if (slot && section && active === name) slot.innerHTML = section.outerHTML;
+    })
+    .catch(() => {});
+}
+
+function detail(p) {
+  document.querySelector(".banner").hidden = true;
+  document.querySelector("main.catalog").hidden = true;
+  $("product").hidden = false;
+  $("product-crumb").textContent = p.model;
+  document.title = p.model + " | CCSL";
+  const rows = [
+    ...p.rows,
+    ["Cooling", p.cooling],
+    ["Form factor", p.formFactor],
+  ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  const imgs = (p.images && p.images.length) ? p.images : (p.image ? [p.image] : []);
+  const thumbs = imgs.map((src, i) => `
+    <button type="button" class="thumb${i === 0 ? " active" : ""}" data-src="${src}" aria-label="View image ${i + 1}">
+      <img src="${src}" alt="${p.model} image ${i + 1}" loading="lazy" />
+    </button>`).join("");
+  const mainImg = imgs.length ? `<img id="gallery-main" src="${imgs[0]}" alt="${p.model}" />` : "";
+  const actions = `
+    <a class="btn" href="../index.html#quote">Request a Quotation</a>
+    <a class="btn ghost" id="view-specs" href="#specs">View Specifications</a>
+    ${p.url ? `<a class="btn ghost" href="${p.url}" target="_blank" rel="noopener">View datasheet</a>` : ""}
+  `;
+  $("product-view").innerHTML = `
+    <div class="product-block">
+      <section>
+        <div class="wrap split">
+          <div class="gallery">
+            <div class="main-img">${mainImg}</div>
+            <div class="thumbs">${thumbs}</div>
+          </div>
+          <div>
+            <h1 class="product-title">${p.model}</h1>
+            <p class="product-sub">${p.title}</p>
+            <p class="muted">${p.description}</p>
+            <div class="product-actions">${actions}</div>
+          </div>
+        </div>
+      </section>
+      <section class="alt" id="specs">
+        <div class="wrap">
+          <h2>Specifications</h2>
+          <div class="table-scroll"><table><tbody>${rows}</tbody></table></div>
+        </div>
+      </section>
+      <div id="presentation-slot"></div>
+    </div>`;
+  loadPresentation(slug(p.model));
+  $("view-specs").onclick = (e) => {
+    e.preventDefault();
+    $("specs").scrollIntoView({ behavior: "smooth" });
+  };
+  const main = $("gallery-main");
+  const thumbWrap = document.querySelector(".gallery .thumbs");
+  if (thumbWrap && main) {
+    thumbWrap.addEventListener("click", (e) => {
+      const b = e.target.closest(".thumb");
+      if (!b) return;
+      main.src = b.dataset.src;
+      thumbWrap.querySelectorAll(".thumb").forEach((t) => t.classList.remove("active"));
+      b.classList.add("active");
+    });
+  }
+  scrollTo(0, 0);
+}
+
+function route() {
+  const p = PRODUCTS.find((x) => "#p/" + slug(x.model) === location.hash);
+  if (p) return detail(p);
+  document.querySelector(".banner").hidden = false;
+  $("product").hidden = true;
+  document.querySelector("main.catalog").hidden = false;
+  document.title = "Enterprise GPU Accelerators | CCSL";
+  $("view").innerHTML = cards();
+}
+
+$("view").onclick = (e) => {
+  const b = e.target.closest("[data-id]");
+  if (b) location.hash = "p/" + slug(PRODUCTS[+b.dataset.id].model);
+};
+$("back").onclick = (e) => { e.preventDefault(); location.hash = ""; };
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

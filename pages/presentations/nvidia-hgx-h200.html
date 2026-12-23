@@ -1,0 +1,123 @@
+<div id="presentation">
+<section class="pres">
+  <div class="pres-wrap">
+
+    <!-- Row 1 -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>NVIDIA HGX H200 — 8-GPU AI Platform</h2>
+        <p>The NVIDIA HGX H200 is an advanced accelerated computing platform built on the Hopper architecture, designed for large-scale AI, HPC, generative AI, and demanding data-center workloads. OEMs integrate it into complete servers with their own CPU, storage, cooling, and networking.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>8× NVIDIA H200 SXM GPUs</strong>
+            1,128 GB total HBM3e memory — 141 GB per GPU at 4.8 TB/s bandwidth.
+          </li>
+          <li>
+            <strong>38.4 TB/s aggregate bandwidth</strong>
+            Removes memory bottlenecks for LLMs, generative AI, and scientific computing.
+          </li>
+          <li>
+            <strong>900 GB/s GPU-to-GPU interconnect</strong>
+            4th Gen NVLink with NVSwitch fully connected fabric.
+          </li>
+          <li>
+            <strong>Up to 32 PFLOPS FP8 performance</strong>
+            Massive throughput for AI training and inference workloads.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/infrastructure/h200.webp" alt="NVIDIA HGX H200" />
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Technical Deep Dive</h2>
+        <p>The HGX H200 combines the Hopper architecture with high-bandwidth HBM3e memory and a fully connected NVSwitch fabric, enabling all 8 GPUs to operate as a single unified computing resource.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>Memory subsystem</strong>
+            141 GB HBM3e per GPU with 4.8 TB/s bandwidth — ideal for models exceeding single-GPU capacity.
+          </li>
+          <li>
+            <strong>Compute</strong>
+            Up to 32 PFLOPS FP8, 16 PFLOPS FP16, and 540 TFLOPS FP32 per 8-GPU baseboard.
+          </li>
+          <li>
+            <strong>Transformer Engine</strong>
+            Dynamically selects FP8 or FP16 precision per layer for maximum throughput.
+          </li>
+          <li>
+            <strong>Scale-out networking</strong>
+            Up to 400 Gbps per GPU via NVIDIA Quantum InfiniBand or Spectrum Ethernet.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/infrastructure/h200-4.webp" alt="NVIDIA HGX H200 architecture" />
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Use Cases</h2>
+        <p>HGX H200 is deployed across enterprise data centers for production AI and HPC workloads where memory capacity and bandwidth are critical.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>LLM Training &amp; Inference</strong>
+            Train and serve large language models with hundreds of billions of parameters.
+          </li>
+          <li>
+            <strong>Generative AI</strong>
+            Diffusion, image, video, and multimodal models with FP8 acceleration.
+          </li>
+          <li>
+            <strong>High-Performance Computing</strong>
+            Scientific computing, molecular dynamics, climate modeling, and financial simulation.
+          </li>
+          <li>
+            <strong>Enterprise AI Infrastructure</strong>
+            Private AI clouds, model fine-tuning, and production inference.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/infrastructure/h200-5.webp" alt="NVIDIA HGX H200 use cases" />
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Deployment &amp; Procurement</h2>
+        <p>HGX H200 is integrated into complete servers by OEMs such as Dell, GIGABYTE, and ASUS. CCSL coordinates sourcing, configuration review, compliance assessment, and delivery.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>OEM integration</strong>
+            Chassis, CPU, memory, storage, and networking designed by each OEM.
+          </li>
+          <li>
+            <strong>Cooling &amp; power</strong>
+            Air or direct-to-chip liquid cooling; 3,000W+ redundant PSUs.
+          </li>
+          <li>
+            <strong>Procurement support</strong>
+            CCSL reviews requirements, configurations, and compliance needs.
+          </li>
+          <li>
+            <strong>Warranty &amp; support</strong>
+            Terms depend on the OEM server and are confirmed during procurement.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/infrastructure/h200.webp" alt="NVIDIA HGX H200 deployment" />
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>

@@ -1,259 +1,379 @@
+
 /* =========================================================
-   CCSL – style.css
-   Theme: charcoal + grey, brand blue #009AFFCC, navy #013352
+   CCSL - CORPORATE ENTERPRISE DESIGN SYSTEM
+   Design direction: Microway-inspired enterprise aesthetic
+   Typography: Lato
+   Brand: CCSL Blue + Charcoal + Navy
    ========================================================= */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+
 :root {
-  --white: #fff;
-  --bg: #f4f5f6;
-  --navy: #1b1d21; /* charcoal */
-  --deep: #013352; /* deep navy */
-  --blue: #009affcc; /* brand color (80% opacity) */
-  --blue-solid: #009aff; /* same color, fully solid */
-  --blue-hover: #0083db; /* hover */
-  --blue-text: #0079cc; /* text/links on white (readable) */
-  --accent: #7fd0ff; /* light accent for dark sections */
-  --slate: #6b7078; /* grey */
-  --border: #e3e5e8;
+  --white: #ffffff;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --navy: #1b1d21;
+  --deep: #013352;
+  --blue: #0079cc;
+  --blue-solid: #009aff;
+  --blue-hover: #0068b5;
+  --blue-text: #0079cc;
+  --accent: #7fd0ff;
+  --slate: #647180;
+  --text: #303b48;
+  --border: #e1e5e9;
+  --border-dark: #cbd2da;
   --max: 1200px;
+
+  --font: "Lato", Arial, sans-serif;
+
+  --radius: 4px;
+  --radius-card: 6px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  --section-space: 72px;
 }
+
+/* ---------- 2. RESET & GLOBAL ---------- */
+
 * {
   box-sizing: border-box;
 }
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 110px;
 }
+
 body {
   margin: 0;
-  font-family: "Titillium Web", system-ui, sans-serif;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
   color: var(--navy);
   background: var(--white);
-  line-height: 1.6;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
 img {
+  display: block;
   max-width: 100%;
   height: auto;
 }
+
 a {
   color: var(--blue-text);
+  text-decoration: none;
 }
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font);
+}
+
+button {
+  color: inherit;
+}
+
 :focus-visible {
   outline: 2px solid var(--blue-solid);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
+
 .wrap {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 24px;
+  width: min(var(--max), calc(100% - 48px));
+  margin-inline: auto;
 }
-h1 {
-  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
-  line-height: 1.15;
-  margin: 0 0 16px;
-  letter-spacing: 0;
-}
-h2 {
-  font-size: 1.5rem;
-  margin: 0 0 12px;
-  letter-spacing: 0;
-}
-h3 {
-  font-size: 1.1rem;
-  margin: 0 0 6px;
-  font-family: "Titillium Web", sans-serif;
-}
-h1,
-h2,
-.logo {
-  font-family: Orbitron, "Titillium Web", sans-serif;
-}
+
 p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
+  text-wrap: pretty;
 }
+
 .muted {
   color: var(--slate);
 }
-section {
-  padding: 64px 0;
+
+/* ---------- 3. TYPOGRAPHY ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font);
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 0;
+  text-wrap: balance;
 }
+
+h1 {
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  line-height: 1.18;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+h4 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+section {
+  padding: var(--section-space) 0;
+}
+
 .alt {
   background: var(--bg);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- 4. BUTTONS ---------- */
+
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 12px 22px;
-  border-radius: 3px;
-  text-decoration: none;
-  border: 1px solid var(--blue-solid);
+  min-height: 46px;
+
   background: var(--blue);
-  color: #fff;
-  cursor: pointer;
-  font: inherit;
+  color: var(--white);
+
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+
+  font-family: var(--font);
+  font-size: 14px;
   font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
-.btn.ghost {
-  background: transparent;
-  color: var(--blue-text);
-}
+
 .btn:hover {
   background: var(--blue-hover);
   border-color: var(--blue-hover);
-  color: #fff;
-}
-.btn.light {
-  color: #fff;
-  border-color: #fff;
-}
-.btn.light:hover {
-  background: #fff;
-  color: var(--navy);
-}
-.nav-btn,
-.dropdown a,
-.btn {
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  color: var(--white);
 }
 
-/* ---------- Header / Nav ---------- */
+.btn.ghost {
+  background: transparent;
+  color: var(--blue-text);
+  border-color: var(--border-dark);
+}
+
+.btn.ghost:hover {
+  background: var(--bg);
+  border-color: var(--blue);
+  color: var(--blue-hover);
+}
+
+.btn.light {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.btn.light:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--navy);
+}
+
+.nav-btn,
+.dropdown a {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---------- 5. HEADER & NAVIGATION ---------- */
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #fff;
+  background: var(--white);
   border-bottom: 1px solid var(--border);
 }
+
 .site-header .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 106px;
+  min-height: 100px;
   padding-top: 8px;
   padding-bottom: 8px;
-  gap: 16px;
+  gap: 20px;
 }
+
 .logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  text-decoration: none;
-  color: var(--navy);
-  font-weight: 800;
   flex: none;
+  color: var(--navy);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
 }
+
 .logo img {
-  height: 90px;
   width: auto;
-  display: block;
+  height: 82px;
+  object-fit: contain;
 }
+
 .logo-mark {
+  display: grid;
+  place-items: center;
   width: 34px;
   height: 34px;
   background: var(--navy);
-  color: #fff;
-  display: grid;
-  place-items: center;
+  color: var(--white);
   font-size: 0.8rem;
   border-radius: 3px;
 }
+
 .nav-list {
   display: flex;
+  align-items: center;
   gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
+  position: relative;
 }
+
 .nav-item {
   position: relative;
 }
+
 .nav-btn {
+  display: inline-flex;
+  align-items: center;
   background: none;
   border: 0;
-  font: inherit;
-  font-weight: 600;
-  padding: 8px 12px;
-  cursor: pointer;
+  padding: 10px 12px;
   color: var(--navy);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
+
+.nav-btn:hover {
+  color: var(--blue-text);
+}
+
 .nav-btn::after,
 .nav-item:has(.dropdown) > a::after {
   content: "\25BE";
   display: inline-block;
-  margin-left: 6px;
-  font-size: 0.8rem;
-  line-height: 1;
+  margin-left: 7px;
+  font-size: 0.75rem;
   color: var(--slate);
-  transition: transform 0.2s;
+  transition: transform 0.2s ease;
 }
-/* menu open hone par arrow ulta */
+
 .nav-item.open > .nav-btn::after,
 .nav-item.open:has(.dropdown) > a::after {
   transform: rotate(180deg);
 }
-@media (prefers-reduced-motion: reduce) {
-  .nav-btn::after,
-  .nav-item:has(.dropdown) > a::after {
-    transition: none;
-  }
-}
+
 .dropdown {
   display: none;
   position: absolute;
   left: 0;
   top: 100%;
-  min-width: 260px;
-  background: #fff;
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 24px rgba(27, 29, 33, 0.1);
-  list-style: none;
-  margin: 0;
+  min-width: 250px;
   padding: 8px 0;
+  margin: 0;
+  list-style: none;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
 }
+
 .nav-item.open .dropdown {
   display: block;
 }
+
 .dropdown a {
   display: block;
-  padding: 9px 18px;
+  padding: 10px 18px;
   color: var(--navy);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
 }
+
 .dropdown a:hover {
   background: var(--bg);
-}
-/* Align nav links and CTA with the lower part of the logo (desktop) */
-.nav-list,
-.header-cta {
-  position: relative;
-  top: 8px;
-}
-/* Desktop: nav links thora right side par (kam/zyada karne ke liye 40px badlo) */
-@media (min-width: 1100px) {
-  .nav-list {
-    left: 40px;
-  }
+  color: var(--blue-text);
 }
 
-/* Hamburger */
+.nav-list,
+.header-cta {
+  top: 0;
+  left: 0;
+  position: relative;
+}
+
+/* ---------- 6. MOBILE MENU ---------- */
+
 .menu-toggle {
   display: none;
-  background: none;
-  border: 1px solid var(--border);
-  padding: 0;
-  font: inherit;
-  cursor: pointer;
   width: 46px;
   height: 46px;
+  padding: 0;
   place-items: center;
-  border-radius: 3px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
 }
+
 .burger {
   position: relative;
   display: block;
   width: 24px;
   height: 16px;
 }
+
 .burger i {
   position: absolute;
   left: 0;
@@ -262,47 +382,51 @@ section {
   background: var(--navy);
   border-radius: 2px;
   transition:
-    transform 0.2s,
-    opacity 0.2s,
-    top 0.2s;
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    top 0.2s ease;
 }
+
 .burger i:nth-child(1) {
   top: 0;
 }
+
 .burger i:nth-child(2) {
   top: 7px;
 }
+
 .burger i:nth-child(3) {
   top: 14px;
 }
+
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(1) {
   top: 7px;
   transform: rotate(45deg);
 }
+
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(2) {
   opacity: 0;
 }
+
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(3) {
   top: 7px;
   transform: rotate(-45deg);
 }
-@media (prefers-reduced-motion: reduce) {
-  .burger i {
-    transition: none;
-  }
-}
 
-/* ---------- Hero (legacy) ---------- */
+/* ---------- 7. LEGACY HERO ---------- */
+
 .hero {
   background: var(--bg);
   padding: 72px 0;
 }
+
 .hero .wrap {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 48px;
   align-items: center;
 }
+
 .hero .actions {
   display: flex;
   gap: 12px;
@@ -310,332 +434,57 @@ section {
   margin-top: 24px;
 }
 
-/* ---------- Placeholders / Cards / Grid ---------- */
-.img-ph {
-  background: #eceef0;
-  border: 1px dashed #b9bec5;
-  color: var(--slate);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 20px;
-  min-height: 260px;
-  font-size: 0.9rem;
-}
-.grid {
-  display: grid;
-  gap: 20px;
-}
-.g4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-.g3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-.g2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-.card {
-  border: 1px solid var(--border);
-  background: #fff;
-  padding: 22px;
-  border-radius: 3px;
-  display: block;
-}
-.card .img-ph {
-  min-height: 130px;
-  margin-bottom: 14px;
-}
-.steps {
-  counter-reset: s;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.steps li {
-  counter-increment: s;
-  border-top: 3px solid var(--blue-solid);
-  padding-top: 12px;
-}
-.steps li::before {
-  content: counter(s) ".";
-  font-weight: 800;
-  color: var(--blue-text);
-}
-.note {
-  border-left: 4px solid var(--blue-solid);
-  background: var(--bg);
-  padding: 14px 18px;
-  font-size: 0.92rem;
-}
-.table-scroll {
-  overflow-x: auto;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 560px;
-}
-th,
-td {
-  text-align: left;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-th {
-  background: var(--bg);
-  width: 32%;
-}
-.tag {
-  display: inline-block;
-  background: #fff;
-  border: 1px dashed var(--slate);
-  color: var(--slate);
-  padding: 1px 8px;
-  font-size: 0.82rem;
-  border-radius: 2px;
-}
+/* ---------- 8. MAIN HERO ---------- */
 
-/* ---------- Tabs / Accordion / Gallery ---------- */
-.tabs [role="tablist"] {
-  display: flex;
-  gap: 4px;
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-.tabs [role="tab"] {
-  background: none;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  padding: 10px 16px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  color: var(--slate);
-}
-.tabs [aria-selected="true"] {
-  color: var(--navy);
-  border-color: var(--blue-solid);
-}
-.tabs [role="tabpanel"] {
-  padding: 20px 0;
-}
-.acc {
-  border-bottom: 1px solid var(--border);
-}
-.acc button {
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: 0;
-  font: inherit;
-  font-weight: 700;
-  padding: 16px 0;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  color: var(--navy);
-}
-.acc button::after {
-  content: "+";
-  color: var(--blue-text);
-}
-.acc button[aria-expanded="true"]::after {
-  content: "\2212";
-}
-.gallery {
-  display: grid;
-  gap: 10px;
-}
-.thumbs {
-  display: flex;
-  gap: 8px;
-}
-.thumbs button {
-  flex: 1;
-  border: 1px solid var(--border);
-  background: #fff;
-  padding: 0;
-  cursor: pointer;
-}
-.thumbs button[aria-current="true"] {
-  border-color: var(--blue-solid);
-}
-.thumbs .img-ph {
-  min-height: 60px;
-  padding: 4px;
-  font-size: 0.75rem;
-  border: 0;
-}
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
-}
-.crumbs {
-  font-size: 0.88rem;
-  color: var(--slate);
-  padding-top: 18px;
-}
-
-/* ---------- Forms ---------- */
-form {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: 1fr 1fr;
-}
-.full {
-  grid-column: 1/-1;
-}
-label {
-  display: grid;
-  gap: 4px;
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-input,
-select,
-textarea {
-  font: inherit;
-  padding: 10px 12px;
-  border: 1px solid #c9ced5;
-  border-radius: 3px;
-  width: 100%;
-}
-.touched:invalid {
-  border-color: #b3261e;
-}
-.err {
-  color: #b3261e;
-  font-size: 0.82rem;
-  font-weight: 500;
-  min-height: 1em;
-}
-
-/* ---------- Footer ---------- */
-.site-footer {
-  position: relative;
-  background: #1b1d21;
-  color: #aab0b8;
-  padding: 68px 0 24px;
-  font-size: 0.95rem;
-}
-.site-footer a {
-  color: #aab0b8;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.site-footer a:hover {
-  color: #fff;
-}
-.site-footer ul a {
-  display: inline-block;
-}
-.site-footer h4 {
-  position: relative;
-  color: #fff;
-  font-family: Orbitron, "Titillium Web", sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin: 0 0 18px;
-}
-.site-footer .grid {
-  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-  gap: 44px;
-}
-.site-footer ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.site-footer p {
-  line-height: 1.7;
-}
-.footer-logo {
-  height: 72px;
-  width: auto;
-  margin-bottom: 16px;
-  filter: brightness(0) invert(1);
-}
-.legal {
-  border-top: 1px solid #2a2d33;
-  margin-top: 44px;
-  padding-top: 20px;
-  font-size: 0.82rem;
-  color: #858b94;
-}
-@media (max-width: 900px) {
-  .site-footer .grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 36px 28px;
-  }
-}
-@media (max-width: 600px) {
-  .footer-logo {
-    height: 56px;
-  }
-  .site-footer {
-    padding-top: 52px;
-  }
-  .site-footer .grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .site-footer a {
-    transition: none;
-  }
-}
-#top {
-  display: none !important;
-}
-
-/* ---------- Hero 2 ---------- */
 .hero2 {
-  background: #fff;
+  background: #f5f7f9;
   padding: 56px 0 48px;
   overflow: visible;
 }
+
 .hero2 .wrap {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 32px;
   align-items: center;
 }
+
 .hero2-text {
-  padding: 40px 0 120px;
+  padding: 32px 0 70px;
 }
-/* hero title: desktop + mobile dono par thora bada */
+
 .hero2 h1 {
-  font-size: clamp(2rem, 4vw, 2.9rem);
-  line-height: 1.15;
+  color: var(--deep);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
 }
+
+.hero2-text .muted {
+  max-width: 52ch;
+  font-size: 1.05rem;
+}
+
 .hero2 .actions {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 12px;
   margin-top: 24px;
 }
 
-/* ---------- Hero art: image slider (JS-driven, js/slider.js) ---------- */
+/* ---------- 9. HERO IMAGE SLIDER ---------- */
+
 .hero2-art {
   position: relative;
   min-height: 440px;
 }
-/* .shape product page (.pdp .stage) ke liye rakha hai */
+
 .shape {
   position: absolute;
   inset: 0;
 }
+
 .hero2-img {
   position: absolute;
   inset: 0;
@@ -646,6 +495,7 @@ textarea {
   box-shadow: none;
   overflow: hidden;
 }
+
 .hero2-img .slide {
   position: absolute;
   inset: 0;
@@ -653,157 +503,162 @@ textarea {
   height: 100%;
   object-fit: contain;
   opacity: 0;
-  transform: translate3d(120px, 0, 0);
+  transform: translateX(50px);
   transition:
     opacity 0.3s ease,
-    transform 0.35s cubic-bezier(0.22, 0.8, 0.3, 1);
-  will-change: transform, opacity;
+    transform 0.3s ease;
   backface-visibility: hidden;
 }
-/* pehli image JS ke bina bhi dikhe */
+
 .hero2-img .slide:first-child {
   opacity: 1;
   transform: none;
 }
+
 .hero2-img .slide.is-active {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translateX(0);
   z-index: 2;
 }
+
 .hero2-img .slide.is-prev {
   opacity: 0;
-  transform: translate3d(-120px, 0, 0);
+  transform: translateX(-50px);
 }
-/* JS chalne par (is-active kisi aur par ho) pehli image ka default hata do */
+
 .hero2-img:has(.slide.is-active)
   .slide:first-child:not(.is-active):not(.is-prev) {
   opacity: 0;
-  transform: translate3d(120px, 0, 0);
-}
-/* reduced motion: slide ki jagah sirf fade, slideshow phir bhi chalta hai */
-@media (prefers-reduced-motion: reduce) {
-  .hero2-img .slide,
-  .hero2-img .slide.is-active,
-  .hero2-img .slide.is-prev {
-    transform: none;
-    transition: opacity 0.3s ease;
-  }
+  transform: translateX(50px);
 }
 
-/* ---------- Promo cards: brand blue #009AFFCC ---------- */
+/* ---------- 10. PROMO CARDS ---------- */
+
 .promo-row {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  margin-top: -20px; /* desktop: aur neeche chahiye to 0 ya 16px karo */
+  margin-top: 0;
   position: relative;
   z-index: 3;
 }
+
 .promo {
   position: relative;
   display: flex;
   gap: 20px;
   align-items: center;
-  background: var(--blue);
-  color: #fff;
-  padding: 22px 26px 22px 10px; /* left padding kam: image left ke paas */
-  min-height: 168px;
-  border-radius: 8px;
+  min-height: 160px;
+  padding: 20px 24px;
+
+  background: var(--deep);
+  color: var(--white);
+
+  border: 1px solid var(--deep);
+  border-radius: var(--radius-card);
+
   text-decoration: none;
-  box-shadow: 0 12px 32px rgba(0, 122, 204, 0.3);
+  box-shadow: var(--shadow-sm);
+
   transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    background 0.2s;
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
+
 .promo:hover {
-  background: var(--blue-hover);
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(0, 122, 204, 0.4);
+  background: #06496d;
+  border-color: #06496d;
 }
+
 .promo h3 {
-  color: #fff;
-  font-size: 1.35rem;
-  line-height: 1.25;
-  margin: 0 0 4px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
-}
-.promo p {
+  color: var(--white);
+  font-size: 1.2rem;
+  line-height: 1.3;
   margin: 0 0 8px;
-  font-size: 0.92rem;
-  color: #fff;
-  opacity: 0.95;
+  text-shadow: none;
 }
+
+.promo p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #e7eef4;
+}
+
 .promo .more,
 .more {
   font-weight: 700;
-  color: #fff;
+  color: var(--white);
 }
+
 .promo .img-ph {
-  min-height: 130px;
-  width: 170px;
+  min-height: 120px;
+  width: 160px;
   flex: none;
   align-self: stretch;
+  display: grid;
+  place-items: center;
   padding: 0;
-  font-size: 0.72rem;
-  background: none; /* transparent */
+  background: transparent;
   border: 0;
-  color: #fff;
+  color: var(--white);
 }
+
 .promo .img-ph img {
   width: 100%;
   height: 100%;
   max-height: 125px;
   object-fit: contain;
-  object-position: left center; /* image left side par */
-  display: block;
+  object-position: center;
 }
-/* NVIDIA logo: top-right corner, chota, white pill ke saath */
+
 .promo-brand {
   position: absolute;
   top: 12px;
   right: 14px;
   height: 22px;
   width: auto;
-  display: block;
-  background: #fff;
+  background: var(--white);
   padding: 4px 8px;
-  border-radius: 4px;
-  box-sizing: content-box;
+  border-radius: 3px;
 }
+
 .promo-art {
-  width: 132px;
-  height: 132px;
+  width: 125px;
+  height: 125px;
   flex: none;
   padding: 0;
-  border-radius: 2px;
   overflow: hidden;
-  background: #0b0f14;
+  background: #fff;
+  border-radius: 3px;
 }
+
 .promo-art .art {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
 }
+
 .promo-badge {
   flex: none;
-  background: #fff;
-  color: var(--navy);
-  border: 1px solid #d3d6da;
   padding: 10px 12px;
-  font-weight: 800;
-  font-size: 0.95rem;
-  line-height: 1.2;
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
   text-align: center;
-  border-radius: 2px;
+  border-radius: 3px;
 }
+
 .promo-badge small {
   display: block;
-  font-weight: 600;
   font-size: 0.72rem;
+  font-weight: 600;
   color: var(--slate);
 }
+
 .promo-body {
   display: flex;
   flex-direction: column;
@@ -811,1014 +666,1073 @@ textarea {
   align-self: stretch;
   gap: 10px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .promo {
-    transition: none;
-  }
-  .promo:hover {
-    transform: none;
-  }
-}
-@media (max-width: 1000px) {
-  .hero2 .wrap {
-    grid-template-columns: 1fr;
-  }
-  .hero2 {
-    padding-bottom: 40px;
-  }
-  .hero2-text {
-    padding-bottom: 24px;
-  }
-  .hero2-art {
-    min-height: 320px;
-  }
-  .promo-row {
-    grid-template-columns: 1fr;
-    margin-top: 0; /* mobile/tablet: aur neeche chahiye to 16px karo */
-  }
-  /* dono hero buttons ka size bilkul same (tablet: ek row, barabar width) */
-  .hero2 .actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .hero2 .actions .btn {
-    width: 100%;
-    min-height: 52px;
-    padding: 14px 16px;
-    line-height: 1.2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-}
-@media (max-width: 600px) {
-  /* Mobile promo: [product image | NVIDIA badge | title + Learn more] ek row mein */
-  .promo-row {
-    gap: 10px;
-  }
-  .promo {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 12px;
-    padding: 0 14px 0 0;
-    min-height: 130px;
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .promo .img-ph,
-  .promo > img:not(.promo-brand) {
-    order: 1;
-    flex: none;
-    align-self: stretch;
-    width: 104px;
-    min-height: 130px;
-    padding: 4px;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    object-fit: contain;
-  }
-  .promo .img-ph {
-    padding-left: 0;
-  }
-  .promo .img-ph img {
-    max-height: none;
-  }
-  /* NVIDIA logo: chota, card ke bottom-right mein */
-  .promo-brand {
-    position: absolute;
-    top: auto;
-    bottom: 10px;
-    right: 12px;
-    width: 38px;
-    height: auto;
-    margin: 0;
-    padding: 2px 4px;
-    box-sizing: border-box;
-  }
-  .promo > div:last-child {
-    order: 3;
-    flex: 1;
-    min-width: 0;
-  }
-  .promo h3 {
-    font-size: 1rem;
-    margin-bottom: 10px;
-  }
-  .promo p {
-    display: none;
-  }
-  .promo .more {
-    font-size: 1rem;
-  }
-  .promo-art {
-    width: 96px;
-    height: 96px;
-  }
-  /* mobile: dono buttons upar neeche, full width, same height */
-  .hero2 .actions {
-    grid-template-columns: 1fr;
-  }
+
+/* ---------- 11. PLACEHOLDERS & GRIDS ---------- */
+
+.img-ph {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  padding: 20px;
+  background: #f0f2f4;
+  border: 1px dashed #c5ccd3;
+  color: var(--slate);
+  text-align: center;
+  font-size: 0.9rem;
 }
 
-/* ---------- Product page (dark section) ---------- */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.g4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.g2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------- 12. GENERAL CARDS ---------- */
+
+.card {
+  display: block;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.card .img-ph {
+  min-height: 130px;
+  margin-bottom: 16px;
+}
+
+/* ---------- 13. PROCESS STEPS ---------- */
+
+.steps {
+  counter-reset: s;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.steps li {
+  counter-increment: s;
+  padding: 20px 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius-card);
+}
+
+.steps li::before {
+  content: counter(s, decimal-leading-zero);
+  display: block;
+  margin-bottom: 14px;
+  color: var(--blue-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* ---------- 14. NOTES & TABLES ---------- */
+
+.note {
+  padding: 16px 20px;
+  background: #f4f8fb;
+  border-left: 3px solid var(--blue);
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  width: 32%;
+  background: #f4f6f8;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+td {
+  color: var(--text);
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 9px;
+  background: #f4f6f8;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+
+/* ---------- 15. TABS & ACCORDION ---------- */
+
+.tabs [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs [role="tab"] {
+  padding: 11px 16px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--slate);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs [aria-selected="true"] {
+  color: var(--blue-text);
+  border-color: var(--blue);
+}
+
+.tabs [role="tabpanel"] {
+  padding: 22px 0;
+}
+
+.acc {
+  border-bottom: 1px solid var(--border);
+}
+
+.acc button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 17px 0;
+  background: none;
+  border: 0;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.acc button::after {
+  content: "+";
+  color: var(--blue-text);
+}
+
+.acc button[aria-expanded="true"]::after {
+  content: "\2212";
+}
+
+/* ---------- 16. IMAGE GALLERY ---------- */
+
+.gallery {
+  display: grid;
+  gap: 12px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+}
+
+.thumbs button {
+  flex: 1;
+  padding: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.thumbs button[aria-current="true"] {
+  border-color: var(--blue);
+}
+
+.thumbs .img-ph {
+  min-height: 60px;
+  padding: 4px;
+  font-size: 0.75rem;
+  border: 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.crumbs {
+  padding-top: 18px;
+  color: var(--slate);
+  font-size: 0.88rem;
+}
+
+/* ---------- 17. FORMS ---------- */
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  background: var(--white);
+  border: 1px solid var(--border-dark);
+  border-radius: 3px;
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(0, 154, 255, 0.1);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.touched:invalid {
+  border-color: #b3261e;
+}
+
+.err {
+  min-height: 1em;
+  color: #b3261e;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ---------- 18. FOOTER ---------- */
+
+.site-footer {
+  position: relative;
+  padding: 64px 0 24px;
+  background: #202b36;
+  color: #c3ccd5;
+  font-size: 0.92rem;
+}
+
+.site-footer a {
+  color: #c3ccd5;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+  color: var(--white);
+}
+
+.site-footer ul a {
+  display: inline-block;
+}
+
+.site-footer h4 {
+  position: relative;
+  margin: 0 0 18px;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-footer .grid {
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.site-footer ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer p {
+  line-height: 1.75;
+}
+
+.footer-logo {
+  width: auto;
+  height: 68px;
+  margin-bottom: 16px;
+  filter: brightness(0) invert(1);
+}
+
+.legal {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #3a4652;
+  color: #a4b0bc;
+  font-size: 0.82rem;
+}
+
+/* ---------- 19. PRODUCT DETAIL PAGE ---------- */
+
 .pdp {
-  background: var(--navy);
-  color: #fff;
   padding: 56px 0;
+  background: var(--navy);
+  color: var(--white);
   overflow: hidden;
 }
+
 .pdp-grid {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 48px;
   align-items: center;
 }
-.pdp h1 {
-  color: #fff;
+
+.pdp h1,
+.pdp h2,
+.pdp h3 {
+  color: var(--white);
 }
+
 .pdp .tag {
   background: transparent;
   color: #d4d7db;
-  border-color: #8a9099;
+  border-color: #737d88;
 }
+
 .pdp .muted {
-  color: #a3a8af;
+  color: #c0c7cf;
 }
+
 .pdp .cap {
   margin: 10px 0 6px;
   color: #d4d7db;
 }
+
 .chips {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 18px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
 }
+
 .chips li {
-  border: 1px solid #4a4f57;
-  padding: 4px 12px;
-  border-radius: 2px;
-  font-size: 0.88rem;
-  background: #262a30;
+  padding: 5px 12px;
+  background: #292f36;
+  border: 1px solid #46515d;
+  border-radius: 3px;
+  font-size: 0.86rem;
 }
+
 .acts {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
-  margin-top: 18px;
+  gap: 12px;
+  margin-top: 20px;
 }
+
 .pdp .stage {
   position: relative;
-  aspect-ratio: 400/260;
-  background: #2b3037;
-  clip-path: polygon(4% 0, 100% 6%, 96% 100%, 0 94%);
+  aspect-ratio: 400 / 260;
+  background: #303943;
+  overflow: hidden;
 }
+
 .pdp .stage .s1 {
-  background: #3a414a;
+  position: absolute;
   inset: 0 0 40% 20%;
-  clip-path: polygon(18% 0, 100% 8%, 86% 100%, 0 92%);
+  background: #3a444f;
 }
+
 .pdp .stage .s2 {
-  background: #1b1e23;
-  inset: 40% 0 0 0;
-  clip-path: polygon(0 18%, 100% 0, 92% 100%, 10% 100%);
+  position: absolute;
+  inset: 40% 0 0;
+  background: #252c34;
 }
+
 .pdp .main-img {
   position: absolute;
-  inset: 8% 8%;
+  inset: 8%;
   display: grid;
   place-items: center;
 }
+
 .pdp .main-img .v {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.4));
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.2));
 }
+
 .pdp .thumbs button {
   padding: 8px;
-  color: #fff;
-  background: #262a30;
-  border-color: #454a52;
+  background: #292f36;
+  border: 1px solid #46515d;
+  color: var(--white);
   font: inherit;
   font-weight: 600;
 }
+
 .pdp .thumbs button[aria-current="true"] {
   border-color: var(--accent);
-  background: #2f343b;
+  background: #343e49;
 }
-@media (max-width: 1000px) {
-  .pdp-grid {
-    grid-template-columns: 1fr;
-  }
-}
-/* ---------- Infrastructure capabilities (dark, 3 product cards) ---------- */
+
+/* ---------- 20. CAPABILITIES ---------- */
+
 .caps {
-  background: #0a0a0a;
   padding: 72px 0;
+  background: var(--bg);
 }
+
 .caps h2 {
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-  color: #8a8d93;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
+  color: var(--navy);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
 }
+
 .caps-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
   max-width: 1160px;
   margin: 0 auto;
 }
+
 .cap-card {
   display: block;
-  text-align: center;
-  text-decoration: none;
   color: inherit;
+  text-align: left;
+  text-decoration: none;
 }
+
 .cap-img {
-  aspect-ratio: 1 / 1;
-  background: transparent;
-  border-radius: 8px;
-  overflow: hidden;
   display: grid;
   place-items: center;
-  margin-bottom: 28px;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
 }
+
 .cap-img img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
-  transition: transform 0.3s ease;
-}
-.cap-card:hover .cap-img img {
-  transform: scale(1.04);
-}
-.cap-card h3 {
-  font-family: Orbitron, "Titillium Web", sans-serif;
-  font-weight: 600;
-  font-size: 1.3rem;
-  line-height: 1.5;
-  color: #8a8d93;
-  margin: 0 0 12px;
-}
-.cap-card p {
-  color: #6f737a;
-  font-size: 1.15rem;
-  line-height: 1.55;
-  margin: 0 auto;
-}
-@media (max-width: 900px) {
-  .caps-grid {
-    grid-template-columns: 1fr;
-    max-width: 420px;
-    gap: 36px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cap-img img {
-    transition: none;
-  }
-  .cap-card:hover .cap-img img {
-    transform: none;
-  }
+  transition: opacity 0.2s ease;
 }
 
-/* ---------- Product page: image gallery + title ---------- */
-.gallery .main-img.has-img {
-  background: #f4f5f6;
-  border: 0;
-  border-radius: 3px;
-  padding: 16px;
+.cap-card:hover .cap-img img {
+  opacity: 0.9;
 }
+
+.cap-card h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-family: var(--font);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cap-card p {
+  max-width: 55ch;
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* ---------- 21. PRODUCT GALLERY ---------- */
+
+.gallery .main-img.has-img {
+  padding: 16px;
+  background: #f4f6f8;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
 .gallery .main-img img {
+  display: block;
   width: 100%;
   height: 100%;
   max-height: 420px;
   object-fit: contain;
-  display: block;
 }
+
 .pthumbs {
   display: flex;
   gap: 8px;
 }
+
 .pthumbs button {
   flex: 1;
   padding: 6px;
-  background: #f4f5f6;
+  background: #f4f6f8;
   border: 1px solid var(--border);
   border-radius: 3px;
   cursor: pointer;
 }
-.pthumbs button:hover {
+
+.pthumbs button:hover,
+.pthumbs button[aria-current="true"] {
   border-color: var(--blue);
 }
+
 .pthumbs button[aria-current="true"] {
-  border-color: var(--blue-solid);
-  box-shadow: 0 0 0 1px var(--blue-solid);
+  box-shadow: 0 0 0 1px var(--blue);
 }
+
 .pthumbs img {
+  display: block;
   width: 100%;
   height: 70px;
   object-fit: contain;
-  display: block;
 }
+
 .product-title {
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
 }
+
 .product-sub {
-  font-weight: 700;
-  color: var(--blue-text);
   margin: 0 0 12px;
+  color: var(--blue-text);
+  font-weight: 700;
 }
 
-/* ---------- NVIDIA GPU platforms (sirf ye section) ---------- */
+/* ---------- 22. NVIDIA PLATFORMS ---------- */
+
 .platforms {
-  background: linear-gradient(180deg, var(--bg) 0%, #fff 100%);
+  background: var(--white);
 }
-.platforms h2 {
+
+.platforms h2,
+.process h2,
+.industries h2 {
   position: relative;
-  padding-bottom: 16px;
+  padding-bottom: 15px;
   margin-bottom: 32px;
 }
-.platforms h2::after {
+
+.platforms h2::after,
+.process h2::after,
+.industries h2::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 48px;
+  width: 46px;
   height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--blue-solid), var(--accent));
+  background: var(--blue);
 }
+
 .platforms .grid {
   counter-reset: plat;
   gap: 24px;
 }
+
 .platforms .card {
-  counter-increment: plat;
   position: relative;
   overflow: hidden;
-  padding: 32px 28px 28px;
-  background: #fff;
+  counter-increment: plat;
+  padding: 28px;
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(27, 29, 33, 0.04);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease;
 }
-/* upar patli blue line, hover par poori khulti hai */
+
 .platforms .card::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
+  inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, var(--blue-solid), var(--accent));
-  transform: scaleX(0.25);
-  transform-origin: left;
-  transition: transform 0.35s ease;
+  background: var(--blue);
 }
-/* halka sa 01 / 02 / 03 number */
+
 .platforms .card::after {
   content: "0" counter(plat);
   position: absolute;
   top: 20px;
-  right: 22px;
-  font-family: Orbitron, "Titillium Web", sans-serif;
+  right: 20px;
+  color: #dce7ef;
+  font-family: var(--font);
+  font-size: 2rem;
   font-weight: 700;
-  font-size: 2.2rem;
-  line-height: 1;
-  color: rgba(0, 154, 255, 0.1);
 }
+
 .platforms .card:hover {
-  transform: translateY(-4px);
-  border-color: #cfe9fb;
-  box-shadow: 0 16px 36px rgba(27, 29, 33, 0.1);
+  border-color: #b7d8ed;
 }
-.platforms .card:hover::before {
-  transform: scaleX(1);
-}
+
 .platforms .card h3 {
-  font-family: Orbitron, "Titillium Web", sans-serif;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
+  padding-right: 48px;
   margin: 0 0 12px;
-  padding-right: 52px;
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 700;
 }
+
 .platforms .card p {
   margin: 0;
   line-height: 1.7;
+  color: var(--slate);
 }
+
 .platforms .card a {
   font-weight: 700;
   text-decoration: none;
   border-bottom: 1px solid rgba(0, 121, 204, 0.35);
 }
+
 .platforms .card a:hover {
   border-color: var(--blue-text);
 }
-@media (max-width: 900px) {
-  .platforms .grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .platforms .card,
-  .platforms .card::before {
-    transition: none;
-  }
-  .platforms .card:hover {
-    transform: none;
-  }
-}
 
-/* ---------- Procurement process (sirf ye section) ---------- */
-.process h2 {
-  position: relative;
-  padding-bottom: 16px;
-  margin-bottom: 32px;
-}
-/* title ke neeche wohi neeli underline jo NVIDIA GPU platforms par hai */
-.process h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 48px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--blue-solid), var(--accent));
-}
+/* ---------- 23. PROCUREMENT PROCESS ---------- */
+
 .process .steps {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
+
 .process .steps li {
-  background: #fff;
+  padding: 24px;
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 24px 24px 26px;
-  transition: border-color 0.2s ease;
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius-card);
 }
-.process .steps li:hover {
-  border-color: #c9ced5;
-}
-/* simple number: 01, 02, 03 */
+
 .process .steps li::before {
   content: "0" counter(s);
   display: block;
   margin-bottom: 14px;
-  font-family: Orbitron, "Titillium Web", sans-serif;
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
   color: var(--blue-text);
-}
-.process .steps h3 {
-  font-size: 1.1rem;
-  line-height: 1.35;
-  margin: 0 0 8px;
-}
-.process .steps p {
-  margin: 0;
-  line-height: 1.7;
-}
-@media (max-width: 1000px) {
-  .process .steps {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-@media (max-width: 600px) {
-  .process .steps {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .process .steps li {
-    transition: none;
-  }
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
-/* ---------- Industries we are equipped to support (sirf ye section) ---------- */
+.process .steps h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.process .steps p {
+  margin: 0;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+/* ---------- 24. INDUSTRIES ---------- */
+
+section.industries {
+  background: #f4f6f8;
+  color: var(--navy);
+}
+
 .industries h2 {
-  position: relative;
-  padding-bottom: 16px;
-  margin-bottom: 16px;
+  color: var(--navy);
 }
-.industries h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 48px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--blue-solid), var(--accent));
+
+.industries .muted {
+  color: var(--slate);
 }
+
 .industries .intro {
   max-width: 760px;
   margin-bottom: 28px;
 }
+
 .industries .grid {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
+
 .industries .card {
-  border-radius: 6px;
   padding: 22px 22px 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
   transition: border-color 0.2s ease;
 }
+
 .industries .card:hover {
-  border-color: #c9ced5;
+  border-color: #b7d8ed;
 }
+
 .industries .card h3 {
-  font-size: 1.05rem;
-  line-height: 1.35;
   margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 1.05rem;
 }
+
 .industries .card p {
   margin: 0;
+  color: var(--slate);
+  font-size: 0.94rem;
   line-height: 1.7;
-  font-size: 0.95rem;
-}
-@media (max-width: 1000px) {
-  .industries .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-@media (max-width: 600px) {
-  .industries .grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .industries .card {
-    transition: none;
-  }
-} /* CCSL polish layer: layout aur images same. Sab CSS files ke BAAD load karein. */
-
-/* ---------- Typography rhythm ---------- */
-h1,
-h2 {
-  text-wrap: balance;
-}
-#capabilities h2,
-.platforms h2,
-.process h2,
-.industries h2,
-#about h2 {
-  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-  line-height: 1.25;
 }
 
-/* ---------- Hero ---------- */
-.hero2 {
-  background: #f4f8fb;
-}
-.hero2 h1 {
-  color: var(--deep);
-}
-.hero2-text .muted {
-  font-size: 1.12rem;
-  max-width: 52ch;
-}
+/* ---------- 25. ABOUT / QUOTE FORM ---------- */
 
-/* ---------- Buttons ---------- */
-.btn {
-  padding: 14px 26px;
-  transition:
-    background 0.2s,
-    box-shadow 0.2s,
-    border-color 0.2s,
-    translate 0.2s;
-}
-.btn:not(.ghost):not(.light) {
-  background: #0079cc;
-  box-shadow: 0 8px 20px rgba(0, 122, 204, 0.28);
-}
-.btn:not(.ghost):not(.light):hover {
-  background: #0068b5;
-}
-
-/* ---------- Promo cards ---------- */
-.promo {
-    background: #0079cc;
-
-}
-.promo:hover {
-    background: #0068b5;
-
-}
-
-/* ---------- Capabilities ---------- */
-.caps {
-  background: #07090c;
-}
-.caps h2 {
-  color: #fff;
-}
-.cap-card h3 {
-  color: #e8ebef;
-  transition: color 0.2s;
-}
-.cap-card p {
-  color: #9aa1ab;
-  font-size: 1rem;
-}
-.cap-card:hover h3 {
-  color: var(--accent);
-}
-
-/* ---------- Industries: navy band ---------- */
-section.industries {
- background: #07090c; /* pehle #013352 tha */
-  color: #fff;
-}
-.industries .muted {
-  color: #b8c7d6;
-}
-.industries .card {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.14);
-}
-.industries .card:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(127, 208, 255, 0.5);
-}
-
-/* ---------- Quote form ---------- */
 #about form {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
   padding: 28px;
-  box-shadow: 0 18px 48px rgba(1, 51, 82, 0.1);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
 }
+
 #about input,
 #about textarea {
-  background: #f7f9fb;
+  background: #f8fafb;
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
+
 #about input:focus,
 #about textarea:focus {
-  background: #fff;
-  border-color: var(--blue-solid);
-  box-shadow: 0 0 0 3px rgba(0, 154, 255, 0.15);
+  background: var(--white);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(0, 154, 255, 0.1);
 }
 
-@media (max-width: 600px) {
-  #about form {
-    grid-template-columns: 1fr;
-    padding: 20px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn,
-  .cap-card h3,
-  #about input,
-  #about textarea {
-    transition: none;
-  }
-}
-
-/* ---------- style.css ke purane gradients bhi solid ---------- */
-.platforms {
-  background: var(--bg);
-}
-.platforms h2::after,
-.platforms .card::before,
-.process h2::after,
-.industries h2::after {
-  background: var(--blue-solid);
-}
-
-/* ---------- Typography ---------- */
-body {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-h1,
-h2 {
-  letter-spacing: -0.01em;
-}
-h3 {
-  line-height: 1.35;
-}
-p {
-  text-wrap: pretty;
-}
-.hero2 h1 {
-  font-weight: 700;
-  line-height: 1.18;
-}
-#capabilities h2,
-.platforms h2,
-.process h2,
-.industries h2,
-#about h2 {
-  font-weight: 700;
-}
 .industries .intro,
 #about .split > div:first-child p {
   max-width: 62ch;
 }
-.btn {
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
+
+/* ---------- 26. HIDDEN / LEGACY ELEMENTS ---------- */
+
+#top {
+  display: none !important;
 }
 
-/* ---------- Animations ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes rise {
-    from {
-      opacity: 0;
-      translate: 0 24px;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
+/* ---------- 27. TABLET RESPONSIVE ---------- */
+
+@media (max-width: 1000px) {
+  .hero2 .wrap {
+    grid-template-columns: 1fr;
   }
 
-  /* page load: hero text aur promo cards */
-  .hero2-text > * {
-    animation: rise 0.7s ease both;
-  }
-  .hero2-text > .muted {
-    animation-delay: 0.12s;
-  }
-  .hero2-text > .actions {
-    animation-delay: 0.24s;
-  }
-  .promo {
-    animation: rise 0.7s ease 0.35s both;
+  .hero2-text {
+    padding: 20px 0 24px;
   }
 
-  /* scroll par reveal (jo browser support na kare wahan content normal dikhega) */
-  @supports (animation-timeline: view()) {
-    .caps h2,
-    .cap-card,
-    .platforms h2,
-    .platforms .card,
-    .process h2,
-    .process .steps li,
-    .industries h2,
-    .industries .card,
-    #about .split > div {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
+  .hero2-art {
+    min-height: 340px;
   }
 
-  .btn:hover {
-    translate: 0 -2px;
+  .promo-row {
+    grid-template-columns: 1fr;
   }
-} /* ---------- Basic animation ---------- */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    translate: 0 30px;
+
+  .pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
-  to {
-    opacity: 1;
-    translate: 0 0;
+
+  .g4,
+  .industries .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .g3,
+  .steps,
+  .process .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .caps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
   }
 }
 
-.hero2-text,
-.hero2-art,
-.promo-row,
-.caps-grid,
-.platforms .grid,
-.process .steps,
-.industries .grid,
-#about .split {
-  animation: fadeUp 0.8s ease both;
-}
-
-.hero2-art {
-  animation-delay: 0.2s;
-}
-.promo-row {
-  animation-delay: 0.4s;
-}
-
-/* ========== Client fixes: apni style.css ke BILKUL END mein paste karein ==========
-   Design, colors, sections aur layout aap ke hi rehte hain. */
-
-/* 1. Font: futuristic ki jagah corporate */
-body,
-h1,
-h2,
-h3,
-h4,
-.logo,
-.cap-card h3,
-.platforms .card h3,
-.platforms .card::after,
-.site-footer h4,
-.process .steps li::before {
-  font-family: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
-}
-#capabilities h2,
-.platforms h2,
-.process h2,
-.industries h2,
-#about h2,
-.hero2 h1 {
-  font-weight: 600;
-}
-
-/* 2. Buttons */
-.nav-btn,
-.dropdown a,
-.btn {
-  text-transform: none;
-  letter-spacing: 0;
-}
-.btn {
-  padding: 11px 22px;
-  border-radius: 4px;
-  font-weight: 600;
-}
-.btn:hover {
-  translate: none;
-}
-
-/* 3. Shadows */
-.btn:not(.ghost):not(.light),
-.promo,
-.promo:hover,
-.platforms .card,
-.platforms .card:hover,
-#about form {
-  box-shadow: none;
-}
-.dropdown {
-  box-shadow: 0 4px 12px rgba(27, 29, 33, 0.08);
-}
-.promo h3 {
-  text-shadow: none;
-}
-.pdp .main-img .v {
-  filter: none;
-}
-
-/* 4. Animations aur hover movement */
-*,
-*::before,
-*::after {
-  animation: none !important;
-}
-.promo:hover,
-.platforms .card:hover,
-.cap-card:hover .cap-img img {
-  transform: none;
-}
-.hero2-img .slide,
-.hero2-img .slide.is-active,
-.hero2-img .slide.is-prev {
-  transform: none !important;
-}
-
-/* 5. Spacing aur alignment */
-section,
-.hero2,
-.caps,
-.pdp {
-  padding-top: 72px;
-  padding-bottom: 72px;
-}
-.caps h2 {
-  text-align: left;
-  text-transform: none;
-  letter-spacing: 0;
-}
-#capabilities h2,
-.platforms h2,
-.process h2,
-#about h2 {
-  margin-bottom: 32px;
-}
-.caps-grid {
-  gap: 24px;
-}
-.hero2-text {
-  padding: 0;
-}
-.promo-row {
-  margin-top: 0;
-}
-.nav-list,
-.header-cta {
-  top: 0;
-  left: 0;
-}
-
-/* 6. Gaming/startup feel */
-.promo,
-.platforms .card {
-  border-radius: 6px;
-}
-.pdp .stage,
-.pdp .stage .s1,
-.pdp .stage .s2 {
-  clip-path: none;
-}
-.site-footer h4 {
-  text-transform: none;
-  letter-spacing: 0;
-}
+/* ---------- 28. MOBILE RESPONSIVE ---------- */
 
 @media (max-width: 600px) {
-  section,
-  .hero2,
-  .caps,
+  :root {
+    --section-space: 48px;
+  }
+
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .site-header .wrap {
+    min-height: 76px;
+  }
+
+  .logo img {
+    height: 60px;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 7vw, 2.2rem);
+  }
+
+  h2 {
+    font-size: 1.55rem;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero2 {
+    padding: 42px 0;
+  }
+
+  .hero2-text {
+    padding: 0;
+  }
+
+  .hero2 h1 {
+    font-size: clamp(1.8rem, 8vw, 2.35rem);
+  }
+
+  .hero2-art {
+    min-height: 280px;
+  }
+
+  .hero2 .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hero2 .actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .promo-row {
+    gap: 12px;
+  }
+
+  .promo {
+    min-height: 125px;
+    padding: 12px;
+    gap: 12px;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .promo .img-ph,
+  .promo > img:not(.promo-brand) {
+    flex: none;
+    width: 92px;
+    min-height: 100px;
+    padding: 0;
+    object-fit: contain;
+  }
+
+  .promo .img-ph img {
+    max-height: 105px;
+  }
+
+  .promo-brand {
+    top: auto;
+    bottom: 9px;
+    right: 10px;
+    width: 40px;
+    height: auto;
+    padding: 2px 4px;
+    box-sizing: border-box;
+  }
+
+  .promo > div:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .promo h3 {
+    font-size: 0.98rem;
+    margin-bottom: 7px;
+  }
+
+  .promo p {
+    display: none;
+  }
+
+  .promo .more {
+    font-size: 0.9rem;
+  }
+
+  .promo-art {
+    width: 86px;
+    height: 86px;
+  }
+
+  .g4,
+  .g3,
+  .g2,
+  .grid,
+  .industries .grid,
+  .caps-grid,
+  .steps,
+  .process .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .caps-grid {
+    max-width: 420px;
+    gap: 28px;
+  }
+
+  .cap-img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
   .pdp {
+    padding: 48px 0;
+  }
+
+  .pdp-grid {
+    gap: 28px;
+  }
+
+  .pdp .stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  #about form {
+    padding: 20px;
+  }
+
+  .site-footer {
     padding-top: 48px;
-    padding-bottom: 48px;
+  }
+
+  .site-footer .grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-logo {
+    height: 56px;
+  }
+
+  .legal {
+    margin-top: 28px;
+  }
+
+  .thumbs,
+  .pthumbs {
+    gap: 6px;
   }
 }
 
-/* =========================================================
-   CCSL – Corporate typography update
-   Microway-inspired Lato font system
-   ========================================================= */
-body {
-  font-family: "Lato", Arial, sans-serif;
-  font-weight: 400;
-}
+/* ---------- 29. ACCESSIBILITY ---------- */
 
-/* Professional, consistent heading typography */
-h1,
-h2,
-h3,
-h4,
-.logo,
-.cap-card h3,
-.platforms .card h3,
-.site-footer h4 {
-  font-family: "Lato", Arial, sans-serif;
-  font-weight: 700;
-}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 
-/* Body copy and technical/product descriptions */
-p,
-li,
-small,
-.muted,
-.product-sub,
-.pdp,
-.cap-card,
-.platforms .card,
-.site-footer {
-  font-family: "Lato", Arial, sans-serif;
-  font-weight: 400;
-}
-
-/* Navigation */
-.nav-btn,
-.dropdown a {
-  font-family: "Lato", Arial, sans-serif;
-  font-weight: 600;
-}
-
-/* Buttons and calls to action */
-.btn,
-button,
-input[type="submit"],
-input[type="button"] {
-  font-family: "Lato", Arial, sans-serif;
-  font-weight: 700;
-}
-
-/* Forms */
-input,
-select,
-textarea {
-  font-family: "Lato", Arial, sans-serif;
-  font-weight: 400;
-}
-
-/* Decorative counters use the same corporate typeface */
-.platforms .card::after,
-.process .steps li::before {
-  font-family: "Lato", Arial, sans-serif;
-  font-weight: 700;
+  .hero2-img .slide,
+  .hero2-img .slide.is-active,
+  .hero2-img .slide.is-prev {
+    transform: none;
+  }
 }

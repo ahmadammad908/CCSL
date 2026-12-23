@@ -1,15 +1,19 @@
+
 document.addEventListener("DOMContentLoaded", function () {
   var $ = function (s, c) {
     return Array.prototype.slice.call((c || document).querySelectorAll(s));
   };
+
   var cfg = window.CCSL || {};
 
   /* ---------- Navigation ---------- */
-  var toggle = document.querySelector(".menu-toggle"),
-    nav = document.getElementById("nav");
+
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("nav");
 
   function setNavOpen(open) {
     if (!nav || !toggle) return;
+
     nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     document.documentElement.classList.toggle("nav-open", open);
@@ -21,7 +25,6 @@ document.addEventListener("DOMContentLoaded", function () {
       setNavOpen(!nav.classList.contains("open"));
     });
 
-    // Escape pe animated close
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) {
         setNavOpen(false);
@@ -30,221 +33,271 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function closeAll(except) {
-    $(".nav-item").forEach(function (i) {
-      var b = i.querySelector(".nav-btn");
-      if (i !== except) {
-        i.classList.remove("open");
-        if (b) b.setAttribute("aria-expanded", "false");
+    $(".nav-item").forEach(function (item) {
+      var button = item.querySelector(".nav-btn");
+
+      if (item !== except) {
+        item.classList.remove("open");
+
+        if (button) {
+          button.setAttribute("aria-expanded", "false");
+        }
       }
     });
   }
+
   function isDesktopHover() {
     var hamburgerHidden =
       !toggle || window.getComputedStyle(toggle).display === "none";
+
     return (
       hamburgerHidden &&
       window.matchMedia("(hover: hover) and (pointer: fine)").matches
     );
   }
+
   $(".nav-item").forEach(function (item) {
-    var b = item.querySelector(".nav-btn");
-    if (!b) return;
-    var closeTimer = null;
+    var button = item.querySelector(".nav-btn");
+
+    if (!button) return;
+
     item.addEventListener("mouseenter", function () {
       if (!isDesktopHover()) return;
-      clearTimeout(closeTimer);
+
       closeAll(item);
       item.classList.add("open");
-      b.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-expanded", "true");
     });
+
     item.addEventListener("mouseleave", function () {
       if (!isDesktopHover()) return;
-      closeTimer = setTimeout(function () {
-        item.classList.remove("open");
-        b.setAttribute("aria-expanded", "false");
-      }, 150);
+
+      item.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
     });
-    b.addEventListener("click", function (e) {
+
+    button.addEventListener("click", function (e) {
       e.stopPropagation();
-      var o = isDesktopHover() ? true : !item.classList.contains("open");
+
+      var open = isDesktopHover()
+        ? true
+        : !item.classList.contains("open");
+
       closeAll(item);
-      item.classList.toggle("open", o);
-      b.setAttribute("aria-expanded", o);
+      item.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
     });
+
     item.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         item.classList.remove("open");
-        b.setAttribute("aria-expanded", "false");
-        b.focus();
+        button.setAttribute("aria-expanded", "false");
+        button.focus();
       }
     });
   });
+
   document.addEventListener("click", function () {
     closeAll();
+    setNavOpen(false);
   });
 
   /* ---------- Accordion ---------- */
+
   $(".acc").forEach(function (acc, n) {
-    var b = acc.querySelector("button"),
-      p = acc.querySelector(".panel");
-    if (!b || !p) return;
-    p.id = p.id || "acc-panel-" + n;
-    b.setAttribute("aria-controls", p.id);
-    p.hidden = b.getAttribute("aria-expanded") !== "true";
-    b.addEventListener("click", function () {
-      var o = b.getAttribute("aria-expanded") === "true";
-      b.setAttribute("aria-expanded", !o);
-      p.hidden = o;
+    var button = acc.querySelector("button");
+    var panel = acc.querySelector(".panel");
+
+    if (!button || !panel) return;
+
+    panel.id = panel.id || "acc-panel-" + n;
+    button.setAttribute("aria-controls", panel.id);
+
+    panel.hidden = button.getAttribute("aria-expanded") !== "true";
+
+    button.addEventListener("click", function () {
+      var open = button.getAttribute("aria-expanded") === "true";
+
+      button.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.hidden = open;
     });
   });
 
   /* ---------- Tabs ---------- */
-  $(".tabs").forEach(function (t, n) {
-    var tabs = $("[role=tab]", t),
-      panels = $("[role=tabpanel]", t);
-    tabs.forEach(function (x, j) {
+
+  $(".tabs").forEach(function (container, n) {
+    var tabs = $("[role=tab]", container);
+    var panels = $("[role=tabpanel]", container);
+
+    tabs.forEach(function (tab, j) {
       if (!panels[j]) return;
+
       panels[j].id = panels[j].id || "tabpanel-" + n + "-" + j;
-      x.id = x.id || "tab-" + n + "-" + j;
-      x.setAttribute("aria-controls", panels[j].id);
-      panels[j].setAttribute("aria-labelledby", x.id);
+      tab.id = tab.id || "tab-" + n + "-" + j;
+
+      tab.setAttribute("aria-controls", panels[j].id);
+      panels[j].setAttribute("aria-labelledby", tab.id);
     });
-    function sel(i) {
-      tabs.forEach(function (x, j) {
-        x.setAttribute("aria-selected", i === j);
-        x.tabIndex = i === j ? 0 : -1;
-        if (panels[j]) panels[j].hidden = i !== j;
+
+    function selectTab(index) {
+      tabs.forEach(function (tab, j) {
+        tab.setAttribute("aria-selected", index === j ? "true" : "false");
+        tab.tabIndex = index === j ? 0 : -1;
+
+        if (panels[j]) {
+          panels[j].hidden = index !== j;
+        }
       });
     }
-    tabs.forEach(function (x, i) {
-      x.addEventListener("click", function () {
-        sel(i);
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        selectTab(index);
       });
-      x.addEventListener("keydown", function (e) {
-        var k =
-          e.key === "ArrowRight"
-            ? (i + 1) % tabs.length
-            : e.key === "ArrowLeft"
-              ? (i + tabs.length - 1) % tabs.length
-              : -1;
-        if (k > -1) {
-          sel(k);
-          tabs[k].focus();
+
+      tab.addEventListener("keydown", function (e) {
+        var next = -1;
+
+        if (e.key === "ArrowRight") {
+          next = (index + 1) % tabs.length;
+        } else if (e.key === "ArrowLeft") {
+          next = (index + tabs.length - 1) % tabs.length;
+        }
+
+        if (next > -1) {
+          selectTab(next);
+          tabs[next].focus();
         }
       });
     });
-    sel(0);
+
+    selectTab(0);
   });
 
-  /* ---------- Hero image slider ---------- */
+  /* ---------- Hero image slider: Static ---------- */
+
   $(".hero2-img.slider").forEach(function (slider) {
     var slides = $(".slide", slider);
+
     if (!slides.length) return;
-    slides[0].classList.add("is-active");
-    if (slides.length < 2) return;
-    slides.forEach(function (img) {
-      img.loading = "eager";
-      img.decoding = "async";
-      if (img.decode) img.decode().catch(function () {});
+
+    slides.forEach(function (slide, index) {
+      slide.classList.remove("is-active", "is-prev");
+
+      if (index === 0) {
+        slide.classList.add("is-active");
+      }
     });
-    var INTERVAL = 2500;
-    var current = 0,
-      timer = null;
-    function show(next) {
-      slides.forEach(function (s) {
-        s.classList.remove("is-active", "is-prev");
-      });
-      slides[current].classList.add("is-prev");
-      slides[next].classList.add("is-active");
-      current = next;
-    }
-    function stop() {
-      if (timer) clearInterval(timer);
-      timer = null;
-    }
-    function start() {
-      stop();
-      timer = setInterval(function () {
-        show((current + 1) % slides.length);
-      }, INTERVAL);
-    }
-    slider.addEventListener("mouseenter", stop);
-    slider.addEventListener("mouseleave", start);
-    document.addEventListener("visibilitychange", function () {
-      document.hidden ? stop() : start();
-    });
-    start();
   });
 
   /* ---------- Inquiry forms ---------- */
-  $("form[data-inquiry]").forEach(function (f) {
-    var st = f.querySelector(".form-status");
-    var btn = f.querySelector("button[type=submit]");
 
-    var hp = document.createElement("input");
-    hp.type = "text";
-    hp.name = "website";
-    hp.tabIndex = -1;
-    hp.autocomplete = "off";
-    hp.setAttribute("aria-hidden", "true");
-    hp.style.cssText =
+  $("form[data-inquiry]").forEach(function (form) {
+    var status = form.querySelector(".form-status");
+    var button = form.querySelector('button[type="submit"]');
+
+    var honeypot = document.createElement("input");
+
+    honeypot.type = "text";
+    honeypot.name = "website";
+    honeypot.tabIndex = -1;
+    honeypot.autocomplete = "off";
+    honeypot.setAttribute("aria-hidden", "true");
+
+    honeypot.style.cssText =
       "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
-    f.appendChild(hp);
 
-    function say(msg, ok) {
-      st.textContent = msg;
-      st.style.color = ok ? "#14243A" : "#b3261e";
+    form.appendChild(honeypot);
+
+    function say(message, success) {
+      if (!status) return;
+
+      status.textContent = message;
+      status.style.color = success ? "#14243A" : "#b3261e";
     }
 
-    f.addEventListener("submit", function (e) {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var ok = true;
-      $("input,textarea", f).forEach(function (el) {
-        if (el === hp) return;
-        el.classList.add("touched");
-        var err = el.parentNode.querySelector(".err");
-        var v = el.checkValidity();
-        if (err) err.textContent = v ? "" : el.validationMessage;
-        if (!v) ok = false;
+
+      var valid = true;
+
+      $("input, textarea", form).forEach(function (field) {
+        if (field === honeypot) return;
+
+        field.classList.add("touched");
+
+        var error = field.parentNode.querySelector(".err");
+        var fieldValid = field.checkValidity();
+
+        if (error) {
+          error.textContent = fieldValid
+            ? ""
+            : field.validationMessage;
+        }
+
+        if (!fieldValid) {
+          valid = false;
+        }
       });
-      if (!ok) return say("Please correct the highlighted fields.", false);
 
-      if (hp.value)
-        return say("Thank you. Your requirement has been submitted.", true);
+      if (!valid) {
+        say("Please correct the highlighted fields.", false);
+        return;
+      }
 
-      if (!cfg.formEndpoint)
-        return say(
+      if (honeypot.value) {
+        say("Thank you. Your requirement has been submitted.", true);
+        return;
+      }
+
+      if (!cfg.formEndpoint) {
+        say(
           "Online submission is temporarily unavailable. Please try again later.",
-          false,
+          false
         );
+        return;
+      }
 
-      var data = new FormData(f);
+      var data = new FormData(form);
+
       data.append("page", location.pathname + location.search);
       data.append("_subject", "CCSL procurement inquiry");
-      if (btn) btn.disabled = true;
+
+      if (button) button.disabled = true;
+
       say("Sending...", true);
 
       fetch(cfg.formEndpoint, {
         method: "POST",
         body: data,
-        headers: { Accept: "application/json" },
+        headers: {
+          Accept: "application/json"
+        }
       })
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          f.reset();
-          $("input,textarea", f).forEach(function (el) {
-            el.classList.remove("touched");
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+
+          form.reset();
+
+          $("input, textarea", form).forEach(function (field) {
+            field.classList.remove("touched");
+
+            var error = field.parentNode.querySelector(".err");
+            if (error) error.textContent = "";
           });
+
           say("Thank you. Your requirement has been submitted.", true);
         })
         .catch(function () {
           say(
             "We could not send your requirement. Please try again later.",
-            false,
+            false
           );
         })
         .then(function () {
-          if (btn) btn.disabled = false;
+          if (button) button.disabled = false;
         });
     });
   });

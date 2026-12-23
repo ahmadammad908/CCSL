@@ -1,165 +1,124 @@
-/* Presentation section styles (shared by hgx-b300.html, hgx-b200.html & pages/presentations/*.html) */
-#presentation {
-  font-family: Lato, "Segoe UI", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  padding-block: clamp(2.25rem, 5vw, 4.25rem);
+/* ===== PRESENTATION — FINAL CSS (WITH SPACING) ===== */
+.pres{
+  background:#ffffff;
+  padding-block:clamp(2.5rem,6vw,4.5rem);
+  border-top:1px solid #e6eaee;
 }
-#presentation .split {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: center;
+.pres-wrap{
+  max-width:1200px;
+  margin:0 auto;
+  padding-inline:24px;
+  display:flex;
+  flex-direction:column;
+  gap:clamp(2.5rem,6vw,4.5rem);   /* spacing between rows */
 }
-#presentation .split > * {
-  min-width: 0;
+
+/* Row — 2 columns with alternating image side */
+.pres-row{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:start;
+  padding-bottom:clamp(2rem,5vw,3.5rem);   /* spacing inside row */
+  border-bottom:1px solid #eef2f6;          /* subtle divider */
 }
-#presentation .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #0079cc;
-  margin: 0 0 0.55rem;
+.pres-row:last-child{
+  padding-bottom:0;
+  border-bottom:none;
 }
-#presentation h2 {
-  font-family: Lato, "Segoe UI", Arial, sans-serif;
-  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.05rem);
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: #000;
-  margin: 0 0 0.75rem;
+
+/* Alternate: even rows flip image to the left */
+.pres-row:nth-child(even){
+  direction:rtl;
 }
-#presentation .lead {
-  font-size: 1.06rem;
-  font-weight: 500;
-  line-height: 1.6;
-  color: #4b5563;
-  margin: 0 0 1rem;
-  max-width: 60ch;
+.pres-row:nth-child(even) > *{
+  direction:ltr;
 }
-#presentation p {
-  font-size: 0.98rem;
-  font-weight: 400;
-  line-height: 1.75;
-  color: #1b1d21;
-  margin: 0 0 1.25rem;
-  max-width: 62ch;
+
+/* Text column */
+.pres-col h2{
+  font-size:clamp(1.4rem,1.1rem + 1.4vw,2rem);
+  font-weight:900;
+  color:#013352;
+  margin:0 0 18px;
+  line-height:1.15;
+  letter-spacing:-.01em;
 }
-#presentation .pres-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0 0 1.35rem;
-  padding: 0.95rem 0;
-  border-top: 1px solid #e3e5e8;
-  border-bottom: 1px solid #e3e5e8;
-  max-width: 62ch;
+.pres-col p{
+  font-size:1rem;
+  line-height:1.7;
+  color:#1b1d21;
+  margin:0 0 18px;
 }
-#presentation .pres-stats div {
-  min-width: 0;
+.pres-col p:last-child{margin-bottom:0}
+.pres-col p strong{color:#013352;font-weight:800}
+
+/* Bullets — blue square markers */
+.pres-bullets{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:18px;   /* spacing between bullets */
 }
-#presentation .pres-stats dt {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #5b626c;
-  margin: 0 0 0.2rem;
+.pres-bullets li{
+  position:relative;
+  padding-left:22px;
+  font-size:.97rem;
+  line-height:1.65;
+  color:#1b1d21;
 }
-#presentation .pres-stats dd {
-  margin: 0;
-  font-family: Lato, "Segoe UI", Arial, sans-serif;
-  font-size: 1.06rem;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  color: #013352;
-  font-variant-numeric: tabular-nums;
+.pres-bullets li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.55em;
+  width:8px;
+  height:8px;
+  background:#0079cc;
+  border-radius:2px;
 }
-#presentation ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  line-height: 1.7;
-  color: #2c3138;
-  max-width: 62ch;
+.pres-bullets li strong{
+  display:block;
+  font-weight:800;
+  color:#013352;
+  margin-bottom:5px;
+  font-size:1rem;
 }
-#presentation li {
-  position: relative;
-  padding-left: 1.15rem;
+
+/* Image column — normal size, no background / no box-shadow */
+.pres-media{
+  background:transparent;
+  border-radius:12px;
+  overflow:hidden;
+  aspect-ratio:16/10;
+  border:1px solid #e6eaee;
+  box-shadow:none;
 }
-#presentation li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.65em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #0079cc;
+.pres-media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
-#presentation li + li {
-  margin-top: 0.6rem;
-}
-#presentation li strong {
-  color: #013352;
-}
-#presentation .pres-media {
-  margin: 0;
-  width: 100%;
-}
-#presentation .img-ph {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 4 / 3;
-  min-height: 360px;
-  border-radius: 14px;
-  border: 1px dashed #cfd6de;
-  background: #f8fafc;
-  color: #5b626c;
-  font-weight: 600;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 0;
-}
-#presentation .img-ph img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-#presentation .pres-media figcaption {
-  margin-top: 0.55rem;
-  font-size: 0.85rem;
-  color: #5b626c;
-  text-align: center;
-}
-@media (max-width: 900px) {
-  #presentation .split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    justify-items: center;
+
+/* Responsive */
+@media(max-width:800px){
+  .pres-wrap{gap:2rem}
+  .pres-row{
+    grid-template-columns:1fr;
+    gap:1.5rem;
+    padding-bottom:2rem;
   }
-  #presentation .pres-media {
-    order: -1;
-    width: 100%;
-    max-width: 520px;
-    margin-inline: auto;
+  .pres-row:nth-child(even){
+    direction:ltr;
   }
-  #presentation .img-ph {
-    min-height: 220px;
-    margin-inline: auto;
-  }
+  .pres-media{aspect-ratio:16/9}
 }
-@media (max-width: 520px) {
-  #presentation .pres-stats {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
+@media(max-width:480px){
+  .pres-wrap{padding-inline:18px;gap:1.75rem}
+  .pres-col h2{font-size:1.3rem}
+  .pres-bullets li{font-size:.93rem}
+  .pres-bullets{gap:14px}
 }

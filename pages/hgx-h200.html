@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>NVIDIA HGX H200 Systems | CCSL</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+<link rel="stylesheet" href="../css/presentation.css" />
+<style>
+.catalog{padding:32px 24px 64px}
+.catalog h1{margin-bottom:4px}
+.catalog .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+.catalog button{font:inherit;cursor:pointer;border:1px solid #dde2e7;background:#fff;border-radius:4px;padding:9px 14px}
+.catalog .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.catalog .card{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;background:#fff;border:1px solid #dde2e7;border-radius:8px;overflow-wrap:anywhere}
+.catalog .card:hover{border-color:#0079cc}
+.catalog .card h3,.catalog .card p{margin:0}
+.catalog .card button{margin-top:auto;border-color:#0079cc;color:#0079cc;font-weight:700}
+.catalog .card button:hover{background:#0079cc;color:#fff}
+.catalog .ph{display:grid;place-items:center;aspect-ratio:4/3;background:#f4f6f8;border-bottom:1px solid #dde2e7;overflow:hidden}
+.catalog .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.catalog .card .body{display:flex;flex-direction:column;gap:10px;flex:1;padding:20px}
+.catalog .card .meta{font-size:.82rem;font-weight:700;color:#0079cc}
+.catalog .card h3{font-size:1.15rem;color:#013352}
+.catalog .card p{font-size:.95rem;color:#5b626c}
+.catalog .chips{margin:0}
+.catalog .chips li{background:#f4f6f8;border-color:#dde2e7;color:#1b1d21;font-size:.8rem}
+@media(max-width:900px){.catalog .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.catalog .grid{grid-template-columns:1fr}}
+
+/* ===== SIMPLE MODERN BANNER ===== */
+.banner{
+  background:#07090c;
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.banner .wrap{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+  gap:40px;
+  padding-block:56px;
+}
+.banner .copy h1{
+  color:#fff;
+  margin:0 0 12px;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:-.01em;
+}
+.banner .copy p{
+  margin:0;
+  color:#a8b6c4;
+  font-size:1.05rem;
+  line-height:1.6;
+  max-width:460px;
+}
+.banner .media{
+  border-radius:14px;
+  overflow:hidden;
+  background:#0d1117;
+  border:1px solid rgba(255,255,255,.08);
+  aspect-ratio:16/10;
+}
+.banner .media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+@media(max-width:800px){
+  .banner .wrap{grid-template-columns:1fr;gap:24px;padding-block:36px;padding-inline:20px}
+  .banner .copy p{max-width:none}
+}
+.banner[hidden]{display:none!important}
+
+/* ===== DETAIL PAGE: IMAGE SIZE FIX ===== */
+.product-block .wrap.split{
+  display:grid !important;
+  grid-template-columns:1.2fr 1fr !important;
+  gap:2rem !important;
+  align-items:start;
+}
+.product-block .gallery{width:100%}
+.product-block .main-img{
+  overflow:hidden;
+  border-radius:14px;
+  display:block;
+  aspect-ratio:16/10;
+  background:#f4f6f8;
+  width:100%;
+}
+.product-block .main-img img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:14px;
+}
+.gallery .thumbs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:10px;
+}
+.gallery .thumbs button{
+  padding:0;
+  border:1px solid #dde2e7;
+  border-radius:8px;
+  overflow:hidden;
+  background:#fff;
+  cursor:pointer;
+  aspect-ratio:4/3;
+}
+.gallery .thumbs button img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.gallery .thumbs button:hover{border-color:#0079cc}
+.gallery .thumbs button.active{border-color:#0079cc;box-shadow:0 0 0 2px rgba(0,121,204,.2)}
+.product-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.product-block .product-title{line-height:1.25;word-wrap:break-word}
+.crumbs{padding-top:1rem;padding-bottom:.5rem;font-size:.95rem;line-height:1.5;word-break:break-word}
+@media(max-width:980px){
+  .product-block .wrap.split{grid-template-columns:1fr !important}
+}
+@media(max-width:640px){
+  .crumbs{font-size:.85rem}
+  .product-actions .btn{flex:1 1 100%;text-align:center;justify-content:center}
+  form[data-inquiry]{display:grid;gap:.85rem}
+  form[data-inquiry] label{display:block}
+  form[data-inquiry] input,form[data-inquiry] textarea{width:100%;box-sizing:border-box}
+}
+#product #specs{font-family:Lato,"Segoe UI",Arial,sans-serif;padding-block:clamp(1.5rem,4vw,3.5rem)}
+#product #specs h2{font-size:clamp(1.4rem,1.1rem + 1.4vw,2rem);font-weight:900!important;color:#013352;margin:0 0 1.25rem}
+#product #specs .table-scroll{background:#fff;border:1px solid #dde2e7;border-radius:12px}
+#product #specs table{width:100%;table-layout:fixed;border-collapse:collapse}
+#product #specs tr+tr{border-top:1px solid #e6eaee}
+#product #specs th,#product #specs td{border:0;background:transparent;padding:1rem clamp(.9rem,2vw,1.5rem);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+#product #specs th{width:30%;font-size:.78rem;font-weight:900!important;line-height:1.9;letter-spacing:.08em;text-transform:uppercase;color:#013352!important}
+#product #specs td{line-height:1.65;color:#1b1d21}
+#product #specs td a{font-weight:700;color:#0079cc}
+@media(max-width:640px){#product #specs table,#product #specs tbody,#product #specs tr,#product #specs th,#product #specs td{display:block;width:100%;box-sizing:border-box}#product #specs tr{padding:.85rem 1rem}#product #specs th,#product #specs td{padding:0}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="banner">
+  <div class="wrap">
+    <div class="copy">
+      <h1>NVIDIA HGX H200 Systems</h1>
+      <p>8-GPU Hopper servers for enterprise AI and HPC workloads.</p>
+    </div>
+    <div class="media">
+      <img src="../images/infrastructure/h200.webp" alt="NVIDIA HGX H200 8-GPU baseboard" loading="eager" />
+    </div>
+  </div>
+</div>
+
+<main id="product" hidden>
+  <div class="wrap crumbs">
+    <a href="../index.html">Home</a> / <a id="back" href="#">HGX H200 Systems</a> / <span id="product-crumb"></span>
+  </div>
+  <div id="product-view"></div>
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Procurement inquiry</h2>
+        <p class="muted">Tell us the quantity, location and timeline for your HGX H200 deployment, and share any configuration or networking requirements you already have.</p>
+        <p class="muted">Our team will assess your requirements, review the configuration and compliance needs, and coordinate sourcing and delivery with you.</p>
+      </div>
+      <div>
+        <form data-inquiry novalidate aria-label="Procurement inquiry">
+          <label>Name<input name="name" required autocomplete="name" /><span class="err"></span></label>
+          <label>Company<input name="company" required autocomplete="organization" /><span class="err"></span></label>
+          <label>Business email<input type="email" name="email" required autocomplete="email" /><span class="err"></span></label>
+          <label>Quantity<input name="qty" inputmode="numeric" required /><span class="err"></span></label>
+          <label class="full">Product or infrastructure requirement<input name="req" required /><span class="err"></span></label>
+          <label>Deployment country or location<input name="loc" required /><span class="err"></span></label>
+          <label>Required delivery timeframe<input name="time" required /><span class="err"></span></label>
+          <label class="full">Additional technical or compliance notes<textarea name="notes" rows="4"></textarea></label>
+          <div class="full"><button class="btn" type="submit">Submit requirement</button></div>
+          <p class="form-status full" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="wrap catalog">
+  <div class="layout"><div><div id="view"></div></div></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../js/navigation.js"></script>
+<script src="../js/main.js"></script>
+<script>
+/* ===== HGX H200 SYSTEMS ONLY ===== */
+const TBC = "To be confirmed with vendor";
+const PRODUCTS = [
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA HGX H200",
+    title: "HGX H200 8-GPU AI Supercomputing Platform",
+    description: "Advanced accelerated computing platform for large-scale AI, HPC, generative AI, and demanding data-center workloads. Powered by NVIDIA H200 Tensor Core GPUs, NVLink, and advanced networking.",
+    formFactor: "8-GPU baseboard",
+    cooling: "OEM-dependent (air or liquid)",
+    image: "../images/infrastructure/h200.webp",
+    images: [
+      "../images/infrastructure/h200.webp",
+      "../images/infrastructure/h200-4.webp",
+      "../images/infrastructure/h200-5.webp",
+    ],
+    url: "https://resources.nvidia.com/en-us-hopper-architecture/hpc-hgx-h100-hgx-h20",
+    rows: [
+      ["GPU architecture", "NVIDIA Hopper"],
+      ["GPU configuration", "8 × H200 SXM"],
+      ["GPU memory", "141 GB per GPU"],
+      ["Total GPU memory", "1,128 GB"],
+      ["Memory type", "HBM3e"],
+      ["Memory bandwidth", "4.8 TB/s per GPU"],
+      ["Aggregate GPU bandwidth", "38.4 TB/s"],
+      ["FP8 performance", "Up to 32 PFLOPS"],
+      ["FP16 performance", "Up to 16 PFLOPS"],
+      ["FP32 performance", "540 TFLOPS"],
+      ["GPU interconnect", "4th Generation NVLink"],
+      ["GPU-to-GPU bandwidth", "900 GB/s"],
+      ["Networking", "Up to 400 Gbps"],
+      ["GPU interconnect technology", "NVIDIA NVSwitch"],
+      ["Official datasheet", '<a href="https://resources.nvidia.com/en-us-hopper-architecture/hpc-hgx-h100-hgx-h20" target="_blank" rel="noopener">NVIDIA HGX H100/H200 datasheet</a>'],
+    ],
+  },
+  {
+    brand: "Dell",
+    model: "Dell PowerEdge XE9680",
+    title: "HGX H200 8-GPU AI Server",
+    description: "6U rack server with 8× NVIDIA H200 SXM5 GPUs, dual 4th/5th Gen Intel Xeon Scalable processors, and up to 4TB DDR5 memory — built for large-scale AI and HPC.",
+    formFactor: "6U",
+    cooling: "Air or liquid (OEM configuration)",
+    image: "../images/infrastructure/h200-1.webp",
+    images: [
+      "../images/infrastructure/h200-1.webp",
+      "../images/infrastructure/h200-6.webp",
+      "../images/infrastructure/h200-7.webp",
+    ],
+    url: "https://www.delltechnologies.com/assetlink/doc/en-pr/poweredge-xe9680-spec-sheet-en-dl1lrtn-original.pdf#page=1",
+    rows: [
+      ["GPU", "8× NVIDIA H200 SXM5"],
+      ["GPU memory", "141 GB HBM3e per GPU"],
+      ["Total GPU memory", "1,128 GB (1.128 TB)"],
+      ["CPU", "Dual 4th/5th Gen Intel Xeon Scalable"],
+      ["System memory", "Up to 4 TB DDR5"],
+      ["Form factor", "6U rack server"],
+      ["Interconnect", "NVIDIA NVLink"],
+    ],
+  },
+  {
+    brand: "GIGABYTE",
+    model: "GIGABYTE G893-SD1-AAX3",
+    title: "HGX H200 8-GPU AI Server",
+    description: "8U rack server with 8× NVIDIA H200 SXM GPUs, dual Intel Xeon Scalable processors, 32 DDR5 DIMM slots, and 4+4 redundant 3000W Titanium PSUs — built for AI training, inference, and HPC.",
+    formFactor: "8U",
+    cooling: "Air (OEM configuration)",
+    image: "../images/infrastructure/h200-3.webp",
+    images: [
+      "../images/infrastructure/h200-3.webp",
+      "../images/infrastructure/h200-8.webp",
+      "../images/infrastructure/h200-9.webp",
+    ],
+    url: "https://download.gigabyte.com/FileList/DataSheet/g893-sd1-aax3_datasheet_v1.0.pdf",
+    rows: [
+      ["Manufacturer", "GIGABYTE"],
+      ["Model", "G893-SD1-AAX3"],
+      ["GPU architecture", "NVIDIA Hopper"],
+      ["GPU model", "NVIDIA H200 SXM"],
+      ["Number of GPUs", "8"],
+      ["GPU memory", "141 GB HBM3e per GPU"],
+      ["Total GPU memory", "1.128 TB"],
+      ["GPU interconnect", "NVLink + NVSwitch"],
+      ["GPU-to-GPU bandwidth", "900 GB/s"],
+      ["CPU", "Dual Intel Xeon Scalable"],
+      ["CPU generation", "4th / 5th Gen"],
+      ["Maximum CPU TDP", "350W per CPU"],
+      ["System memory", "DDR5 RDIMM"],
+      ["Memory slots", "32 DIMM"],
+      ["Memory channels", "8-channel per CPU"],
+      ["Memory speed", "Up to 5600 MT/s"],
+      ["Form factor", "8U rack server"],
+      ["Dimensions", "447 × 351 × 923 mm"],
+      ["Storage", "8 × 2.5-inch Gen5 NVMe/SATA"],
+      ["M.2 slots", "2"],
+      ["Network", "2 × 10GbE LAN"],
+      ["Expansion", "12 × PCIe Gen5 slots"],
+      ["Power supply", "4+4 × 3000W"],
+      ["PSU efficiency", "80 PLUS Titanium"],
+      ["Application", "AI Training, AI Inference, HPC"],
+    ],
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function cards() {
+  return `<div class="grid">${PRODUCTS.map((p, i) => `
+    <article class="card">
+      <div class="ph"><img src="${p.image}" alt="${p.model}" loading="lazy" /></div>
+      <div class="body">
+        <span class="meta">${p.brand} · HGX H200</span>
+        <h3>${p.model}</h3>
+        <p><strong>${p.title}</strong></p>
+        <p>${p.description}</p>
+        <ul class="chips"><li>Form factor: ${p.formFactor}</li><li>GPUs: 8</li><li>Memory per GPU: 141 GB</li></ul>
+        <button type="button" data-id="${i}">View details</button>
+      </div>
+    </article>`).join("")}</div>`;
+}
+
+let active = "";
+function loadPresentation(name) {
+  active = name;
+  fetch(`presentations/${name}.html`)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((html) => {
+      const slot = $("presentation-slot");
+      const section = new DOMParser().parseFromString(html, "text/html").querySelector("#presentation");
+      if (slot && section && active === name) slot.innerHTML = section.outerHTML;
+    })
+    .catch(() => {});
+}
+
+function detail(p) {
+  document.querySelector(".banner").hidden = true;
+  document.querySelector("main.catalog").hidden = true;
+  $("product").hidden = false;
+  $("product-crumb").textContent = p.model;
+  document.title = p.model + " | CCSL";
+  const rows = [
+    ["GPU", "8× NVIDIA H200 SXM (HGX H200)"], ["GPU memory", "1,128GB HBM3e total"], ...p.rows,
+    ["Cooling", p.cooling], ["Form factor", p.formFactor],
+    ["Warranty and support", '<span class="tag">Pending client approval</span>'],
+    ["Product page", `<a href="${p.url}" target="_blank" rel="noopener">View datasheet / product page</a>`],
+  ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  const imgs = (p.images && p.images.length) ? p.images : [p.image];
+  const thumbs = imgs.map((src, i) => `
+    <button type="button" class="thumb${i === 0 ? " active" : ""}" data-src="${src}" aria-label="View image ${i + 1}">
+      <img src="${src}" alt="${p.model} image ${i + 1}" loading="lazy" />
+    </button>`).join("");
+  $("product-view").innerHTML = `
+    <div class="product-block">
+      <section>
+        <div class="wrap split">
+          <div class="gallery">
+            <div class="main-img"><img id="gallery-main" src="${imgs[0]}" alt="${p.model}" /></div>
+            <div class="thumbs">${thumbs}</div>
+          </div>
+          <div>
+            <h1 class="product-title">${p.model}</h1>
+            <p class="product-sub">${p.title} | 8× H200 · 141 GB each</p>
+            <p class="muted">${p.description}</p>
+            <div class="product-actions">
+              <a class="btn" href="../index.html#quote">Request a Quotation</a>
+              <a class="btn ghost" id="view-specs" href="#specs">View Specifications</a>
+              <a class="btn ghost" href="${p.url}" target="_blank" rel="noopener">View datasheet</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="alt" id="specs">
+        <div class="wrap">
+          <h2>Specifications</h2>
+          <div class="table-scroll"><table><tbody>${rows}</tbody></table></div>
+        </div>
+      </section>
+      <div id="presentation-slot"></div>
+    </div>`;
+  loadPresentation(slug(p.model));
+  $("view-specs").onclick = (e) => {
+    e.preventDefault();
+    $("specs").scrollIntoView({ behavior: "smooth" });
+  };
+  const main = $("gallery-main");
+  const thumbWrap = document.querySelector(".gallery .thumbs");
+  if (thumbWrap && main) {
+    thumbWrap.addEventListener("click", (e) => {
+      const b = e.target.closest(".thumb");
+      if (!b) return;
+      main.src = b.dataset.src;
+      thumbWrap.querySelectorAll(".thumb").forEach((t) => t.classList.remove("active"));
+      b.classList.add("active");
+    });
+  }
+  scrollTo(0, 0);
+}
+
+function route() {
+  const p = PRODUCTS.find((x) => "#p/" + slug(x.model) === location.hash);
+  if (p) return detail(p);
+  document.querySelector(".banner").hidden = false;
+  $("product").hidden = true;
+  document.querySelector("main.catalog").hidden = false;
+  document.title = "NVIDIA HGX H200 Systems | CCSL";
+  $("view").innerHTML = cards();
+}
+
+$("view").onclick = (e) => {
+  const b = e.target.closest("[data-id]");
+  if (b) location.hash = "p/" + slug(PRODUCTS[+b.dataset.id].model);
+};
+$("back").onclick = (e) => { e.preventDefault(); location.hash = ""; };
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
