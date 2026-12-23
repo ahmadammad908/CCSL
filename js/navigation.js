@@ -11,7 +11,7 @@
       ['HGX H100 Systems', '../pages/hgx-h100.html'],
       ['GB300 Rack-Scale Systems', '../pages/GB300-systems.html'],
       ['Enterprise GPU Accelerators', '../pages/enterprise-gpu-accelerators.html'],
-      // ['Networking', 'pages/catalog.html#networking'],
+      ['Networking', '../pages/networking.html'],
       // ['Storage', 'pages/catalog.html#storage'],
       // ['Associated Server Components', 'pages/catalog.html#components']
     ]],

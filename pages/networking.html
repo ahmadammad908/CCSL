@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>NVIDIA Networking Solutions | CCSL</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+<link rel="stylesheet" href="../css/presentation.css" />
+<style>
+/* =========================================================
+   CATALOG (NVIDIA Networking Solutions)
+   Aligned to CCSL design system: Lato, restrained weights,
+   clean borders, subtle shadows, consistent radii.
+   ========================================================= */
+.catalog {
+  padding: 32px 24px 64px;
+}
+.catalog h1 {
+  margin-bottom: 4px;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.catalog .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.catalog button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border-dark, #dde2e7);
+  background: var(--white, #fff);
+  border-radius: var(--radius, 4px);
+  padding: 9px 14px;
+  color: var(--navy, #1b1d21);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.catalog .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.catalog .card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #e1e5e9);
+  border-radius: var(--radius-card, 6px);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04));
+  transition: border-color 0.2s ease;
+}
+.catalog .card:hover {
+  border-color: var(--blue, #0079cc);
+}
+.catalog .card h3,
+.catalog .card p {
+  margin: 0;
+}
+.catalog .card button {
+  margin-top: auto;
+  border-color: var(--blue, #0079cc);
+  color: var(--blue-text, #0079cc);
+  font-weight: 700;
+}
+.catalog .card button:hover {
+  background: var(--blue, #0079cc);
+  border-color: var(--blue-hover, #0068b5);
+  color: var(--white, #fff);
+}
+.catalog .ph {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--bg, #f4f6f8);
+  border-bottom: 1px solid var(--border, #e1e5e9);
+  overflow: hidden;
+}
+.catalog .ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.catalog .card .body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 20px;
+}
+.catalog .card .meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--blue-text, #0079cc);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.catalog .card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy, #1b1d21);
+}
+.catalog .card p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--slate, #647180);
+}
+.catalog .card .card-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--slate, #647180);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.catalog .chips {
+  margin: 0;
+}
+.catalog .chips li {
+  background: var(--bg, #f4f6f8);
+  border-color: var(--border, #e1e5e9);
+  color: var(--navy, #1b1d21);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+@media (max-width: 900px) {
+  .catalog .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .catalog { padding: 24px 18px 48px; }
+  .catalog .grid { grid-template-columns: 1fr; }
+}
+
+/* ===== SIMPLE MODERN BANNER (taller hero + larger heading) ===== */
+.banner {
+  background: #07090c;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.banner .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 56px;
+  padding-block: 96px;
+}
+.banner .copy h1 {
+  color: #fff;
+  margin: 0 0 16px;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.banner .copy p {
+  margin: 0;
+  color: #a8b6c4;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  max-width: 620px;
+}
+/* Hero image: untouched — same wrapper, same 16/10 frame, same 14px radius */
+.banner .media {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d1117;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  aspect-ratio: 16 / 10;
+}
+.banner .media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 800px) {
+  .banner .wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 56px;
+    padding-inline: 20px;
+  }
+  .banner .copy p { max-width: none; }
+}
+@media (max-width: 600px) {
+  .banner .wrap { padding-block: 40px; gap: 22px; padding-inline: 16px; }
+  .banner .copy h1 { font-size: 1.8rem; line-height: 1.15; margin-bottom: 10px; }
+  .banner .copy p { font-size: 1rem; line-height: 1.65; }
+}
+.banner[hidden] { display: none !important; }
+
+/* ===== DETAIL PAGE: IMAGE SIZE FIX ===== */
+.product-block .wrap.split {
+  display: grid !important;
+  grid-template-columns: 1.2fr 1fr !important;
+  gap: 2rem !important;
+  align-items: start;
+}
+.product-block .gallery {
+  width: 100%;
+}
+.product-block .main-img {
+  overflow: hidden;
+  border-radius: var(--radius-card, 6px);
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--bg, #f4f6f8);
+  width: 100%;
+  border: 1px solid var(--border, #e1e5e9);
+}
+.product-block .main-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-card, 6px);
+}
+.gallery .thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.gallery .thumbs button {
+  padding: 0;
+  border: 1px solid var(--border, #e1e5e9);
+  border-radius: var(--radius-card, 6px);
+  overflow: hidden;
+  background: var(--white, #fff);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gallery .thumbs button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery .thumbs button:hover {
+  border-color: var(--blue, #0079cc);
+}
+.gallery .thumbs button.active {
+  border-color: var(--blue, #0079cc);
+  box-shadow: 0 0 0 1px var(--blue, #0079cc);
+}
+.product-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.product-block .product-title {
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  word-wrap: break-word;
+}
+.product-sub {
+  margin: 0 0 12px;
+  color: var(--blue-text, #0079cc);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+/* Multi-paragraph product description block */
+.product-desc {
+  max-width: 62ch;
+  margin: 0 0 20px;
+}
+.product-desc p {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--slate, #647180);
+}
+.product-desc p:last-child {
+  margin-bottom: 0;
+}
+.crumbs {
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--slate, #647180);
+  word-break: break-word;
+}
+@media (max-width: 980px) {
+  .product-block .wrap.split { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px) {
+  .crumbs { font-size: 0.85rem; }
+  .product-actions .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
+  form[data-inquiry] { display: grid; gap: 0.85rem; }
+  form[data-inquiry] label { display: block; }
+  form[data-inquiry] input,
+  form[data-inquiry] textarea { width: 100%; box-sizing: border-box; }
+  .product-block .product-title { font-size: 1.5rem; }
+  .product-block .main-img { border-radius: var(--radius, 4px); }
+  .gallery .thumbs { gap: 8px; }
+}
+
+/* ===== SPECS (unified with section h2 treatment) ===== */
+#product #specs {
+  font-family: var(--font, Lato, Arial, sans-serif);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+#product #specs h2 {
+  position: relative;
+  padding-bottom: 15px;
+  margin: 0 0 32px;
+  color: var(--navy, #1b1d21);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+#product #specs h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  background: var(--blue, #0079cc);
+}
+#product #specs .table-scroll {
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #e1e5e9);
+  border-radius: var(--radius-card, 6px);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04));
+}
+#product #specs table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#product #specs tr + tr {
+  border-top: 1px solid var(--border, #e1e5e9);
+}
+#product #specs th,
+#product #specs td {
+  border: 0;
+  background: transparent;
+  padding: 1rem clamp(0.9rem, 2vw, 1.5rem);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#product #specs th {
+  width: 30%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy, #1b1d21);
+}
+#product #specs td {
+  line-height: 1.65;
+  color: var(--text, #303b48);
+}
+#product #specs td a {
+  font-weight: 700;
+  color: var(--blue-text, #0079cc);
+}
+@media (max-width: 640px) {
+  #product #specs table,
+  #product #specs tbody,
+  #product #specs tr,
+  #product #specs th,
+  #product #specs td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #product #specs tr { padding: 0.85rem 1rem; }
+  #product #specs th,
+  #product #specs td { padding: 0; }
+  #product #specs th { margin-bottom: 0.25rem; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="banner">
+  <div class="wrap">
+    <div class="copy">
+      <h1>NVIDIA Networking Solutions</h1>
+      <p>High-speed networking infrastructure for AI factories, HPC clusters and large-scale GPU data centers. From InfiniBand NDR switches and 800GbE Ethernet platforms to ConnectX-7 adapters, BlueField-3 DPUs and LinkX interconnects, these solutions deliver the low-latency, high-bandwidth fabric required for distributed AI training and inference at scale.</p>
+    </div>
+    <div class="media">
+      <img src="../images/networking/net-1.webp" alt="NVIDIA Networking Solutions" loading="eager" />
+    </div>
+  </div>
+</div>
+
+<main id="product" hidden>
+  <div class="wrap crumbs">
+    <a href="../index.html">Home</a> / <a id="back" href="#">Networking Solutions</a> / <span id="product-crumb"></span>
+  </div>
+  <div id="product-view"></div>
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Procurement inquiry</h2>
+        <p class="muted">Tell us the quantity, location and timeline for your networking deployment, and share any configuration or connectivity requirements you already have.</p>
+        <p class="muted">Our team will assess your requirements, review the configuration and compliance needs, and coordinate sourcing and delivery with you.</p>
+      </div>
+      <div>
+        <form data-inquiry novalidate aria-label="Procurement inquiry">
+          <label>Name<input name="name" required autocomplete="name" /><span class="err"></span></label>
+          <label>Company<input name="company" required autocomplete="organization" /><span class="err"></span></label>
+          <label>Business email<input type="email" name="email" required autocomplete="email" /><span class="err"></span></label>
+          <label>Quantity<input name="qty" inputmode="numeric" required /><span class="err"></span></label>
+          <label class="full">Product or infrastructure requirement<input name="req" required /><span class="err"></span></label>
+          <label>Deployment country or location<input name="loc" required /><span class="err"></span></label>
+          <label>Required delivery timeframe<input name="time" required /><span class="err"></span></label>
+          <label class="full">Additional technical or compliance notes<textarea name="notes" rows="4"></textarea></label>
+          <div class="full"><button class="btn" type="submit">Submit requirement</button></div>
+          <p class="form-status full" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="wrap catalog">
+  <div class="layout"><div><div id="view"></div></div></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../js/navigation.js"></script>
+<script src="../js/main.js"></script>
+<script>
+/* ===== NVIDIA NETWORKING SOLUTIONS ===== */
+const TBC = "To be confirmed with vendor";
+const PRODUCTS = [
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA Quantum-2 QM9700",
+    title: "InfiniBand NDR 400G Switch",
+    cardDesc: "High-performance InfiniBand switch for AI supercomputers, HPC clusters and large-scale GPU data centers.\n32 OSFP cages, 64 logical ports at 400 Gb/s for low-latency GPU-to-GPU communication.",
+    description: "NVIDIA Quantum-2 QM9700 is a high-performance InfiniBand switch designed for AI supercomputers, HPC clusters and large-scale GPU data centers.\nIt provides high-speed, low-latency communication between GPU servers and computing nodes.\nBuilt on the NVIDIA Quantum-2 architecture with InfiniBand NDR technology, it delivers 400 Gb/s per port across 32 OSFP cages and 64 logical ports in a compact 1U rack format.",
+    formFactor: "1U",
+    cooling: "Air-cooled",
+    image: "../images/networking/net-1.webp",
+    images: [
+      "../images/networking/net-1.webp",
+      "../images/networking/net-2.webp",
+      "../images/networking/net-3.webp",
+    ],
+    url: "https://networking-docs.nvidia.com/qm97x0hw/specifications",
+    rows: [
+      ["Manufacturer", "NVIDIA"],
+      ["Product model", "QM9700"],
+      ["Architecture", "NVIDIA Quantum-2"],
+      ["Network technology", "InfiniBand NDR"],
+      ["Port cages", "32 OSFP"],
+      ["Logical ports", "64"],
+      ["Maximum port speed", "400 Gb/s"],
+      ["Rack format", "1U"],
+      ["Rack compatibility", "19-inch rack"],
+      ["Dimensions", "438 × 43.6 × 660 mm"],
+      ["Weight", "13.6–14.8 kg"],
+      ["Operating temperature", "0–35°C or 0–40°C depending on airflow"],
+      ["Product page", `<a href="https://networking-docs.nvidia.com/qm97x0hw/specifications" target="_blank" rel="noopener">View datasheet / product page</a>`],
+    ],
+  },
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA Spectrum-4 SN5600",
+    title: "800GbE Ethernet Switch",
+    cardDesc: "High-density 800GbE Ethernet switch for AI networking, cloud infrastructure and modern data centers.\n64 × OSFP ports, 51.2 Tb/s switching capacity and Spectrum-4 ASIC for large GPU clusters.",
+    description: "NVIDIA Spectrum-4 SN5600 is an 800GbE Ethernet switch designed for high-performance AI networking, cloud infrastructure and modern data centers.\nIt provides high-density Ethernet connectivity for large GPU clusters and enterprise infrastructure.\nPowered by the NVIDIA Spectrum-4 switch ASIC, it delivers 51.2 Tb/s switching capacity and 33.3 Bpps packet forwarding across 64 × OSFP ports, with up to 128 ports of 400GbE support.",
+    formFactor: "2U",
+    cooling: "4 hot-swappable fans",
+    image: "../images/networking/net-4.webp",
+    images: [
+      "../images/networking/net-4.webp",
+      "../images/networking/net-5.webp",
+      "../images/networking/net-6.webp",
+    ],
+    url: "https://networking-docs.nvidia.com/sn5000hw/ordering-information",
+    rows: [
+      ["Manufacturer", "NVIDIA"],
+      ["Product model", "SN5600"],
+      ["Switch ASIC", "NVIDIA Spectrum-4"],
+      ["Network technology", "Ethernet"],
+      ["Main ports", "64 × OSFP"],
+      ["Maximum port speed", "800GbE"],
+      ["400GbE support", "Up to 128 ports"],
+      ["Switching capacity", "51.2 Tb/s"],
+      ["Packet forwarding", "33.3 Bpps"],
+      ["Management port", "1 × SFP28"],
+      ["Form factor", "2U"],
+      ["CPU", "Six-core x86"],
+      ["Memory", "32 GB DDR4"],
+      ["Storage", "160 GB SSD"],
+      ["Power supplies", "2 redundant hot-swappable units"],
+      ["Cooling", "4 hot-swappable fans"],
+      ["Product page", `<a href="https://networking-docs.nvidia.com/sn5000hw/ordering-information" target="_blank" rel="noopener">View datasheet / product page</a>`],
+    ],
+  },
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA ConnectX-7",
+    title: "400G InfiniBand / Ethernet Network Adapter",
+    cardDesc: "High-speed network adapter for GPU servers, AI infrastructure, cloud and HPC environments.\nSupports InfiniBand NDR 400G and Ethernet up to 400GbE with RDMA/RoCE hardware acceleration.",
+    description: "NVIDIA ConnectX-7 is a high-speed network adapter designed for GPU servers, AI infrastructure, cloud computing and high-performance computing environments.\nIt supports InfiniBand and Ethernet connectivity, with hardware acceleration for RDMA, RoCE, storage and network security.\nAvailable in PCIe HHHL/FHHL and OCP 3.0 form factors with PCIe Gen 5 host interface and up to 400 Gb/s bandwidth.",
+    formFactor: "PCIe HHHL / FHHL, OCP 3.0",
+    cooling: "Passive",
+    image: "../images/networking/net-7.webp",
+    images: [
+      "../images/networking/net-7.webp",
+      "../images/networking/net-8.webp",
+      "../images/networking/net-9.webp",
+    ],
+    url: "https://www.nvidia.com/content/dam/en-zz/Solutions/networking/ethernet-adapters/connectx-7-datasheet-Final.pdf",
+    rows: [
+      ["Manufacturer", "NVIDIA"],
+      ["Product family", "ConnectX-7"],
+      ["Maximum bandwidth", "400 Gb/s"],
+      ["Supported protocols", "InfiniBand / Ethernet"],
+      ["InfiniBand speeds", "NDR 400G, HDR 200G, EDR 100G"],
+      ["Ethernet speeds", "10/25/50/100/200/400GbE"],
+      ["Network ports", "1, 2 or 4 (SKU dependent)"],
+      ["Host interface", "PCIe Gen 5"],
+      ["PCIe lanes", "Up to 32 lanes (variant dependent)"],
+      ["RDMA", "Supported"],
+      ["RoCE", "Supported"],
+      ["Form factors", "PCIe HHHL/FHHL, OCP 3.0"],
+      ["Operating systems", "Linux, Windows, VMware"],
+      ["Product page", `<a href="https://www.nvidia.com/content/dam/en-zz/Solutions/networking/ethernet-adapters/connectx-7-datasheet-Final.pdf" target="_blank" rel="noopener">View datasheet / product page</a>`],
+    ],
+  },
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA BlueField-3",
+    title: "Data Processing Unit (DPU)",
+    cardDesc: "DPU for accelerating data center infrastructure, networking, storage and cybersecurity workloads.\nArm Cortex-A78 cores, up to 400 Gb/s connectivity and DOCA programmability for AI factories.",
+    description: "NVIDIA BlueField-3 is a data processing unit designed to accelerate data center infrastructure, networking, storage and cybersecurity workloads.\nIt combines Arm-based processing cores with hardware acceleration and high-speed networking.\nIt is particularly relevant to AI factories, cloud infrastructure and secure GPU clusters, with up to 16 Arm Cortex-A78 cores, 32 GB DDR5 memory and NVIDIA DOCA programmability.",
+    formFactor: "HHHL / FHHL",
+    cooling: "Passive",
+    image: "../images/networking/net-10.webp",
+    images: [
+      "../images/networking/net-10.webp",
+      "../images/networking/net-11.webp",
+      "../images/networking/net-12.webp",
+    ],
+    url: "https://www.nvidia.com/en-in/networking/products/data-processing-unit/",
+    rows: [
+      ["Manufacturer", "NVIDIA"],
+      ["Product", "BlueField-3"],
+      ["Product type", "DPU"],
+      ["CPU architecture", "Armv8.2+"],
+      ["CPU cores", "Up to 16 Arm Cortex-A78 cores"],
+      ["Network connectivity", "Ethernet / InfiniBand"],
+      ["Maximum connectivity", "Up to 400 Gb/s"],
+      ["Ethernet ports", "1 or 2 (platform dependent)"],
+      ["InfiniBand", "NDR 400G / NDR200 / HDR"],
+      ["Host interface", "PCIe Gen 5, 32 lanes"],
+      ["Memory", "32 GB onboard DDR5"],
+      ["Memory speed", "DDR5 5600 MT/s"],
+      ["Storage", "128 GB onboard SSD"],
+      ["Programmability", "NVIDIA DOCA"],
+      ["Security", "IPsec, TLS, MACsec acceleration"],
+      ["Form factor", "HHHL / FHHL"],
+      ["Product page", `<a href="https://www.nvidia.com/en-in/networking/products/data-processing-unit/" target="_blank" rel="noopener">View datasheet / product page</a>`],
+    ],
+  },
+  {
+    brand: "NVIDIA",
+    model: "NVIDIA LinkX",
+    title: "High-Speed Networking Interconnects",
+    cardDesc: "Portfolio of high-speed interconnects for connecting switches, GPU servers and network adapters.\nIncludes optical transceivers, DAC, AOC and other connectivity solutions up to 800G.",
+    description: "NVIDIA LinkX is a portfolio of high-speed networking interconnects designed to connect switches, GPU servers and network adapters in AI data centers.\nIt includes optical transceivers, direct attach copper (DAC), active optical cables (AOC), and other connectivity solutions.\nLinkX is a product family, so specifications vary by individual part number, with support for 400G / 800G rates, PAM4 modulation and OSFP / QSFP112 / QSFP-DD connectors.",
+    formFactor: "OSFP / QSFP112 / QSFP-DD",
+    cooling: "N/A",
+    image: "../images/networking/net-13.webp",
+    images: [
+      "../images/networking/net-13.webp",
+      "../images/networking/net-14.webp",
+      "../images/networking/net-15.webp",
+    ],
+    url: "https://docs.nvidia.com/linkx-400gbe-ndr-combo-main-portfolio-100g-pam4.pdf",
+    rows: [
+      ["Manufacturer", "NVIDIA"],
+      ["Product family", "NVIDIA LinkX"],
+      ["Product types", "Optical transceivers, DAC, AOC"],
+      ["Supported rates", "400G / 800G and other variants"],
+      ["Optical modulation", "PAM4 (model dependent)"],
+      ["Connectors", "OSFP / QSFP112 / QSFP-DD"],
+      ["Protocols", "Ethernet / InfiniBand (model dependent)"],
+      ["Maximum optical reach", "Up to 2 km for supported models"],
+      ["Short-reach optics", "Up to 50 m for certain models"],
+      ["Data center applications", "GPU clusters and AI networking"],
+      ["Cable types", "Copper and fiber optic"],
+      ["Product page", `<a href="https://docs.nvidia.com/linkx-400gbe-ndr-combo-main-portfolio-100g-pam4.pdf" target="_blank" rel="noopener">View datasheet / product page</a>`],
+    ],
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* ===== CARD: SHORT INFO + 2-LINE DESCRIPTION ===== */
+function cards() {
+  return `<div class="grid">${PRODUCTS.map((p, i) => `
+    <article class="card">
+      <div class="ph"><img src="${p.image}" alt="${p.model}" loading="lazy" /></div>
+      <div class="body">
+        <span class="meta">${p.brand} · Networking</span>
+        <h3>${p.model}</h3>
+        <p><strong>${p.title}</strong></p>
+        <p class="card-desc">${p.cardDesc.replace(/\n/g, " ")}</p>
+        <ul class="chips"><li>Form factor: ${p.formFactor}</li><li>Cooling: ${p.cooling}</li></ul>
+        <button type="button" data-id="${i}">View details</button>
+      </div>
+    </article>`).join("")}</div>`;
+}
+
+let active = "";
+function loadPresentation(name) {
+  active = name;
+  fetch(`presentations/${name}.html`)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((html) => {
+      const slot = $("presentation-slot");
+      const section = new DOMParser().parseFromString(html, "text/html").querySelector("#presentation");
+      if (slot && section && active === name) slot.innerHTML = section.outerHTML;
+    })
+    .catch(() => {});
+}
+
+/* ===== DETAIL PAGE: FULL INFO HERE ===== */
+function detail(p) {
+  document.querySelector(".banner").hidden = true;
+  document.querySelector("main.catalog").hidden = true;
+  $("product").hidden = false;
+  $("product-crumb").textContent = p.model;
+  document.title = p.model + " | CCSL";
+  const rows = [
+    ...p.rows,
+    ["Cooling", p.cooling],
+    ["Form factor", p.formFactor],
+  ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  const imgs = (p.images && p.images.length) ? p.images : [p.image];
+  const thumbs = imgs.map((src, i) => `
+    <button type="button" class="thumb${i === 0 ? " active" : ""}" data-src="${src}" aria-label="View image ${i + 1}">
+      <img src="${src}" alt="${p.model} image ${i + 1}" loading="lazy" />
+    </button>`).join("");
+  const descHtml = p.description.split("\n").map((line) => `<p>${line}</p>`).join("");
+  $("product-view").innerHTML = `
+    <div class="product-block">
+      <section>
+        <div class="wrap split">
+          <div class="gallery">
+            <div class="main-img"><img id="gallery-main" src="${imgs[0]}" alt="${p.model}" /></div>
+            <div class="thumbs">${thumbs}</div>
+          </div>
+          <div>
+            <h1 class="product-title">${p.model}</h1>
+            <p class="product-sub">${p.title}</p>
+            <div class="product-desc">${descHtml}</div>
+            <div class="product-actions">
+              <a class="btn" href="../index.html#quote">Request a Quotation</a>
+              <a class="btn ghost" id="view-specs" href="#specs">View Specifications</a>
+              <a class="btn ghost" href="${p.url}" target="_blank" rel="noopener">View datasheet</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="alt" id="specs">
+        <div class="wrap">
+          <h2>Specifications</h2>
+          <div class="table-scroll"><table><tbody>${rows}</tbody></table></div>
+        </div>
+      </section>
+      <div id="presentation-slot"></div>
+    </div>`;
+  loadPresentation(slug(p.model));
+  $("view-specs").onclick = (e) => {
+    e.preventDefault();
+    $("specs").scrollIntoView({ behavior: "smooth" });
+  };
+  const main = $("gallery-main");
+  const thumbWrap = document.querySelector(".gallery .thumbs");
+  if (thumbWrap && main) {
+    thumbWrap.addEventListener("click", (e) => {
+      const b = e.target.closest(".thumb");
+      if (!b) return;
+      main.src = b.dataset.src;
+      thumbWrap.querySelectorAll(".thumb").forEach((t) => t.classList.remove("active"));
+      b.classList.add("active");
+    });
+  }
+  scrollTo(0, 0);
+}
+
+function route() {
+  const p = PRODUCTS.find((x) => "#p/" + slug(x.model) === location.hash);
+  if (p) return detail(p);
+  document.querySelector(".banner").hidden = false;
+  $("product").hidden = true;
+  document.querySelector("main.catalog").hidden = false;
+  document.title = "NVIDIA Networking Solutions | CCSL";
+  $("view").innerHTML = cards();
+}
+
+$("view").onclick = (e) => {
+  const b = e.target.closest("[data-id]");
+  if (b) location.hash = "p/" + slug(PRODUCTS[+b.dataset.id].model);
+};
+$("back").onclick = (e) => { e.preventDefault(); location.hash = ""; };
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
