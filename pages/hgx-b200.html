@@ -14,11 +14,20 @@
     <link rel="stylesheet" href="../css/responsive.css" />
     <link rel="stylesheet" href="../css/presentation.css" />
     <style>
+      /* =========================================================
+         CATALOG (NVIDIA HGX B200 Systems)
+         Aligned to CCSL design system: Lato, restrained weights,
+         clean borders, subtle shadows, consistent radii.
+         ========================================================= */
       .catalog {
         padding: 32px 24px 64px;
       }
       .catalog h1 {
         margin-bottom: 4px;
+        font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+        line-height: 1.18;
+        font-weight: 700;
+        letter-spacing: -0.015em;
       }
       .catalog .layout {
         display: grid;
@@ -29,16 +38,20 @@
       .catalog button {
         font: inherit;
         cursor: pointer;
-        border: 1px solid #dde2e7;
-        background: #fff;
-        border-radius: 4px;
+        border: 1px solid var(--border-dark, #dde2e7);
+        background: var(--white, #fff);
+        border-radius: var(--radius, 4px);
         padding: 9px 14px;
-        color: #1b1d21;
+        color: var(--navy, #1b1d21);
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
       }
       .catalog button.primary {
-        background: #0079cc;
-        border-color: #0079cc;
-        color: #fff;
+        background: var(--blue, #0079cc);
+        border-color: var(--blue, #0079cc);
+        color: var(--white, #fff);
       }
       .catalog .grid {
         display: grid;
@@ -47,11 +60,12 @@
       }
       .catalog .card,
       .catalog .detail {
-        background: #fff;
-        border: 1px solid #dde2e7;
-        border-radius: 6px;
+        background: var(--white, #fff);
+        border: 1px solid var(--border, #e1e5e9);
+        border-radius: var(--radius-card, 6px);
         padding: 20px;
         overflow-wrap: anywhere;
+        box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04));
       }
       .catalog .card {
         display: flex;
@@ -59,10 +73,9 @@
         gap: 0;
         padding: 0;
         overflow: hidden;
-        border-radius: 8px;
       }
       .catalog .card:hover {
-        border-color: #0079cc;
+        border-color: var(--blue, #0079cc);
       }
       .catalog .card h3,
       .catalog .card p {
@@ -70,27 +83,29 @@
       }
       .catalog .card button {
         margin-top: auto;
-        border-color: #0079cc;
-        color: #0079cc;
+        border-color: var(--blue, #0079cc);
+        color: var(--blue-text, #0079cc);
         font-weight: 700;
       }
       .catalog .card button:hover {
-        background: #0079cc;
-        color: #fff;
+        background: var(--blue, #0079cc);
+        border-color: var(--blue-hover, #0068b5);
+        color: var(--white, #fff);
       }
       .catalog .card .muted {
-        color: #5b626c;
+        color: var(--slate, #647180);
         font-size: 0.9rem;
+        line-height: 1.7;
       }
       .catalog .ph {
         display: grid;
         place-items: center;
         text-align: center;
-        aspect-ratio: 4/3;
-        background: #f4f6f8;
+        aspect-ratio: 4 / 3;
+        background: var(--bg, #f4f6f8);
         border: 0;
-        border-bottom: 1px solid #dde2e7;
-        color: #5b626c;
+        border-bottom: 1px solid var(--border, #e1e5e9);
+        color: var(--slate, #647180);
         padding: 12px;
         overflow: hidden;
         min-width: 0;
@@ -112,24 +127,30 @@
       .catalog .card .meta {
         font-size: 0.82rem;
         font-weight: 700;
-        color: #0079cc;
+        color: var(--blue-text, #0079cc);
+        letter-spacing: 0;
+        text-transform: none;
       }
       .catalog .card h3 {
         font-size: 1.15rem;
-        color: #013352;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--navy, #1b1d21);
       }
       .catalog .card p {
         font-size: 0.95rem;
-        color: #5b626c;
+        line-height: 1.7;
+        color: var(--slate, #647180);
       }
       .catalog .chips {
         margin: 0;
       }
       .catalog .chips li {
-        background: #f4f6f8;
-        border-color: #dde2e7;
-        color: #1b1d21;
+        background: var(--bg, #f4f6f8);
+        border-color: var(--border, #e1e5e9);
+        color: var(--navy, #1b1d21);
         font-size: 0.8rem;
+        font-weight: 500;
       }
       @media (max-width: 900px) {
         .catalog .grid {
@@ -137,94 +158,81 @@
         }
       }
       @media (max-width: 600px) {
+        .catalog {
+          padding: 24px 18px 48px;
+        }
         .catalog .grid {
           grid-template-columns: 1fr;
         }
       }
-      /* Banner */
+
+      /* ===== SIMPLE MODERN BANNER (matches other catalog pages) ===== */
       .banner {
-        background: #07090c url("../images/infrastructure/bs200.webp") no-repeat right
-          8% center/auto 90%;
-        min-height: 460px;
-        display: flex;
-        align-items: center;
+        background: #07090c;
         color: #fff;
-        position: relative;
-        isolation: isolate;
-      }
-      .banner.full {
-        background-size: cover;
-        background-position: center;
-      }
-      .banner.full::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: linear-gradient(
-          90deg,
-          rgba(7, 9, 12, 0.85) 0%,
-          rgba(7, 9, 12, 0.5) 45%,
-          rgba(7, 9, 12, 0) 75%
-        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
       .banner .wrap {
-        width: 100%;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        gap: 56px;
+        padding-block: 96px;
       }
-      .banner h1 {
+      .banner .copy h1 {
         color: #fff;
         margin: 0 0 16px;
-        max-width: 620px;
-        font-size: clamp(2rem, 4.2vw, 3.2rem);
+        font-size: clamp(2.2rem, 4.4vw, 3.4rem);
         font-weight: 700;
-        line-height: 1.15;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
       }
-      .banner p {
+      .banner .copy p {
         margin: 0;
-        color: #d5e0ea;
-        font-size: 1.1rem;
-        max-width: 500px;
+        color: #a8b6c4;
+        font-size: 1.15rem;
+        line-height: 1.75;
+        max-width: 620px;
       }
-      @media (max-width: 700px) {
-        .banner,
-        .banner.full {
-          display: block;
-          min-height: 0;
-          padding: calc(var(--banner-h, 56vw) + 20px) 0 28px;
-          background-size: 100% auto;
-          background-position: center top;
-        }
-        .banner.full::before {
-          display: none;
-        }
+      .banner .media {
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0d1117;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        aspect-ratio: 16 / 10;
+      }
+      .banner .media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      @media (max-width: 800px) {
         .banner .wrap {
-          box-sizing: border-box;
-          width: 100%;
+          grid-template-columns: 1fr;
+          gap: 32px;
+          padding-block: 56px;
           padding-inline: 20px;
         }
-        .banner h1 {
-          max-width: 100%;
-          font-size: clamp(1.5rem, 7vw, 2rem);
-          line-height: 1.2;
-          margin: 0 0 10px;
-        }
-        .banner p {
-          max-width: 100%;
-          margin: 0;
-          font-size: 0.98rem;
-          line-height: 1.55;
-        }
+        .banner .copy p { max-width: none; }
+      }
+      @media (max-width: 600px) {
+        .banner .wrap { padding-block: 40px; gap: 22px; padding-inline: 16px; }
+        .banner .copy h1 { font-size: 1.8rem; line-height: 1.15; margin-bottom: 10px; }
+        .banner .copy p { font-size: 1rem; line-height: 1.65; }
       }
       .banner[hidden] {
         display: none !important;
       }
-      /* Product detail */
+
+      /* ===== PRODUCT DETAIL ===== */
       .product-block .gallery {
         width: 100%;
       }
       .product-block .main-img {
         overflow: hidden;
-        border-radius: 14px;
+        border-radius: var(--radius-card, 6px);
+        border: 1px solid var(--border, #e1e5e9);
       }
       .product-block .main-img img {
         width: 100%;
@@ -243,8 +251,8 @@
         width: 72px;
         height: 72px;
         padding: 0;
-        border: 2px solid transparent;
-        border-radius: 10px;
+        border: 1px solid var(--border, #e1e5e9);
+        border-radius: var(--radius-card, 6px);
         overflow: hidden;
         background: transparent;
         cursor: pointer;
@@ -262,13 +270,15 @@
       }
       .product-block .pthumbs button[aria-current="true"] {
         opacity: 1;
-        border-color: currentColor;
+        border-color: var(--blue, #0079cc);
+        box-shadow: 0 0 0 1px var(--blue, #0079cc);
       }
       .product-block .pthumbs button:hover,
       .product-block .pthumbs button:focus-visible {
         opacity: 1;
         transform: translateY(-1px);
         outline: none;
+        border-color: var(--blue, #0079cc);
       }
       .product-actions {
         display: flex;
@@ -277,14 +287,24 @@
         align-items: center;
       }
       .product-block .product-title {
-        line-height: 1.25;
+        font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.015em;
         word-wrap: break-word;
+      }
+      .product-sub {
+        margin: 0 0 12px;
+        color: var(--blue-text, #0079cc);
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.6;
       }
       .product-block .table-scroll {
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        border-radius: 12px;
+        border-radius: var(--radius-card, 6px);
       }
       .product-block .table-scroll table {
         width: 100%;
@@ -304,8 +324,9 @@
       .crumbs {
         padding-top: 1rem;
         padding-bottom: 0.5rem;
-        font-size: 0.95rem;
+        font-size: 0.88rem;
         line-height: 1.5;
+        color: var(--slate, #647180);
         word-break: break-word;
       }
       @media (max-width: 980px) {
@@ -339,7 +360,7 @@
         }
         .product-block .main-img {
           min-height: 220px !important;
-          border-radius: 12px;
+          border-radius: var(--radius, 4px);
         }
         .product-block .pthumbs {
           gap: 8px;
@@ -348,14 +369,13 @@
         .product-block .pthumbs button {
           width: 64px;
           height: 64px;
-          border-radius: 8px;
         }
         .product-block .product-title {
-          font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+          font-size: 1.5rem;
           margin-bottom: 0.35rem;
         }
         .product-block .product-sub {
-          font-size: 0.98rem;
+          font-size: 0.95rem;
           margin-bottom: 0.75rem;
         }
         .product-actions {
@@ -407,26 +427,40 @@
           font-size: 0.88rem;
         }
       }
-      /* Specifications */
+
+      /* ===== SPECIFICATIONS (unified with section h2 treatment) ===== */
       #product #specs {
-        font-family: Lato, "Segoe UI", Arial, sans-serif;
+        font-family: var(--font, Lato, Arial, sans-serif);
         padding-block: clamp(1.5rem, 4vw, 3.5rem);
       }
       #product #specs h2 {
-        font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem);
-        font-weight: 900 !important;
-        line-height: 1.25;
-        letter-spacing: -0.01em;
-        color: #013352;
-        margin: 0 0 1.25rem;
+        position: relative;
+        padding-bottom: 15px;
+        margin: 0 0 32px;
+        color: var(--navy, #1b1d21);
+        font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        text-transform: none;
+      }
+      #product #specs h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 46px;
+        height: 3px;
+        background: var(--blue, #0079cc);
       }
       #product #specs .table-scroll {
         overflow: visible;
         margin: 0;
         padding: 0;
-        background: #fff;
-        border: 1px solid #dde2e7;
-        border-radius: 12px;
+        background: var(--white, #fff);
+        border: 1px solid var(--border, #e1e5e9);
+        border-radius: var(--radius-card, 6px);
+        box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04));
       }
       #product #specs table {
         display: table;
@@ -438,7 +472,7 @@
         font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1.02rem);
       }
       #product #specs tr + tr {
-        border-top: 1px solid #e6eaee;
+        border-top: 1px solid var(--border, #e1e5e9);
       }
       #product #specs th,
       #product #specs td {
@@ -453,22 +487,22 @@
         width: 30%;
         white-space: normal;
         font-size: 0.78rem;
-        font-weight: 900 !important;
+        font-weight: 700;
         line-height: 1.9;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #013352 !important;
+        color: var(--navy, #1b1d21);
       }
       #product #specs td {
         font-weight: 400;
         line-height: 1.65;
         letter-spacing: 0.012em;
-        color: #1b1d21;
+        color: var(--text, #303b48);
         font-variant-numeric: tabular-nums;
       }
       #product #specs td a {
         font-weight: 700;
-        color: #0079cc;
+        color: var(--blue-text, #0079cc);
         text-underline-offset: 3px;
       }
       @media (max-width: 640px) {
@@ -497,12 +531,21 @@
   <body>
     <div id="site-header"></div>
 
-    <div class="banner full">
+    <div class="banner">
       <div class="wrap">
-        <h1>NVIDIA HGX B200 Systems</h1>
-        <p>
-          8-GPU Blackwell servers for enterprise AI and HPC workloads.
-        </p>
+        <div class="copy">
+          <h1>NVIDIA HGX B200 Systems</h1>
+          <p>
+            8-GPU Blackwell servers for enterprise AI and HPC workloads. Built on NVIDIA HGX B200 platforms with 8× B200 SXM GPUs at 180 GB HBM3e each (1,440 GB total) and NVLink with NVSwitch for up to 1,800 GB/s GPU-to-GPU bandwidth. Air-cooled 8U and 10U rackmount configurations from Supermicro, ASUS and GIGABYTE pair dual Intel Xeon processors, DDR5 memory and PCIe 5.0 expansion with redundant enterprise power — designed for large language model training, generative AI, scientific simulation and high-throughput inference.
+          </p>
+        </div>
+        <div class="media">
+          <img
+            src="../images/infrastructure/bs200.webp"
+            alt="NVIDIA HGX B200 8-GPU system"
+            loading="eager"
+          />
+        </div>
       </div>
     </div>
 
@@ -734,18 +777,6 @@
       };
 
       const $ = (id) => document.getElementById(id);
-
-      /* Banner height for mobile */
-      (function setBannerHeight() {
-        const el = document.querySelector(".banner");
-        const size = new Image();
-        size.onload = () =>
-          el.style.setProperty(
-            "--banner-h",
-            (100 * size.naturalHeight) / size.naturalWidth + "vw",
-          );
-        size.src = "../images/infrastructure/bs200.webp";
-      })();
 
       function photo(p) {
         const src = IMAGES[p.model];

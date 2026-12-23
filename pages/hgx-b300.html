@@ -14,11 +14,20 @@
     <link rel="stylesheet" href="../css/responsive.css" />
     <link rel="stylesheet" href="../css/presentation.css" />
     <style>
+      /* =========================================================
+         CATALOG (NVIDIA HGX B300 Systems)
+         Aligned to CCSL design system: Lato, restrained weights,
+         clean borders, subtle shadows, consistent radii.
+         ========================================================= */
       .catalog {
         padding: 32px 24px 64px;
       }
       .catalog h1 {
         margin-bottom: 4px;
+        font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+        line-height: 1.18;
+        font-weight: 700;
+        letter-spacing: -0.015em;
       }
       .catalog .layout {
         display: grid;
@@ -29,16 +38,20 @@
       .catalog button {
         font: inherit;
         cursor: pointer;
-        border: 1px solid #dde2e7;
-        background: #fff;
-        border-radius: 4px;
+        border: 1px solid var(--border-dark, #dde2e7);
+        background: var(--white, #fff);
+        border-radius: var(--radius, 4px);
         padding: 9px 14px;
-        color: #1b1d21;
+        color: var(--navy, #1b1d21);
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
       }
       .catalog button.primary {
-        background: #0079cc;
-        border-color: #0079cc;
-        color: #fff;
+        background: var(--blue, #0079cc);
+        border-color: var(--blue, #0079cc);
+        color: var(--white, #fff);
       }
       .catalog .grid {
         display: grid;
@@ -47,11 +60,12 @@
       }
       .catalog .card,
       .catalog .detail {
-        background: #fff;
-        border: 1px solid #dde2e7;
-        border-radius: 6px;
+        background: var(--white, #fff);
+        border: 1px solid var(--border, #e1e5e9);
+        border-radius: var(--radius-card, 6px);
         padding: 20px;
         overflow-wrap: anywhere;
+        box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04));
       }
       .catalog .card {
         display: flex;
@@ -59,10 +73,9 @@
         gap: 0;
         padding: 0;
         overflow: hidden;
-        border-radius: 8px;
       }
       .catalog .card:hover {
-        border-color: #0079cc;
+        border-color: var(--blue, #0079cc);
       }
       .catalog .card h3,
       .catalog .card p {
@@ -70,27 +83,29 @@
       }
       .catalog .card button {
         margin-top: auto;
-        border-color: #0079cc;
-        color: #0079cc;
+        border-color: var(--blue, #0079cc);
+        color: var(--blue-text, #0079cc);
         font-weight: 700;
       }
       .catalog .card button:hover {
-        background: #0079cc;
-        color: #fff;
+        background: var(--blue, #0079cc);
+        border-color: var(--blue-hover, #0068b5);
+        color: var(--white, #fff);
       }
       .catalog .card .muted {
-        color: #5b626c;
+        color: var(--slate, #647180);
         font-size: 0.9rem;
+        line-height: 1.7;
       }
       .catalog .ph {
         display: grid;
         place-items: center;
         text-align: center;
-        aspect-ratio: 4/3;
-        background: #f4f6f8;
+        aspect-ratio: 4 / 3;
+        background: var(--bg, #f4f6f8);
         border: 0;
-        border-bottom: 1px solid #dde2e7;
-        color: #5b626c;
+        border-bottom: 1px solid var(--border, #e1e5e9);
+        color: var(--slate, #647180);
         padding: 12px;
         overflow: hidden;
         min-width: 0;
@@ -112,24 +127,30 @@
       .catalog .card .meta {
         font-size: 0.82rem;
         font-weight: 700;
-        color: #0079cc;
+        color: var(--blue-text, #0079cc);
+        letter-spacing: 0;
+        text-transform: none;
       }
       .catalog .card h3 {
         font-size: 1.15rem;
-        color: #013352;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--navy, #1b1d21);
       }
       .catalog .card p {
         font-size: 0.95rem;
-        color: #5b626c;
+        line-height: 1.7;
+        color: var(--slate, #647180);
       }
       .catalog .chips {
         margin: 0;
       }
       .catalog .chips li {
-        background: #f4f6f8;
-        border-color: #dde2e7;
-        color: #1b1d21;
+        background: var(--bg, #f4f6f8);
+        border-color: var(--border, #e1e5e9);
+        color: var(--navy, #1b1d21);
         font-size: 0.8rem;
+        font-weight: 500;
       }
       @media (max-width: 900px) {
         .catalog .grid {
@@ -137,94 +158,81 @@
         }
       }
       @media (max-width: 600px) {
+        .catalog {
+          padding: 24px 18px 48px;
+        }
         .catalog .grid {
           grid-template-columns: 1fr;
         }
       }
-      /* Banner */
+
+      /* ===== SIMPLE MODERN BANNER (matches other catalog pages) ===== */
       .banner {
-        background: #07090c url("../images/branding/hero2.webp") no-repeat right
-          8% center/auto 90%;
-        min-height: 460px;
-        display: flex;
-        align-items: center;
+        background: #07090c;
         color: #fff;
-        position: relative;
-        isolation: isolate;
-      }
-      .banner.full {
-        background-size: cover;
-        background-position: center;
-      }
-      .banner.full::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: linear-gradient(
-          90deg,
-          rgba(7, 9, 12, 0.85) 0%,
-          rgba(7, 9, 12, 0.5) 45%,
-          rgba(7, 9, 12, 0) 75%
-        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
       .banner .wrap {
-        width: 100%;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        gap: 56px;
+        padding-block: 96px;
       }
-      .banner h1 {
+      .banner .copy h1 {
         color: #fff;
         margin: 0 0 16px;
-        max-width: 620px;
-        font-size: clamp(2rem, 4.2vw, 3.2rem);
+        font-size: clamp(2.2rem, 4.4vw, 3.4rem);
         font-weight: 700;
-        line-height: 1.15;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
       }
-      .banner p {
+      .banner .copy p {
         margin: 0;
-        color: #d5e0ea;
-        font-size: 1.1rem;
-        max-width: 500px;
+        color: #a8b6c4;
+        font-size: 1.15rem;
+        line-height: 1.75;
+        max-width: 620px;
       }
-      @media (max-width: 700px) {
-        .banner,
-        .banner.full {
-          display: block;
-          min-height: 0;
-          padding: calc(var(--banner-h, 56vw) + 20px) 0 28px;
-          background-size: 100% auto;
-          background-position: center top;
-        }
-        .banner.full::before {
-          display: none;
-        }
+      .banner .media {
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0d1117;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        aspect-ratio: 16 / 10;
+      }
+      .banner .media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      @media (max-width: 800px) {
         .banner .wrap {
-          box-sizing: border-box;
-          width: 100%;
+          grid-template-columns: 1fr;
+          gap: 32px;
+          padding-block: 56px;
           padding-inline: 20px;
         }
-        .banner h1 {
-          max-width: 100%;
-          font-size: clamp(1.5rem, 7vw, 2rem);
-          line-height: 1.2;
-          margin: 0 0 10px;
-        }
-        .banner p {
-          max-width: 100%;
-          margin: 0;
-          font-size: 0.98rem;
-          line-height: 1.55;
-        }
+        .banner .copy p { max-width: none; }
+      }
+      @media (max-width: 600px) {
+        .banner .wrap { padding-block: 40px; gap: 22px; padding-inline: 16px; }
+        .banner .copy h1 { font-size: 1.8rem; line-height: 1.15; margin-bottom: 10px; }
+        .banner .copy p { font-size: 1rem; line-height: 1.65; }
       }
       .banner[hidden] {
         display: none !important;
       }
-      /* Product detail */
+
+      /* ===== PRODUCT DETAIL ===== */
       .product-block .gallery {
         width: 100%;
       }
       .product-block .main-img {
         overflow: hidden;
-        border-radius: 14px;
+        border-radius: var(--radius-card, 6px);
+        border: 1px solid var(--border, #e1e5e9);
       }
       .product-block .main-img img {
         width: 100%;
@@ -243,8 +251,8 @@
         width: 72px;
         height: 72px;
         padding: 0;
-        border: 2px solid transparent;
-        border-radius: 10px;
+        border: 1px solid var(--border, #e1e5e9);
+        border-radius: var(--radius-card, 6px);
         overflow: hidden;
         background: transparent;
         cursor: pointer;
@@ -262,13 +270,15 @@
       }
       .product-block .pthumbs button[aria-current="true"] {
         opacity: 1;
-        border-color: currentColor;
+        border-color: var(--blue, #0079cc);
+        box-shadow: 0 0 0 1px var(--blue, #0079cc);
       }
       .product-block .pthumbs button:hover,
       .product-block .pthumbs button:focus-visible {
         opacity: 1;
         transform: translateY(-1px);
         outline: none;
+        border-color: var(--blue, #0079cc);
       }
       .product-actions {
         display: flex;
@@ -277,14 +287,24 @@
         align-items: center;
       }
       .product-block .product-title {
-        line-height: 1.25;
+        font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.015em;
         word-wrap: break-word;
+      }
+      .product-sub {
+        margin: 0 0 12px;
+        color: var(--blue-text, #0079cc);
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.6;
       }
       .product-block .table-scroll {
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        border-radius: 12px;
+        border-radius: var(--radius-card, 6px);
       }
       .product-block .table-scroll table {
         width: 100%;
@@ -304,8 +324,9 @@
       .crumbs {
         padding-top: 1rem;
         padding-bottom: 0.5rem;
-        font-size: 0.95rem;
+        font-size: 0.88rem;
         line-height: 1.5;
+        color: var(--slate, #647180);
         word-break: break-word;
       }
       @media (max-width: 980px) {
@@ -339,7 +360,7 @@
         }
         .product-block .main-img {
           min-height: 220px !important;
-          border-radius: 12px;
+          border-radius: var(--radius, 4px);
         }
         .product-block .pthumbs {
           gap: 8px;
@@ -348,14 +369,13 @@
         .product-block .pthumbs button {
           width: 64px;
           height: 64px;
-          border-radius: 8px;
         }
         .product-block .product-title {
-          font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+          font-size: 1.5rem;
           margin-bottom: 0.35rem;
         }
         .product-block .product-sub {
-          font-size: 0.98rem;
+          font-size: 0.95rem;
           margin-bottom: 0.75rem;
         }
         .product-actions {
@@ -407,26 +427,40 @@
           font-size: 0.88rem;
         }
       }
-      /* Specifications */
+
+      /* ===== SPECIFICATIONS (unified with section h2 treatment) ===== */
       #product #specs {
-        font-family: Lato, "Segoe UI", Arial, sans-serif;
+        font-family: var(--font, Lato, Arial, sans-serif);
         padding-block: clamp(1.5rem, 4vw, 3.5rem);
       }
       #product #specs h2 {
-        font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem);
-        font-weight: 900 !important;
-        line-height: 1.25;
-        letter-spacing: -0.01em;
-        color: #013352;
-        margin: 0 0 1.25rem;
+        position: relative;
+        padding-bottom: 15px;
+        margin: 0 0 32px;
+        color: var(--navy, #1b1d21);
+        font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        text-transform: none;
+      }
+      #product #specs h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 46px;
+        height: 3px;
+        background: var(--blue, #0079cc);
       }
       #product #specs .table-scroll {
         overflow: visible;
         margin: 0;
         padding: 0;
-        background: #fff;
-        border: 1px solid #dde2e7;
-        border-radius: 12px;
+        background: var(--white, #fff);
+        border: 1px solid var(--border, #e1e5e9);
+        border-radius: var(--radius-card, 6px);
+        box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04));
       }
       #product #specs table {
         display: table;
@@ -438,7 +472,7 @@
         font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1.02rem);
       }
       #product #specs tr + tr {
-        border-top: 1px solid #e6eaee;
+        border-top: 1px solid var(--border, #e1e5e9);
       }
       #product #specs th,
       #product #specs td {
@@ -453,22 +487,22 @@
         width: 30%;
         white-space: normal;
         font-size: 0.78rem;
-        font-weight: 900 !important;
+        font-weight: 700;
         line-height: 1.9;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #013352 !important;
+        color: var(--navy, #1b1d21);
       }
       #product #specs td {
         font-weight: 400;
         line-height: 1.65;
         letter-spacing: 0.012em;
-        color: #1b1d21;
+        color: var(--text, #303b48);
         font-variant-numeric: tabular-nums;
       }
       #product #specs td a {
         font-weight: 700;
-        color: #0079cc;
+        color: var(--blue-text, #0079cc);
         text-underline-offset: 3px;
       }
       @media (max-width: 640px) {
@@ -497,12 +531,21 @@
   <body>
     <div id="site-header"></div>
 
-    <div class="banner full">
+    <div class="banner">
       <div class="wrap">
-        <h1>NVIDIA HGX B300 Systems</h1>
-        <p>
-          8-GPU Blackwell Ultra servers for enterprise AI and HPC workloads.
-        </p>
+        <div class="copy">
+          <h1>NVIDIA HGX B300 Systems</h1>
+          <p>
+            8-GPU Blackwell Ultra servers for enterprise AI and HPC workloads. Built on NVIDIA HGX B300 platforms with 8× B300 SXM GPUs at 288 GB HBM3e each (up to 2.3 TB total) and 5th-generation NVLink with NVSwitch at 1.8 TB/s GPU-to-GPU bandwidth. Air-cooled 8U and 10U rackmount configurations from Supermicro and Aivres pair dual Intel Xeon 6700-series processors, DDR5 memory and PCIe 5.0 expansion with redundant enterprise power — designed for large language model training, generative AI, scientific simulation and high-throughput inference.
+          </p>
+        </div>
+        <div class="media">
+          <img
+            src="../images/branding/hero3.webp"
+            alt="NVIDIA HGX B300 8-GPU system"
+            loading="eager"
+          />
+        </div>
       </div>
     </div>
 
@@ -597,8 +640,12 @@
     <script src="../js/navigation.js"></script>
     <script src="../js/main.js"></script>
     <script>
-      /* ===== HGX B300 SYSTEMS ONLY =====
-         Sab entries unverified hain: publish se pehle official page se har value check karein. */
+      /* ===== HGX B300 SYSTEMS =====
+         Two distinct products:
+         1. Supermicro SYS-822GS-NB3RT  — 8U air-cooled HGX B300 server
+         2. Aivres KR9288-X3            — 10U air-cooled HGX B300 server
+         All values should be re-verified against the linked datasheet
+         before publication. */
 
       const item = (brand, model, description, specs = {}, datasheet = "") => ({
         brand,
@@ -610,39 +657,27 @@
 
       const PRODUCTS = [
         item(
-          "NVIDIA",
-          "Nvidia HGX B300 Blackwell Ultra Air 2.3TB",
-          "Complete 8-GPU server built on the NVIDIA HGX B300 platform. Configuration class: SYS-822GS-NB3RT.",
+          "Supermicro",
+          "Supermicro SYS-822GS-NB3RT",
+          "8U air-cooled 8-GPU server built on the NVIDIA HGX B300 platform — 8× NVIDIA B300 SXM GPUs at 288 GB HBM3e each (2.3 TB total), 5th-generation NVLink with NVSwitch at 1.8 TB/s GPU-to-GPU, dual Intel Xeon 6700-series P-cores and up to 8 TB DDR5.",
           {
             formFactor: "8U",
-            cooling: "Air",
+            cooling: "Air-cooled",
             gpus: 8,
             memoryPerGpu: "288 GB HBM3e",
-          },
-          "https://www.supermicro.com/datasheet/Datasheet_Supermicro_NVIDIA_AI_Factories_HGX_B300.pdf",
-        ),
-        item(
-          "Supermicro",
-          "Supermicro HGX B300 NVL16 GPU Server",
-          "SYS-822GS-NB3RT class server with 8x HGX B300 and 2.3 TB HBM3e.",
-          {
-            formFactor: "8U",
-            cooling: "Air",
-            gpus: 8,
-            "GPU memory": "2.3 TB HBM3e",
           },
           "https://www.cisco.com/c/dam/en/us/solutions/collateral/global-partners/supermicro/nvidia-hgx-b300-air-cooled-ds.pdf",
         ),
         item(
           "Aivres",
           "Aivres HGX B300 GPU Server",
-          "KR9288-X3 10U server with 8x B300, dual Intel Xeon 6740P and 32x 96 GB DDR5.",
+          "KR9288-X3 10U server with 8× NVIDIA B300, dual Intel Xeon 6740P (48-core) and 32× 96 GB DDR5.",
           {
             formFactor: "10U",
-            cooling: "Air",
+            cooling: "Air-cooled",
             gpus: 8,
             cpu: "Dual Intel Xeon 6740P (48-core)",
-            "System memory": "32x 96 GB DDR5",
+            "System memory": "32× 96 GB DDR5",
           },
           "https://resources.arccompute.io/hubfs/Data%20Sheets/Datasheet%20-%20NVIDIA%20HGX%20B300%20(Aivres).pdf",
         ),
@@ -652,41 +687,20 @@
         `<a href="${url}" target="_blank" rel="noopener">Download PDF</a>`;
 
       const PAGE = {
-        "Nvidia HGX B300 Blackwell Ultra Air 2.3TB": {
-          sub: "8U air-cooled | 8× B300 · 288 GB HBM3e each",
-          note: "Complete 8-GPU server built on the NVIDIA HGX B300 platform. Specs below match the linked manufacturer datasheet for this configuration class (SYS-822GS-NB3RT). Do not combine with other OEM sheets.",
-          image: "../images/branding/hero2.webp",
-          rows: [
-            ["Reference system SKU", "SYS-822GS-NB3RT"],
-            ["Form factor", "8U"],
-            ["GPU model and quantity", "NVIDIA HGX B300 8-GPU (288 GB HBM3e per GPU)"],
-            ["GPU memory (total)", "Up to 2.3 TB HBM3e"],
-            ["GPU interconnect", "5th Generation NVIDIA NVLink at 1.8 TB/s"],
-            ["CPU configuration", "2× Intel Xeon 6767P, 64-core, 2.40 GHz, 336 MB cache (350 W)"],
-            ["System memory", "24× 64 GB DDR5 6400 MT/s ECC RDIMM"],
-            ["Storage", "8× hot-swap E1.S NVMe drive bays; 2× M.2 NVMe slots"],
-            ["Networking", "1× NVIDIA BlueField-3 (B3240); 8× integrated NVIDIA ConnectX-8 SuperNICs, up to 800 Gb/s"],
-            ["Cooling", "Air-cooled"],
-            ["Node max power (full load)", "15 kW"],
-            ["Node max heat (full load)", "50,000 BTU/h"],
-            ["Warranty and support", '<span class="tag">Pending client approval</span>'],
-            ["Datasheet", pdfLink("https://www.supermicro.com/datasheet/Datasheet_Supermicro_NVIDIA_AI_Factories_HGX_B300.pdf")],
-          ],
-        },
-        "Supermicro HGX B300 NVL16 GPU Server": {
-          sub: "SYS-822GS-NB3RT class | 8× HGX B300 · 2.3 TB HBM3e",
-          note: "Specs below match the linked manufacturer datasheet for SYS-822GS-NB3RT. Do not mix with liquid-cooled or other OEM sheets.",
+        "Supermicro SYS-822GS-NB3RT": {
+          sub: "8U air-cooled | 8× HGX B300 · 288 GB HBM3e each (2.3 TB total)",
+          note: "8U rackmount air-cooled server built on the NVIDIA HGX B300 platform. Specs below match the linked Supermicro HGX B300 air-cooled datasheet.",
           image: "../images/branding/hero3.webp",
           rows: [
             ["Reference system SKU", "SYS-822GS-NB3RT"],
             ["Form factor", "8U rackmount, air cooled; enclosure approx. 449 × 356 × 950 mm (17.6 × 13.8 × 37.4 in)"],
             ["GPU model and quantity", "NVIDIA HGX B300 8-GPU baseboard; 8× SXM modules"],
-            ["GPU memory (total)", "2.3 TB HBM3e"],
+            ["GPU memory (total)", "2.3 TB HBM3e (288 GB per GPU)"],
             ["GPU interconnect", "NVIDIA NVLink 5 with NVSwitch, 1.8 TB/s GPU-to-GPU"],
-            ["CPU configuration", "Dual-socket Intel Xeon 6700-series with P-cores (selected config: 2× Intel Xeon 6768P)"],
-            ["System memory", "32 DIMM slots; up to 8 TB DDR5-5200 (2DPC) or 4 TB DDR5-6400 (1DPC). Selected config: 16× or 32× 128 GB DDR5-6400 (2 TB or 4 TB total)"],
+            ["CPU configuration", "Dual-socket Intel Xeon 6700-series with P-cores (2× Xeon 6768P in reference config)"],
+            ["System memory", "32 DIMM slots; up to 8 TB DDR5-5200 (2DPC) or 4 TB DDR5-6400 (1DPC)"],
             ["Storage", "8× front hot-swap E1.S NVMe bays; 2× M.2 NVMe with hardware RAID (Broadcom 3808N)"],
-            ["Networking", "8× 800 Gb/s OSFP (NVIDIA ConnectX-8 SuperNICs); 2× RJ45 10GbE (Intel X710); dedicated IPMI; 1× NVIDIA BlueField-3 B3240 DPU (selected config)"],
+            ["Networking", "8× 800 Gb/s OSFP (NVIDIA ConnectX-8 SuperNICs); 2× 10GbE RJ45 (Intel X710); dedicated IPMI"],
             ["Cooling", "Air cooled; up to 12 heavy-duty fans"],
             ["Power", "6× 6600 W redundant (3+3) Titanium Level (96%)"],
             ["Weight", "Net 119 kg (263 lb); gross 137 kg (302 lb)"],
@@ -695,17 +709,17 @@
           ],
         },
         "Aivres HGX B300 GPU Server": {
-          sub: "KR9288-X3 10U | 8× B300 · Dual Xeon 6740P 48C · 32×96 GB DDR5",
-          note: "Specs below match the linked manufacturer datasheet for KR9288-X3. Do not combine with Supermicro or other OEM sheets.",
+          sub: "KR9288-X3 10U | 8× B300 · Dual Xeon 6740P 48C · 32× 96 GB DDR5",
+          note: "Specs below match the linked Aivres datasheet for KR9288-X3.",
           image: "../images/branding/hero4copy.webp",
           rows: [
             ["Reference system model", "KR9288-X3 10U"],
             ["Form factor", "10U rack server (447 mm H × 440 mm W × 890 mm D)"],
-            ["GPU model and quantity", "Up to 8× NVIDIA Blackwell Ultra GPUs (HGX B300, up to 1200 W each); NVLink + NVSwitch interconnect"],
+            ["GPU model and quantity", "Up to 8× NVIDIA Blackwell Ultra GPUs (HGX B300, up to 1,200 W each); NVLink + NVSwitch interconnect"],
             ["GPU memory (total)", "Up to 2.3 TB HBM3e"],
             ["CPU configuration", "2× Intel Xeon 6th Gen 6740P, 48-core"],
             ["System memory", "32× 96 GB DDR5 ECC REG RDIMM"],
-            ["Storage", '2× 960 GB M.2 NVMe SSD; 8× 3.84 TB 2.5&quot; U.2 NVMe SSD'],
+            ["Storage", '2× 960 GB M.2 NVMe SSD; 8× 3.84 TB 2.5" U.2 NVMe SSD'],
             ["Networking", "See datasheet / configuration options"],
             ["Cooling", "Air-cooled platform"],
             ["Warranty (datasheet)", "3-year labour / parts terms as stated on datasheet; 3-year on-site NBD service listed on sheet"],
@@ -717,10 +731,8 @@
       const GALLERY = {};
 
       const IMAGES = {
-        "Aivres HGX B300 GPU Server": "../images/branding/hero4.png",
-        "Supermicro HGX B300 NVL16 GPU Server": "../images/branding/hero3.png",
-        "Nvidia HGX B300 Blackwell Ultra Air 2.3TB":
-          "../images/branding/hero2.png",
+        "Supermicro SYS-822GS-NB3RT": "../images/branding/hero3.webp",
+        "Aivres HGX B300 GPU Server": "../images/branding/hero4copy.webp",
       };
 
       const LABELS = {
@@ -734,18 +746,6 @@
       };
 
       const $ = (id) => document.getElementById(id);
-
-      /* Banner height for mobile */
-      (function setBannerHeight() {
-        const el = document.querySelector(".banner");
-        const size = new Image();
-        size.onload = () =>
-          el.style.setProperty(
-            "--banner-h",
-            (100 * size.naturalHeight) / size.naturalWidth + "vw",
-          );
-        size.src = "../images/branding/hero2.webp";
-      })();
 
       function photo(p) {
         const src = IMAGES[p.model];
