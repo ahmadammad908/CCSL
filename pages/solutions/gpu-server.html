@@ -1,0 +1,1802 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>Enterprise GPU Servers | CCSL</title>
+
+    <meta
+      name="description"
+      content="Explore enterprise GPU server systems, NVIDIA GPU platforms, server architecture, technical configurations and procurement requirements with CCSL."
+    />
+
+    <link
+      rel="canonical"
+      href="https://central-computers.com/pages/gpu-servers.html"
+    />
+
+    <meta property="og:title" content="Enterprise GPU Servers | CCSL" />
+    <meta
+      property="og:description"
+      content="Enterprise GPU server systems, technical architecture and procurement requirements."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://central-computers.com/pages/gpu-servers.html"
+    />
+
+    <link
+      rel="preload"
+      as="image"
+      href="../../images/infrastructure/bs200-1.webp"
+      fetchpriority="high"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Titillium+Web:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/responsive.css" />
+
+    <style>
+      /* =====================================
+         GPU SERVERS PAGE
+         Typography, spacing, alignment, and
+         responsive rules matched to the
+         Enterprise AI Infrastructure page.
+      ===================================== */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font);
+        color: var(--text);
+        line-height: 1.75;
+        letter-spacing: 0.012em;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* ---------- Page wrapper ---------- */
+
+      .gpu-page {
+        overflow: hidden;
+      }
+
+      .gpu-page section {
+        scroll-margin-top: 90px;
+      }
+
+      .gpu-page .wrap {
+        width: min(1160px, 90%);
+        margin-inline: auto;
+      }
+
+      .gpu-page .section-space {
+        padding: 88px 0;
+      }
+
+      .gpu-page .alt {
+        background: var(--bg);
+      }
+
+      /* ---------- Section heading ---------- */
+
+      .gpu-page .section-heading {
+        max-width: 640px;
+        margin-bottom: 40px;
+      }
+
+      .gpu-page .section-heading h2 {
+        font-size: clamp(28px, 3.6vw, 40px);
+        line-height: 1.2;
+        color: var(--navy);
+        margin-bottom: 14px;
+        letter-spacing: -0.4px;
+        text-wrap: balance;
+      }
+
+      .gpu-page .section-heading p {
+        color: var(--slate);
+        font-size: 16px;
+        line-height: 1.7;
+        letter-spacing: 0.015em;
+        max-width: 62ch;
+        margin: 0;
+      }
+
+      /* ---------- Eyebrow ---------- */
+
+      .gpu-page .eyebrow {
+        display: inline-block;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .gpu-page .muted {
+        color: var(--slate);
+        line-height: 1.75;
+        letter-spacing: 0.012em;
+      }
+
+      /* ---------- Hero ---------- */
+
+      .gpu-hero {
+        padding: 16px 0 65px;
+      }
+
+      .gpu-hero-stage {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        min-height: 540px;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(10, 22, 38, 0.72) 0%,
+            rgba(10, 22, 38, 0.52) 60%,
+            rgba(10, 22, 38, 0.30) 100%
+          ),
+          url("../../images/infrastructure/bs200-1.webp") center / cover no-repeat;
+        background-color: #0a1626;
+        display: flex;
+        align-items: center;
+      }
+
+      .gpu-hero-overlay {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: 35px;
+      }
+
+      .gpu-hero-card {
+        max-width: 560px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .gpu-hero-card h1 {
+        font-size: clamp(38px, 4.8vw, 58px);
+        color: #fff;
+        line-height: 1.1;
+        letter-spacing: -0.8px;
+        margin: 0 0 20px;
+        text-wrap: balance;
+      }
+
+      .gpu-hero-card .eyebrow {
+        color: #a8d4fa;
+      }
+
+      /* Light gray hero paragraph */
+      .gpu-hero-card p,
+      .gpu-hero-card p.muted {
+        margin: 0;
+        max-width: 54ch;
+        font-size: 15px;
+        line-height: 1.65;
+        letter-spacing: 0.015em;
+        color: #d3dce6;
+      }
+
+      .gpu-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .gpu-hero-actions .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 13px 24px;
+        border-radius: 5px;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        background: var(--blue);
+        color: #fff;
+        border: 1px solid var(--blue);
+        transition: 0.2s ease;
+      }
+
+      .gpu-hero-actions .btn:hover {
+        background: var(--blue-hover);
+        border-color: var(--blue-hover);
+      }
+
+      .gpu-hero-actions .btn.ghost {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .gpu-hero-actions .btn.ghost:hover {
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+
+      /* ---------- Intro ---------- */
+
+      .gpu-intro-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 72px;
+        align-items: start;
+      }
+
+      .gpu-intro-grid h2 {
+        font-size: clamp(28px, 3.4vw, 38px);
+        line-height: 1.25;
+        letter-spacing: -0.4px;
+        color: var(--navy);
+        margin-top: 12px;
+        text-wrap: balance;
+      }
+
+      .gpu-intro-copy p {
+        color: var(--slate);
+        font-size: 16px;
+        line-height: 1.75;
+        letter-spacing: 0.012em;
+        margin-bottom: 16px;
+        max-width: 62ch;
+      }
+
+      .gpu-intro-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ---------- Key highlights ---------- */
+
+      .gpu-highlight-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 40px;
+      }
+
+      .gpu-highlight {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 28px 26px;
+        transition: 0.25s ease;
+      }
+
+      .gpu-highlight:hover {
+        border-color: #9bbbd8;
+        transform: translateY(-3px);
+      }
+
+      .gpu-highlight span {
+        display: block;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 18px;
+      }
+
+      .gpu-highlight h3 {
+        color: var(--navy);
+        font-size: 18px;
+        line-height: 1.35;
+        letter-spacing: 0.005em;
+        margin: 0 0 10px;
+      }
+
+      .gpu-highlight p {
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+        letter-spacing: 0.012em;
+        margin: 0;
+      }
+
+      /* ---------- Server architecture ---------- */
+
+      .gpu-architecture-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .gpu-architecture-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 28px;
+      }
+
+      .gpu-architecture-card h3 {
+        color: var(--navy);
+        font-size: 18px;
+        line-height: 1.35;
+        letter-spacing: 0.005em;
+        margin: 0 0 10px;
+      }
+
+      .gpu-architecture-card p {
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+        letter-spacing: 0.012em;
+        margin: 0;
+      }
+
+      .gpu-card-label {
+        display: block;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+        text-transform: uppercase;
+      }
+
+      /* ---------- Server types ---------- */
+
+      .gpu-server-types {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .gpu-server-type {
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .gpu-server-type-content {
+        padding: 26px;
+      }
+
+      .gpu-server-type h3 {
+        color: var(--navy);
+        font-size: 18px;
+        line-height: 1.35;
+        letter-spacing: 0.005em;
+        margin: 0 0 10px;
+      }
+
+      .gpu-server-type p {
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+        letter-spacing: 0.012em;
+        margin: 0;
+      }
+
+      /* ---------- Platform section ---------- */
+
+      .gpu-platform-section {
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .gpu-platform-section h2 {
+        color: #fff;
+      }
+
+      .gpu-platform-section .eyebrow {
+        color: #a8d4fa;
+      }
+
+      .gpu-platform-section .muted {
+        color: #c4d0dd;
+      }
+
+      /* White heading + paragraph in the NVIDIA GPU Platforms section */
+      .gpu-platform-section .section-heading h2,
+      .gpu-platform-section .section-heading p,
+      .gpu-platform-section .section-heading p.muted {
+        color: #ffffff;
+        letter-spacing: 0.015em;
+      }
+
+      .gpu-platform-section .section-heading h2 {
+        letter-spacing: -0.4px;
+      }
+
+      .gpu-platform-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .gpu-platform-card {
+        padding: 28px;
+        border: 1px solid #3b5067;
+        border-radius: 7px;
+        background: #18324e;
+      }
+
+      .gpu-platform-card .gpu-card-label {
+        color: #a8d4fa;
+      }
+
+      .gpu-platform-card h3 {
+        color: #fff;
+        font-size: 20px;
+        line-height: 1.3;
+        letter-spacing: 0.005em;
+        margin: 0 0 10px;
+      }
+
+      .gpu-platform-card p {
+        color: #c4d0dd;
+        font-size: 14px;
+        line-height: 1.65;
+        letter-spacing: 0.012em;
+        margin-bottom: 16px;
+      }
+
+      .gpu-platform-card a {
+        color: #a8d4fa;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      /* ---------- Configuration table ---------- */
+
+      .gpu-config-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+      }
+
+      .gpu-config-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+        background: #fff;
+      }
+
+      .gpu-config-table th,
+      .gpu-config-table td {
+        text-align: left;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+        line-height: 1.65;
+        letter-spacing: 0.012em;
+      }
+
+      .gpu-config-table th {
+        color: #fff;
+        background: #18324c;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .gpu-config-table td {
+        color: var(--slate);
+      }
+
+      .gpu-config-table td:first-child {
+        font-weight: 700;
+        color: var(--navy);
+        width: 28%;
+      }
+
+      .gpu-config-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      /* ---------- Workloads ---------- */
+
+      .gpu-workload-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .gpu-workload-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 26px;
+        border-radius: 7px;
+      }
+
+      .gpu-workload-card h3 {
+        color: var(--navy);
+        font-size: 18px;
+        line-height: 1.35;
+        letter-spacing: 0.005em;
+        margin: 0 0 10px;
+      }
+
+      .gpu-workload-card p {
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+        letter-spacing: 0.012em;
+        margin: 0;
+      }
+
+      /* ---------- OEM section ---------- */
+
+      .gpu-oem-section {
+        background: var(--bg);
+      }
+
+      /* ---------- Procurement ---------- */
+
+      .gpu-procurement-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .gpu-procurement-card {
+        padding: 26px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: #fff;
+      }
+
+      .gpu-procurement-card span {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      .gpu-procurement-card h3 {
+        color: var(--navy);
+        font-size: 18px;
+        line-height: 1.35;
+        letter-spacing: 0.005em;
+        margin: 8px 0 10px;
+      }
+
+      .gpu-procurement-card p {
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+        letter-spacing: 0.012em;
+        margin: 0;
+      }
+
+      /* ---------- Related solutions ---------- */
+
+      .gpu-architecture-card .text-link {
+        display: inline-block;
+        margin-top: 14px;
+        color: var(--blue);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+
+      .gpu-architecture-card .text-link:hover {
+        color: var(--blue-hover);
+      }
+
+      /* ---------- Inquiry ---------- */
+
+      .gpu-inquiry {
+        background: var(--bg);
+      }
+
+      .gpu-inquiry-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 56px;
+        align-items: start;
+      }
+
+      .gpu-inquiry-info h2 {
+        color: var(--navy);
+        font-size: clamp(28px, 3.4vw, 38px);
+        line-height: 1.2;
+        letter-spacing: -0.4px;
+        margin-bottom: 18px;
+        text-wrap: balance;
+      }
+
+      .gpu-inquiry-info p {
+        color: var(--slate);
+        font-size: 16px;
+        line-height: 1.75;
+        letter-spacing: 0.012em;
+        margin-bottom: 16px;
+        max-width: 62ch;
+      }
+
+      .gpu-inquiry-points {
+        padding: 0;
+        margin: 22px 0 0;
+        list-style: none;
+      }
+
+      .gpu-inquiry-points li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.5;
+        letter-spacing: 0.012em;
+      }
+
+      .gpu-inquiry-points li:last-child {
+        border-bottom: 0;
+      }
+
+      .gpu-inquiry-points li::before {
+        content: "✓";
+        color: var(--blue);
+        font-weight: 800;
+        margin-right: 12px;
+      }
+
+      .gpu-inquiry form {
+        background: #fff;
+        padding: 30px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+      }
+
+      .gpu-inquiry form label {
+        display: block;
+        color: var(--navy);
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        margin-bottom: 6px;
+      }
+
+      .gpu-inquiry form input,
+      .gpu-inquiry form select,
+      .gpu-inquiry form textarea {
+        width: 100%;
+        margin-top: 6px;
+        letter-spacing: 0.01em;
+      }
+
+      .gpu-inquiry .form-status {
+        margin-top: 12px;
+      }
+
+      /* ---------- Breadcrumb ---------- */
+
+      .gpu-page .crumbs {
+        padding-top: 18px;
+        color: var(--slate);
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+
+      .gpu-page .crumbs a {
+        color: var(--slate);
+      }
+
+      .gpu-page .crumbs a:hover {
+        color: var(--blue);
+      }
+
+      /* ---------- Tablet (≤1000px) ---------- */
+
+      @media (max-width: 1000px) {
+        .gpu-hero-stage {
+          min-height: 460px;
+        }
+
+        .gpu-intro-grid,
+        .gpu-inquiry-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .gpu-server-types,
+        .gpu-platform-grid,
+        .gpu-workload-grid,
+        .gpu-procurement-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* ---------- Mobile (≤600px) ---------- */
+
+      @media (max-width: 600px) {
+        .header-cta {
+          display: none;
+        }
+
+        .gpu-page .wrap {
+          width: calc(100% - 32px);
+        }
+
+        .gpu-page .section-space {
+          padding: 56px 0;
+        }
+
+        .gpu-page .section-heading {
+          margin-bottom: 28px;
+        }
+
+        .gpu-page .section-heading h2 {
+          font-size: 26px;
+        }
+
+        .gpu-hero {
+          padding: 0 0 32px;
+        }
+
+        .gpu-hero > .wrap {
+          width: 100%;
+          padding: 0;
+        }
+
+        .gpu-hero-stage {
+          border-radius: 0;
+          min-height: 0;
+          display: block;
+          background: none;
+        }
+
+        /* Image strip on top */
+        .gpu-hero-stage::before {
+          content: "";
+          display: block;
+          width: 100%;
+          height: 240px;
+          background:
+            linear-gradient(
+              180deg,
+              rgba(10, 22, 38, 0) 30%,
+              rgba(10, 22, 38, 0.22) 100%
+            ),
+            url("../../images/infrastructure/bs200-1.webp") center / cover
+              no-repeat;
+        }
+
+        .gpu-hero-overlay {
+          position: relative;
+          inset: auto;
+          display: block;
+          width: 100%;
+          padding: 0;
+          margin-top: -24px;
+          background: none;
+          z-index: 2;
+        }
+
+        .gpu-hero-card {
+          max-width: none;
+          margin: 0 16px;
+          padding: 24px 20px;
+          background: #fff;
+          border-top: 4px solid var(--blue);
+          border-radius: 6px;
+          box-shadow: none;
+        }
+
+        .gpu-hero-card h1 {
+          font-size: 30px;
+          line-height: 1.15;
+          color: var(--navy);
+          letter-spacing: -0.4px;
+          margin-bottom: 14px;
+        }
+
+        .gpu-hero-card .eyebrow {
+          color: var(--blue);
+          margin-bottom: 10px;
+        }
+
+        /* Mobile: dark text on white card */
+        .gpu-hero-card p,
+        .gpu-hero-card p.muted {
+          color: var(--slate);
+          font-size: 14.5px;
+          line-height: 1.65;
+          letter-spacing: 0.012em;
+          max-width: none;
+        }
+
+        .gpu-hero-actions {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 10px;
+          margin-top: 20px;
+        }
+
+        .gpu-hero-actions .btn {
+          width: 100%;
+          text-align: center;
+          padding: 14px 20px;
+        }
+
+        .gpu-hero-actions .btn.ghost {
+          color: var(--navy);
+          border-color: var(--border-dark);
+        }
+
+        .gpu-hero-actions .btn.ghost:hover {
+          border-color: var(--blue);
+          color: var(--blue);
+        }
+
+        .gpu-intro-grid,
+        .gpu-inquiry-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .gpu-intro-grid h2,
+        .gpu-inquiry-info h2 {
+          font-size: 26px;
+          margin-top: 0;
+        }
+
+        .gpu-highlight-grid,
+        .gpu-architecture-grid,
+        .gpu-server-types,
+        .gpu-platform-grid,
+        .gpu-workload-grid,
+        .gpu-procurement-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .gpu-highlight,
+        .gpu-architecture-card,
+        .gpu-server-type-content,
+        .gpu-platform-card,
+        .gpu-workload-card,
+        .gpu-procurement-card {
+          padding: 22px;
+        }
+
+        .gpu-highlight:hover {
+          transform: none;
+        }
+
+        .gpu-inquiry-points li {
+          font-size: 14.5px;
+        }
+
+        .gpu-inquiry form {
+          padding: 22px;
+        }
+
+        .gpu-config-table th,
+        .gpu-config-table td {
+          padding: 14px 16px;
+          font-size: 13.5px;
+        }
+
+        .gpu-page .crumbs {
+          padding: 14px 16px 0;
+          font-size: 12.5px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="site-header"></div>
+
+    <main class="gpu-page">
+      <!-- BREADCRUMB -->
+
+      <div class="wrap crumbs">
+        <a href="../index.html">Home</a> / Solutions / GPU Servers
+      </div>
+
+      <!-- HERO -->
+
+      <section class="gpu-hero">
+        <div class="wrap">
+          <div class="gpu-hero-stage">
+            <div class="gpu-hero-overlay">
+              <div class="gpu-hero-card">
+                <div class="eyebrow">CCSL Solutions</div>
+
+                <h1>Enterprise GPU Servers</h1>
+
+                <p class="muted">
+                  Enterprise GPU server systems for artificial intelligence,
+                  high-performance computing and demanding data-intensive
+                  workloads. Explore GPU platforms, complete server
+                  configurations and infrastructure procurement considerations.
+                </p>
+
+                <div class="gpu-hero-actions">
+                  <a class="btn" href="#server-platforms">
+                    Explore GPU Platforms
+                  </a>
+
+                  <a class="btn ghost" href="#gpu-inquiry">
+                    Submit Requirement
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERVIEW -->
+
+      <section class="section-space alt">
+        <div class="wrap">
+          <div class="gpu-intro-grid">
+            <div>
+              <div class="eyebrow">Enterprise Computing</div>
+
+              <h2>
+                GPU server infrastructure built around demanding compute
+                requirements.
+              </h2>
+            </div>
+
+            <div class="gpu-intro-copy">
+              <p class="muted">
+                Enterprise GPU servers are specialized computing systems
+                designed to combine GPU accelerators, processors, system memory,
+                storage, networking and thermal management within an integrated
+                server platform.
+              </p>
+
+              <p class="muted">
+                These systems provide the compute foundation for artificial
+                intelligence training, inference, scientific computing,
+                simulation and other high-performance workloads.
+              </p>
+
+              <p class="muted">
+                Selecting an appropriate server requires evaluating more than
+                the GPU model. GPU quantity, GPU memory, CPU architecture,
+                system memory, storage, networking, power requirements and
+                cooling configuration all contribute to system suitability.
+              </p>
+
+              <p class="muted">
+                CCSL's GPU server procurement approach focuses on understanding
+                these requirements and evaluating complete manufacturer-specific
+                system configurations for the intended deployment.
+              </p>
+            </div>
+          </div>
+
+          <div class="gpu-highlight-grid">
+            <article class="gpu-highlight">
+              <span>01 / COMPUTE</span>
+              <h3>GPU Acceleration</h3>
+              <p class="muted">
+                GPU accelerators provide parallel computing capabilities for AI
+                and HPC workloads.
+              </p>
+            </article>
+
+            <article class="gpu-highlight">
+              <span>02 / SYSTEM DESIGN</span>
+              <h3>Integrated Server Platforms</h3>
+              <p class="muted">
+                Complete systems combine accelerators, CPUs, memory, storage
+                and supporting components.
+              </p>
+            </article>
+
+            <article class="gpu-highlight">
+              <span>03 / PROCUREMENT</span>
+              <h3>Configuration Evaluation</h3>
+              <p class="muted">
+                System configurations are evaluated against workload, deployment
+                and procurement requirements.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT IS A COMPLETE GPU SERVER -->
+
+      <section class="section-space">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow">Understanding GPU Servers</div>
+
+            <h2>What makes a complete enterprise GPU server?</h2>
+
+            <p class="muted">
+              A complete GPU server is an integrated hardware system. Its
+              components must be compatible and configured to operate together
+              within the manufacturer's validated system design.
+            </p>
+          </div>
+
+          <div class="gpu-architecture-grid">
+            <article class="gpu-architecture-card">
+              <span class="gpu-card-label">01 / GPU ACCELERATORS</span>
+              <h3>GPU Configuration</h3>
+              <p class="muted">
+                The GPU model and number of accelerators determine the system's
+                compute architecture. The selected GPU configuration must be
+                supported by the server platform.
+              </p>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <span class="gpu-card-label">02 / PROCESSING</span>
+              <h3>CPU Architecture</h3>
+              <p class="muted">
+                Server processors coordinate system operations, data movement
+                and application workloads. CPU configuration depends on the
+                selected server model.
+              </p>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <span class="gpu-card-label">03 / MEMORY</span>
+              <h3>System Memory</h3>
+              <p class="muted">
+                System memory supports operating systems, applications, data
+                processing and workload execution. It is a separate
+                specification from GPU memory.
+              </p>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <span class="gpu-card-label">04 / STORAGE</span>
+              <h3>Storage Configuration</h3>
+              <p class="muted">
+                Local NVMe, SSD and other supported storage configurations
+                provide capacity for operating systems, datasets, application
+                files and checkpoints.
+              </p>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <span class="gpu-card-label">05 / CONNECTIVITY</span>
+              <h3>Networking and Interconnect</h3>
+              <p class="muted">
+                Network adapters, GPU interconnect technologies and supported
+                connectivity options influence data transfer and multi-server
+                communication.
+              </p>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <span class="gpu-card-label">06 / THERMAL DESIGN</span>
+              <h3>Cooling and Thermal Management</h3>
+              <p class="muted">
+                Air-cooled and liquid-cooled server designs have different
+                thermal and facility requirements. Cooling must match the
+                manufacturer's system configuration.
+              </p>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <span class="gpu-card-label">07 / POWER</span>
+              <h3>Power and Distribution</h3>
+              <p class="muted">
+                Power supply configuration, system consumption and facility
+                distribution requirements must be considered during server
+                selection.
+              </p>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <span class="gpu-card-label">08 / FORM FACTOR</span>
+              <h3>Chassis and Server Design</h3>
+              <p class="muted">
+                Server dimensions, rack compatibility, expansion options and
+                service accessibility depend on the specific manufacturer model.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVER CATEGORIES -->
+
+      <section class="section-space alt" id="server-categories">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow">System Categories</div>
+
+            <h2>Enterprise GPU server configurations</h2>
+
+            <p class="muted">
+              Different server architectures support different workload, density
+              and deployment requirements. The appropriate configuration depends
+              on the selected platform and system model.
+            </p>
+          </div>
+
+          <div class="gpu-server-types">
+            <article class="gpu-server-type">
+              <div class="gpu-server-type-content">
+                <span class="gpu-card-label">CATEGORY 01</span>
+
+                <h3>Multi-GPU Server Systems</h3>
+
+                <p class="muted">
+                  Server platforms designed to integrate multiple GPU
+                  accelerators within a single system. Relevant considerations
+                  include GPU count, memory architecture, interconnect, CPU
+                  configuration and cooling.
+                </p>
+              </div>
+            </article>
+
+            <article class="gpu-server-type">
+              <div class="gpu-server-type-content">
+                <span class="gpu-card-label">CATEGORY 02</span>
+
+                <h3>HGX-Based GPU Servers</h3>
+
+                <p class="muted">
+                  Complete server systems built around NVIDIA HGX platforms.
+                  These combine the supported HGX GPU architecture with CPUs,
+                  memory, storage, networking, chassis and cooling.
+                </p>
+              </div>
+            </article>
+
+            <article class="gpu-server-type">
+              <div class="gpu-server-type-content">
+                <span class="gpu-card-label">CATEGORY 03</span>
+
+                <h3>Enterprise GPU Systems</h3>
+
+                <p class="muted">
+                  Manufacturer-specific systems designed for enterprise AI and
+                  HPC environments, with configurations selected according to
+                  the required workload and deployment.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- NVIDIA PLATFORMS -->
+
+      <section class="section-space gpu-platform-section" id="server-platforms">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow">GPU Platform Generations</div>
+
+            <h2>NVIDIA GPU platforms for enterprise server systems</h2>
+
+            <p class="muted">
+              GPU server configurations may be based on different NVIDIA
+              architecture generations. Platform selection must be evaluated
+              alongside the complete server design and supported OEM
+              configuration.
+            </p>
+          </div>
+
+          <div class="gpu-platform-grid">
+            <article class="gpu-platform-card">
+              <span class="gpu-card-label">NEXT-GENERATION PLATFORM</span>
+
+              <h3>NVIDIA Rubin</h3>
+
+              <p>
+                Explore the Rubin architecture category and its relevance to
+                future enterprise GPU infrastructure planning. Specific system
+                configurations and availability require confirmation.
+              </p>
+
+              <a href="nvidia-rubin.html"> Explore Rubin → </a>
+            </article>
+
+            <article class="gpu-platform-card">
+              <span class="gpu-card-label">BLACKWELL GENERATION</span>
+
+              <h3>NVIDIA Blackwell</h3>
+
+              <p>
+                Explore Blackwell-based server platforms and related enterprise
+                system categories, including relevant HGX configurations.
+              </p>
+
+              <a href="nvidia-blackwell.html"> Explore Blackwell → </a>
+            </article>
+
+            <article class="gpu-platform-card">
+              <span class="gpu-card-label">HOPPER GENERATION</span>
+
+              <h3>NVIDIA Hopper</h3>
+
+              <p>
+                Explore Hopper-based GPU server platforms and their associated
+                enterprise system configurations.
+              </p>
+
+              <a href="nvidia-hopper.html"> Explore Hopper → </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL SPECIFICATIONS -->
+
+      <section class="section-space">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow">Technical Evaluation</div>
+
+            <h2>GPU server technical specifications</h2>
+
+            <p class="muted">
+              Each server configuration should be documented using
+              manufacturer-specific technical information. The following
+              categories form the basis of a system specification review.
+            </p>
+          </div>
+
+          <div class="gpu-config-table-wrap">
+            <table class="gpu-config-table">
+              <thead>
+                <tr>
+                  <th>Specification</th>
+                  <th>Information to Review</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>GPU Model</td>
+                  <td>Specific accelerator model supported by the server.</td>
+                </tr>
+
+                <tr>
+                  <td>GPU Quantity</td>
+                  <td>
+                    Number of GPUs supported and installed in the configuration.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>GPU Memory</td>
+                  <td>
+                    Memory capacity and configuration of the installed
+                    accelerators.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>CPU Configuration</td>
+                  <td>Processor model, quantity and supported architecture.</td>
+                </tr>
+
+                <tr>
+                  <td>System Memory</td>
+                  <td>
+                    Installed memory capacity, type and supported configuration.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Storage</td>
+                  <td>
+                    Drive type, capacity, quantity and supported storage
+                    options.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Networking</td>
+                  <td>
+                    Network adapters, bandwidth and supported interconnect
+                    options.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Cooling</td>
+                  <td>
+                    Manufacturer-specified air or liquid cooling configuration.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Power</td>
+                  <td>
+                    Power supply configuration and applicable system
+                    requirements.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Form Factor</td>
+                  <td>
+                    Chassis dimensions, rack compatibility and system design.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Manufacturer Model</td>
+                  <td>
+                    Approved OEM name and exact model number where applicable.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Warranty and Support</td>
+                  <td>
+                    Manufacturer warranty and support arrangements confirmed
+                    for the system.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKLOADS -->
+
+      <section class="section-space alt">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow">Workload Environments</div>
+
+            <h2>Where enterprise GPU servers are used</h2>
+
+            <p class="muted">
+              GPU server configurations can support a broad range of
+              compute-intensive workloads. System selection depends on
+              application requirements and the intended environment.
+            </p>
+          </div>
+
+          <div class="gpu-workload-grid">
+            <article class="gpu-workload-card">
+              <h3>AI Model Training</h3>
+              <p class="muted">
+                Compute infrastructure for training large machine learning and
+                deep learning models.
+              </p>
+            </article>
+
+            <article class="gpu-workload-card">
+              <h3>AI Inference</h3>
+              <p class="muted">
+                GPU resources for deploying and operating AI models in
+                production or research environments.
+              </p>
+            </article>
+
+            <article class="gpu-workload-card">
+              <h3>High-Performance Computing</h3>
+              <p class="muted">
+                Computing systems for scientific workloads, numerical processing
+                and complex simulations.
+              </p>
+            </article>
+
+            <article class="gpu-workload-card">
+              <h3>Data Analytics</h3>
+              <p class="muted">
+                Accelerated computing for data-intensive processing and
+                analytical workloads.
+              </p>
+            </article>
+
+            <article class="gpu-workload-card">
+              <h3>Research and Development</h3>
+              <p class="muted">
+                GPU computing environments for academic, scientific and
+                industrial research.
+              </p>
+            </article>
+
+            <article class="gpu-workload-card">
+              <h3>GPU Cloud Infrastructure</h3>
+              <p class="muted">
+                Server configurations considered for GPU compute environments
+                and scalable infrastructure planning.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- OEM SYSTEMS -->
+
+      <section class="section-space gpu-oem-section" id="oem-systems">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow">Manufacturer-Specific Systems</div>
+
+            <h2>OEM GPU server systems</h2>
+
+            <p class="muted">
+              Enterprise GPU servers are supplied in manufacturer-specific
+              configurations. Each system must be evaluated using its actual
+              manufacturer model, technical documentation and approved system
+              specifications.
+            </p>
+          </div>
+
+          <div class="gpu-server-types">
+            <article class="gpu-server-type">
+              <div class="gpu-server-type-content">
+                <span class="gpu-card-label">OEM SYSTEM CATEGORY</span>
+
+                <h3>Supermicro GPU Servers</h3>
+
+                <p class="muted">
+                  Manufacturer-specific GPU server platforms and
+                  configurations. Exact model identification and specifications
+                  must be verified against official product documentation.
+                </p>
+              </div>
+            </article>
+
+            <article class="gpu-server-type">
+              <div class="gpu-server-type-content">
+                <span class="gpu-card-label">OEM SYSTEM CATEGORY</span>
+
+                <h3>GIGABYTE GPU Servers</h3>
+
+                <p class="muted">
+                  Enterprise GPU server systems with model-specific
+                  accelerator, processor, memory and networking configurations.
+                </p>
+              </div>
+            </article>
+
+            <article class="gpu-server-type">
+              <div class="gpu-server-type-content">
+                <span class="gpu-card-label">OEM SYSTEM CATEGORY</span>
+
+                <h3>Aivres GPU Servers</h3>
+
+                <p class="muted">
+                  Manufacturer-specific GPU computing systems. Product
+                  configuration, system imagery and specifications must
+                  correspond to the approved model.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVER PROCUREMENT -->
+
+      <section class="section-space" id="procurement">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow">Procurement Approach</div>
+
+            <h2>GPU server procurement process</h2>
+
+            <p class="muted">
+              Enterprise server procurement requires a clear understanding of
+              the technical configuration, commercial requirements and delivery
+              expectations.
+            </p>
+          </div>
+
+          <div class="gpu-procurement-grid">
+            <article class="gpu-procurement-card">
+              <span>STEP 01</span>
+              <h3>Requirements Assessment</h3>
+              <p class="muted">
+                Identify workload objectives, GPU requirements, system quantity,
+                deployment location and timeframe.
+              </p>
+            </article>
+
+            <article class="gpu-procurement-card">
+              <span>STEP 02</span>
+              <h3>System Configuration</h3>
+              <p class="muted">
+                Evaluate suitable server platforms, GPU configurations, CPU,
+                memory, storage and networking requirements.
+              </p>
+            </article>
+
+            <article class="gpu-procurement-card">
+              <span>STEP 03</span>
+              <h3>Technical Validation</h3>
+              <p class="muted">
+                Review manufacturer documentation and confirm that the proposed
+                system configuration is supported.
+              </p>
+            </article>
+
+            <article class="gpu-procurement-card">
+              <span>STEP 04</span>
+              <h3>Compliance Review</h3>
+              <p class="muted">
+                Review applicable procurement, export, end-use and documentation
+                requirements.
+              </p>
+            </article>
+
+            <article class="gpu-procurement-card">
+              <span>STEP 05</span>
+              <h3>Commercial Confirmation</h3>
+              <p class="muted">
+                Review the selected configuration, commercial terms, sourcing
+                considerations and delivery arrangements.
+              </p>
+            </article>
+
+            <article class="gpu-procurement-card">
+              <span>STEP 06</span>
+              <h3>Sourcing and Delivery</h3>
+              <p class="muted">
+                Coordinate sourcing, applicable allocation and delivery
+                arrangements subject to order confirmation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELATED SOLUTIONS -->
+
+      <section class="section-space alt">
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="eyebrow">Explore More</div>
+
+            <h2>Related infrastructure solutions</h2>
+
+            <p class="muted">
+              GPU servers are one part of a wider enterprise AI infrastructure
+              environment.
+            </p>
+          </div>
+
+          <div class="gpu-architecture-grid">
+            <article class="gpu-architecture-card">
+              <h3>Enterprise AI Infrastructure</h3>
+
+              <p class="muted">
+                Explore the broader infrastructure layers behind enterprise AI
+                and high-performance computing.
+              </p>
+
+              <a class="text-link" href="enterprise-ai-infrastructure.html">
+                Explore solution →
+              </a>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <h3>Turnkey GPU Clusters</h3>
+
+              <p class="muted">
+                Understand multi-node GPU infrastructure, networking, storage
+                and rack-scale requirements.
+              </p>
+
+              <a class="text-link" href="turnkey-gpu-clusters.html">
+                Explore solution →
+              </a>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <h3>Rack-Scale AI Infrastructure</h3>
+
+              <p class="muted">
+                Explore infrastructure requirements involving integrated
+                rack-scale computing environments.
+              </p>
+
+              <a class="text-link" href="rack-scale-ai-infrastructure.html">
+                Explore solution →
+              </a>
+            </article>
+
+            <article class="gpu-architecture-card">
+              <h3>Networking and Components</h3>
+
+              <p class="muted">
+                Explore supporting hardware categories for enterprise GPU server
+                deployments.
+              </p>
+
+              <a
+                class="text-link"
+                href="../systems-components/networking.html"
+              >
+                Explore components →
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INQUIRY -->
+
+      <section class="section-space gpu-inquiry" id="gpu-inquiry">
+        <div class="wrap">
+          <div class="gpu-inquiry-grid">
+            <div class="gpu-inquiry-info">
+              <div class="eyebrow">Procurement Inquiry</div>
+
+              <h2>Discuss your GPU server requirements</h2>
+
+              <p class="muted">
+                Share your preferred GPU platform, system quantity, deployment
+                location and technical requirements. This information can help
+                initiate a procurement discussion.
+              </p>
+
+              <p class="muted">
+                Product specifications, manufacturer configurations, pricing,
+                availability and delivery arrangements are subject to
+                confirmation for each inquiry.
+              </p>
+
+              <ul class="gpu-inquiry-points">
+                <li>GPU platform and model requirements</li>
+                <li>Required number of server systems</li>
+                <li>Technical and configuration requirements</li>
+                <li>Deployment country or location</li>
+                <li>Expected delivery timeframe</li>
+              </ul>
+            </div>
+
+            <div>
+              <form
+                data-inquiry
+                novalidate
+                aria-label="GPU server procurement inquiry"
+              >
+                <label>
+                  Name
+                  <input name="name" required autocomplete="name" />
+                  <span class="err"></span>
+                </label>
+
+                <label>
+                  Company
+                  <input
+                    name="company"
+                    required
+                    autocomplete="organization"
+                  />
+                  <span class="err"></span>
+                </label>
+
+                <label>
+                  Business Email
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                  />
+                  <span class="err"></span>
+                </label>
+
+                <label>
+                  GPU Platform
+
+                  <select name="platform" required>
+                    <option value="">Select GPU platform</option>
+                    <option value="NVIDIA Rubin">NVIDIA Rubin</option>
+                    <option value="NVIDIA Blackwell">NVIDIA Blackwell</option>
+                    <option value="NVIDIA Hopper">NVIDIA Hopper</option>
+                    <option value="Other / To be discussed">
+                      Other / To be discussed
+                    </option>
+                  </select>
+
+                  <span class="err"></span>
+                </label>
+
+                <label>
+                  Number of Server Systems
+
+                  <input
+                    name="qty"
+                    type="number"
+                    min="1"
+                    required
+                    inputmode="numeric"
+                  />
+
+                  <span class="err"></span>
+                </label>
+
+                <label>
+                  Preferred Manufacturer
+
+                  <select name="manufacturer">
+                    <option value="">No preference</option>
+                    <option value="Supermicro">Supermicro</option>
+                    <option value="GIGABYTE">GIGABYTE</option>
+                    <option value="Aivres">Aivres</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+
+                <label class="full">
+                  Deployment Country or Location
+
+                  <input name="loc" required autocomplete="country-name" />
+
+                  <span class="err"></span>
+                </label>
+
+                <label class="full">
+                  Required Delivery Timeframe
+
+                  <input
+                    name="time"
+                    required
+                    placeholder="e.g. Within 3 months"
+                  />
+
+                  <span class="err"></span>
+                </label>
+
+                <label class="full">
+                  Technical and Additional Requirements
+
+                  <textarea
+                    name="extra"
+                    rows="5"
+                    placeholder="GPU quantity, system memory, storage, networking, cooling or other requirements..."
+                  ></textarea>
+                </label>
+
+                <div class="full">
+                  <button class="btn" type="submit">
+                    Submit GPU Server Requirement
+                  </button>
+                </div>
+
+                <p class="form-status full" role="status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

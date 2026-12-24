@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enterprise AI Infrastructure | CCSL</title>
+    <meta
+      name="description"
+      content="Explore enterprise AI infrastructure, GPU server platforms, high-performance computing and procurement considerations with CCSL."
+    />
+    <link
+      rel="canonical"
+      href="https://central-computers.com/pages/enterprise-ai-infrastructure.html"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Titillium+Web:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/responsive.css" />
+
+    <style>
+      /* -------------------------------------------------
+         Page-specific styles only.
+         CSS variables (--navy, --blue, --slate, --border,
+         --bg, --white, --text) come from ../../css/style.css
+         so header/footer + page share the same design tokens.
+         ------------------------------------------------- */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font);
+        color: var(--text);
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: min(1160px, 90%);
+        margin: auto;
+      }
+
+      .eyebrow {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .section {
+        padding: 88px 0;
+      }
+
+      .section-heading {
+        max-width: 640px;
+        margin-bottom: 40px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(28px, 3.6vw, 40px);
+        line-height: 1.2;
+        color: var(--navy);
+        margin-bottom: 14px;
+        letter-spacing: -0.8px;
+        text-wrap: balance;
+      }
+
+      .section-heading p,
+      .body-copy {
+        color: var(--slate);
+        font-size: 16px;
+        line-height: 1.7;
+        max-width: 62ch;
+        margin: 0;
+      }
+
+      /* Hero — full background image with darker overlay */
+
+      .hero {
+        position: relative;
+        padding: 105px 0 90px;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(10, 22, 38, 0.92) 0%,
+            rgba(10, 22, 38, 0.78) 60%,
+            rgba(10, 22, 38, 0.60) 100%
+          ),
+          url("../../images/solution/infra-structure-1.webp") center/cover no-repeat;
+        color: #fff;
+        overflow: hidden;
+      }
+
+      .hero .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .breadcrumb {
+        font-size: 13px;
+        color: #c4d0dd;
+        margin-bottom: 32px;
+        letter-spacing: 0.02em;
+      }
+
+      .breadcrumb span {
+        color: #a8d4fa;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 55px;
+      }
+
+      .hero .eyebrow {
+        color: #a8d4fa;
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 4.8vw, 58px);
+        color: #fff;
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+        margin-bottom: 20px;
+        text-wrap: balance;
+      }
+
+      .hero-content > p {
+        max-width: 54ch;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #e2e9f1;
+        margin-bottom: 28px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 13px 24px;
+        border-radius: 5px;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.01em;
+        transition: 0.2s ease;
+      }
+
+      .btn-primary {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--blue-hover);
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        color: #fff;
+        background: transparent;
+      }
+
+      .btn-outline:hover {
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      /* Intro */
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 72px;
+        align-items: start;
+      }
+
+      .intro-label {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+
+      .intro-grid h2 {
+        color: var(--navy);
+        font-size: clamp(28px, 3.4vw, 38px);
+        line-height: 1.25;
+        letter-spacing: -0.8px;
+        margin-top: 12px;
+        text-wrap: balance;
+      }
+
+      .intro-text p {
+        color: var(--slate);
+        font-size: 16px;
+        line-height: 1.75;
+        margin-bottom: 16px;
+        max-width: 62ch;
+      }
+
+      .intro-text p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Infrastructure components */
+
+      .components-section {
+        background: var(--bg);
+      }
+
+      .component-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .component-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 28px 26px;
+        transition: 0.25s ease;
+      }
+
+      .component-card:hover {
+        border-color: #9bbbd8;
+        transform: translateY(-3px);
+      }
+
+      .card-number {
+        display: inline-block;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 18px;
+      }
+
+      .component-card h3 {
+        color: var(--navy);
+        font-size: 18px;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        margin-bottom: 10px;
+      }
+
+      .component-card p {
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+        margin: 0;
+      }
+
+      /* Architecture */
+
+      .architecture-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+      }
+
+      .architecture-image {
+        position: relative;
+        min-height: 420px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #0a1626;
+        border: 1px solid var(--border);
+      }
+
+      .architecture-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .architecture-content h2 {
+        color: var(--navy);
+        font-size: clamp(28px, 3.4vw, 38px);
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        margin-bottom: 18px;
+        text-wrap: balance;
+      }
+
+      .architecture-content > p {
+        color: var(--slate);
+        font-size: 16px;
+        line-height: 1.75;
+        margin-bottom: 20px;
+        max-width: 62ch;
+      }
+
+      .architecture-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .architecture-list li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .architecture-list li:last-child {
+        border-bottom: 0;
+      }
+
+      .architecture-list li::before {
+        content: "✓";
+        color: var(--blue);
+        margin-right: 12px;
+        font-weight: 800;
+      }
+
+      /* Platforms */
+
+      .platform-section {
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .platform-section .section-heading h2 {
+        color: #fff;
+      }
+
+      .platform-section .section-heading p {
+        color: #c4d0dd;
+      }
+
+      .platform-section .eyebrow {
+        color: #a8d4fa;
+      }
+
+      .platform-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .platform-card {
+        padding: 28px;
+        border: 1px solid #3b5067;
+        border-radius: 7px;
+        background: #18324e;
+      }
+
+      .platform-card h3 {
+        color: #fff;
+        font-size: 20px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        margin-bottom: 10px;
+      }
+
+      .platform-card p {
+        color: #c4d0dd;
+        font-size: 14px;
+        line-height: 1.65;
+        margin-bottom: 16px;
+      }
+
+      .platform-card a {
+        color: #a8d4fa;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+
+      /* Deployment */
+
+      .deployment-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .deployment-card {
+        padding: 26px 28px;
+        background: var(--bg);
+        border-left: 3px solid var(--blue);
+      }
+
+      .deployment-card h3 {
+        color: var(--navy);
+        margin-bottom: 8px;
+        font-size: 18px;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+
+      .deployment-card p {
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+        margin: 0;
+      }
+
+      /* Procurement */
+
+      .process-section {
+        background: var(--bg);
+      }
+
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .process-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 26px;
+        border-radius: 7px;
+      }
+
+      .process-card span {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      .process-card h3 {
+        color: var(--navy);
+        margin: 8px 0 10px;
+        font-size: 18px;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+
+      .process-card p {
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+        margin: 0;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .intro-grid,
+        .architecture-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .component-grid,
+        .platform-grid,
+        .process-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .architecture-image {
+          min-height: 330px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        /* Hide header CTA on mobile */
+        .header-cta {
+          display: none;
+        }
+
+        .section {
+          padding: 64px 0;
+        }
+
+        .hero {
+          padding: 64px 0;
+        }
+
+        .hero h1 {
+          font-size: 36px;
+          letter-spacing: -1px;
+        }
+
+        .hero-content > p {
+          font-size: 14.5px;
+        }
+
+        .hero-grid {
+          gap: 32px;
+        }
+
+        .section-heading h2 {
+          font-size: 26px;
+        }
+
+        .intro-grid h2,
+        .architecture-content h2 {
+          font-size: 26px;
+        }
+
+        .component-grid,
+        .platform-grid,
+        .deployment-grid,
+        .process-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .component-card,
+        .platform-card,
+        .process-card {
+          padding: 22px;
+        }
+
+        .deployment-card {
+          padding: 20px 22px;
+        }
+
+        .architecture-image {
+          min-height: 240px;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .architecture-list li {
+          font-size: 14.5px;
+          padding: 12px 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="site-header"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="breadcrumb">
+          Home / Solutions / <span>Enterprise AI Infrastructure</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow">CCSL Solutions</div>
+
+            <h1>Enterprise AI Infrastructure</h1>
+
+            <p>
+              Explore enterprise-grade infrastructure for artificial
+              intelligence, high-performance computing and demanding GPU
+              workloads. From GPU server platforms to interconnected cluster
+              environments, CCSL focuses on the hardware and procurement
+              requirements behind modern computing infrastructure.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#infrastructure" class="btn btn-primary">
+                Explore Infrastructure
+              </a>
+              <a href="#inquiry" class="btn btn-outline">
+                Discuss Your Requirements
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="hero-visual"
+            role="img"
+            aria-label="Enterprise GPU server infrastructure"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section">
+      <div class="container intro-grid">
+        <div>
+          <div class="intro-label">Infrastructure Overview</div>
+          <h2>Building the foundation for advanced AI workloads.</h2>
+        </div>
+
+        <div class="intro-text">
+          <p>
+            Enterprise AI infrastructure brings together specialized compute
+            hardware, high-speed networking, storage, power and cooling
+            considerations to support demanding artificial intelligence and
+            high-performance computing environments.
+          </p>
+
+          <p>
+            Selecting the right infrastructure requires more than choosing
+            individual GPUs. System architecture, server configuration,
+            interconnect requirements, deployment environment and future
+            scalability all contribute to the overall infrastructure design.
+          </p>
+
+          <p>
+            CCSL's infrastructure approach is organized around understanding
+            these requirements and evaluating suitable enterprise hardware
+            platforms and procurement options.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFRASTRUCTURE COMPONENTS -->
+    <section class="section components-section" id="infrastructure">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Core Infrastructure</div>
+          <h2>The essential layers of enterprise AI infrastructure</h2>
+          <p>
+            A complete AI environment depends on multiple interconnected
+            infrastructure layers. Each must be considered as part of the wider
+            system architecture.
+          </p>
+        </div>
+
+        <div class="component-grid">
+          <article class="component-card">
+            <span class="card-number">01 / COMPUTE</span>
+            <h3>GPU Compute Systems</h3>
+            <p>
+              Enterprise GPU servers and accelerator platforms designed for
+              demanding AI training, inference and HPC workloads.
+            </p>
+          </article>
+
+          <article class="component-card">
+            <span class="card-number">02 / NETWORKING</span>
+            <h3>High-Speed Networking</h3>
+            <p>
+              Network and interconnect considerations that enable communication
+              between GPU servers and cluster nodes.
+            </p>
+          </article>
+
+          <article class="component-card">
+            <span class="card-number">03 / STORAGE</span>
+            <h3>Enterprise Storage</h3>
+            <p>
+              Storage architecture considerations for large datasets, model
+              files, checkpoints and high-throughput workloads.
+            </p>
+          </article>
+
+          <article class="component-card">
+            <span class="card-number">04 / COOLING</span>
+            <h3>Thermal Management</h3>
+            <p>
+              Air and liquid cooling considerations for high-density GPU server
+              and rack-scale environments.
+            </p>
+          </article>
+
+          <article class="component-card">
+            <span class="card-number">05 / POWER</span>
+            <h3>Power Infrastructure</h3>
+            <p>
+              Power capacity, distribution and rack-level requirements that
+              influence enterprise deployment planning.
+            </p>
+          </article>
+
+          <article class="component-card">
+            <span class="card-number">06 / MANAGEMENT</span>
+            <h3>Cluster Management</h3>
+            <p>
+              Software, orchestration and operational considerations for
+              managing multi-node AI computing environments.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section">
+      <div class="container architecture-grid">
+        <div
+          class="architecture-image"
+          role="img"
+          aria-label="GPU server racks in a data center"
+        >
+          <img
+            src="../../images/solution/infra-structure-2.webp"
+            alt="GPU server racks in a data center"
+          />
+        </div>
+
+        <div class="architecture-content">
+          <div class="eyebrow">System Architecture</div>
+
+          <h2>From individual GPU servers to connected infrastructure.</h2>
+
+          <p>
+            Enterprise AI deployments can range from individual GPU server
+            configurations to multi-node clusters and rack-scale systems. The
+            appropriate architecture depends on workload requirements, compute
+            density, network topology and deployment constraints.
+          </p>
+
+          <ul class="architecture-list">
+            <li>GPU accelerators and HGX platforms</li>
+            <li>Complete enterprise GPU server systems</li>
+            <li>Multi-node GPU cluster configurations</li>
+            <li>High-speed networking and interconnects</li>
+            <li>Storage, power and cooling considerations</li>
+            <li>Rack-scale infrastructure requirements</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GPU PLATFORMS -->
+    <section class="section platform-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">GPU Platforms</div>
+
+          <h2>Explore NVIDIA GPU architecture generations</h2>
+
+          <p>
+            Different GPU generations address different performance, memory and
+            system architecture requirements. Explore the relevant platform
+            categories and associated systems.
+          </p>
+        </div>
+
+        <div class="platform-grid">
+          <article class="platform-card">
+            <h3>NVIDIA Rubin</h3>
+            <p>
+              Explore the Rubin generation and its emerging role in
+              next-generation AI infrastructure planning.
+            </p>
+            <a href="/solutions/nvidia-rubin"> Explore Rubin → </a>
+          </article>
+
+          <article class="platform-card">
+            <h3>NVIDIA Blackwell</h3>
+            <p>
+              Explore Blackwell-based platforms, including relevant GPU systems
+              and rack-scale infrastructure categories.
+            </p>
+            <a href="/solutions/nvidia-blackwell"> Explore Blackwell → </a>
+          </article>
+
+          <article class="platform-card">
+            <h3>NVIDIA Hopper</h3>
+            <p>
+              Explore Hopper-based GPU platforms and associated enterprise
+              server system configurations.
+            </p>
+            <a href="/solutions/nvidia-hopper"> Explore Hopper → </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPLOYMENT ENVIRONMENTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Deployment Environments</div>
+          <h2>Infrastructure requirements across different industries</h2>
+          <p>
+            AI infrastructure requirements vary according to workload, operating
+            environment, scale and organizational objectives.
+          </p>
+        </div>
+
+        <div class="deployment-grid">
+          <article class="deployment-card">
+            <h3>GPU Cloud Providers</h3>
+            <p>
+              GPU compute capacity, multi-tenant infrastructure and scalable
+              server deployment considerations.
+            </p>
+          </article>
+
+          <article class="deployment-card">
+            <h3>Data Center Operators</h3>
+            <p>
+              Rack density, power availability, cooling and infrastructure
+              capacity planning.
+            </p>
+          </article>
+
+          <article class="deployment-card">
+            <h3>Financial Services</h3>
+            <p>
+              Infrastructure considerations for demanding analytics, AI research
+              and computational workloads.
+            </p>
+          </article>
+
+          <article class="deployment-card">
+            <h3>Higher Education & Research</h3>
+            <p>
+              Computing environments for scientific research, simulation and
+              advanced AI workloads.
+            </p>
+          </article>
+
+          <article class="deployment-card">
+            <h3>Healthcare & Life Sciences</h3>
+            <p>
+              High-performance computing considerations for research,
+              data-intensive analysis and AI development.
+            </p>
+          </article>
+
+          <article class="deployment-card">
+            <h3>Enterprise AI</h3>
+            <p>
+              GPU infrastructure planning for organizations developing and
+              operating AI applications.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCUREMENT PROCESS -->
+    <section class="section process-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Procurement Approach</div>
+          <h2>A structured approach to infrastructure procurement</h2>
+          <p>
+            Enterprise hardware procurement involves technical evaluation,
+            configuration review, commercial coordination and delivery planning.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <span>STEP 01</span>
+            <h3>Requirements Assessment</h3>
+            <p>
+              Identify workload objectives, GPU requirements, system quantities
+              and deployment environment.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <span>STEP 02</span>
+            <h3>Configuration Review</h3>
+            <p>
+              Evaluate suitable GPU platforms, server configurations, networking
+              and associated infrastructure.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <span>STEP 03</span>
+            <h3>Commercial Review</h3>
+            <p>
+              Review commercial requirements, configuration details and
+              procurement considerations.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <span>STEP 04</span>
+            <h3>Compliance Review</h3>
+            <p>
+              Consider applicable procurement, documentation and compliance
+              requirements.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <span>STEP 05</span>
+            <h3>Sourcing & Allocation</h3>
+            <p>
+              Coordinate sourcing and allocation considerations subject to
+              confirmation and availability.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <span>STEP 06</span>
+            <h3>Delivery Planning</h3>
+            <p>
+              Review delivery requirements, destination details and relevant
+              project coordination arrangements.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

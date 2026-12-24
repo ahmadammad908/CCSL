@@ -29,8 +29,8 @@
   --radius: 4px;
   --radius-card: 6px;
 
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-sm: none;
+  --shadow-md: none;
 
   --section-space: 72px;
 }
@@ -114,6 +114,7 @@ h6 {
   letter-spacing: -0.015em;
   margin-top: 0;
   text-wrap: balance;
+  text-shadow: none;
 }
 
 h1 {
@@ -142,6 +143,8 @@ h4 {
 
 section {
   padding: var(--section-space) 0;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 .alt {
@@ -175,6 +178,9 @@ section {
   text-decoration: none;
   cursor: pointer;
 
+  box-shadow: none;
+  text-shadow: none;
+
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -185,6 +191,7 @@ section {
   background: var(--blue-hover);
   border-color: var(--blue-hover);
   color: var(--white);
+  box-shadow: none;
 }
 
 .btn.ghost {
@@ -225,6 +232,7 @@ section {
   z-index: 50;
   background: var(--white);
   border-bottom: 1px solid var(--border);
+  box-shadow: none;
 }
 
 /* 3-column grid: logo | nav (center) | CTA */
@@ -328,7 +336,7 @@ section {
   list-style: none;
   background: var(--white);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
 }
 
 .nav-item.open .dropdown {
@@ -424,6 +432,7 @@ section {
 .hero {
   background: var(--bg);
   padding: 72px 0;
+  box-shadow: none;
 }
 
 .hero .wrap {
@@ -446,6 +455,7 @@ section {
   background: #f5f7f9;
   padding: 56px 0 48px;
   overflow: visible;
+  box-shadow: none;
 }
 
 .hero2 .wrap {
@@ -565,7 +575,7 @@ section {
   border-radius: var(--radius-card);
 
   text-decoration: none;
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 
   transition:
     background-color 0.2s ease,
@@ -575,6 +585,7 @@ section {
 .promo:hover {
   background: #06496d;
   border-color: #06496d;
+  box-shadow: none;
 }
 
 .promo h3 {
@@ -589,11 +600,13 @@ section {
   margin: 0 0 10px;
   font-size: 0.9rem;
   color: #e7eef4;
+  text-shadow: none;
 }
 
 .more {
   font-weight: 700;
   color: var(--white);
+  text-shadow: none;
 }
 
 .promo .img-ph {
@@ -607,6 +620,7 @@ section {
   background: transparent;
   border: 0;
   color: var(--white);
+  box-shadow: none;
 }
 
 .promo .img-ph img {
@@ -615,6 +629,7 @@ section {
   max-height: 125px;
   object-fit: contain;
   object-position: center;
+  box-shadow: none;
 }
 
 .promo-brand {
@@ -626,6 +641,7 @@ section {
   background: var(--white);
   padding: 4px 8px;
   border-radius: 3px;
+  box-shadow: none;
 }
 
 .promo-art {
@@ -636,12 +652,14 @@ section {
   overflow: hidden;
   background: #fff;
   border-radius: 3px;
+  box-shadow: none;
 }
 
 .promo-art .art {
   display: block;
   width: 100%;
   height: 100%;
+  box-shadow: none;
 }
 
 .promo-badge {
@@ -655,6 +673,7 @@ section {
   line-height: 1.3;
   text-align: center;
   border-radius: 3px;
+  box-shadow: none;
 }
 
 .promo-badge small {
@@ -684,6 +703,7 @@ section {
   color: var(--slate);
   text-align: center;
   font-size: 0.9rem;
+  box-shadow: none;
 }
 
 .grid {
@@ -711,7 +731,7 @@ section {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .card .img-ph {
@@ -719,7 +739,7 @@ section {
   margin-bottom: 16px;
 }
 
-/* ---------- 13. PROCESS STEPS (single definition) ---------- */
+/* ---------- 13. PROCESS STEPS ---------- */
 
 .steps {
   counter-reset: s;
@@ -738,6 +758,7 @@ section {
   border: 1px solid var(--border);
   border-top: 3px solid var(--blue);
   border-radius: var(--radius-card);
+  box-shadow: none;
 }
 
 .steps li::before {
@@ -768,6 +789,7 @@ section {
   border-left: 3px solid var(--blue);
   color: var(--text);
   font-size: 0.94rem;
+  box-shadow: none;
 }
 
 .table-scroll {
@@ -883,6 +905,7 @@ td {
   background: var(--white);
   border: 1px solid var(--border);
   cursor: pointer;
+  box-shadow: none;
 }
 
 .thumbs button[aria-current="true"] {
@@ -940,6 +963,7 @@ textarea {
   color: var(--navy);
   font: inherit;
   font-size: 0.95rem;
+  box-shadow: none;
 }
 
 input:focus,
@@ -947,7 +971,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--blue);
-  box-shadow: 0 0 0 2px rgba(0, 154, 255, 0.1);
+  box-shadow: none;
 }
 
 textarea {
@@ -974,6 +998,8 @@ textarea {
   background: #202b36;
   color: #c3ccd5;
   font-size: 0.92rem;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 .site-footer a {
@@ -999,6 +1025,7 @@ textarea {
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
+  text-shadow: none;
 }
 
 .site-footer .grid {
@@ -1023,6 +1050,7 @@ textarea {
   height: 68px;
   margin-bottom: 16px;
   filter: brightness(0) invert(1);
+  box-shadow: none;
 }
 
 .legal {
@@ -1040,6 +1068,8 @@ textarea {
   background: var(--navy);
   color: var(--white);
   overflow: hidden;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 .pdp-grid {
@@ -1053,6 +1083,7 @@ textarea {
 .pdp h2,
 .pdp h3 {
   color: var(--white);
+  text-shadow: none;
 }
 
 .pdp .tag {
@@ -1085,6 +1116,7 @@ textarea {
   border: 1px solid #46515d;
   border-radius: 3px;
   font-size: 0.86rem;
+  box-shadow: none;
 }
 
 .acts {
@@ -1099,6 +1131,7 @@ textarea {
   aspect-ratio: 400 / 260;
   background: #303943;
   overflow: hidden;
+  box-shadow: none;
 }
 
 .pdp .stage .s1 {
@@ -1124,7 +1157,8 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.2));
+  filter: none;
+  box-shadow: none;
 }
 
 .pdp .thumbs button {
@@ -1134,6 +1168,7 @@ textarea {
   color: var(--white);
   font: inherit;
   font-weight: 600;
+  box-shadow: none;
 }
 
 .pdp .thumbs button[aria-current="true"] {
@@ -1141,11 +1176,13 @@ textarea {
   background: #343e49;
 }
 
-/* ---------- 20. CAPABILITIES (BLACK BACKGROUND, LARGER IMAGES) ---------- */
+/* ---------- 20. CAPABILITIES ---------- */
 
 .caps {
   padding: 72px 0;
   background: #000000;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 .caps h2 {
@@ -1157,6 +1194,7 @@ textarea {
   font-weight: 700;
   letter-spacing: -0.015em;
   text-align: left;
+  text-shadow: none;
 }
 
 .caps h2::after {
@@ -1169,7 +1207,6 @@ textarea {
   background: var(--blue-solid);
 }
 
-/* 2 large cards per row on desktop */
 .caps-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1183,6 +1220,8 @@ textarea {
   color: inherit;
   text-align: left;
   text-decoration: none;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 .cap-img {
@@ -1204,10 +1243,12 @@ textarea {
   height: 100%;
   object-fit: cover;
   transition: opacity 0.2s ease;
+  box-shadow: none;
 }
 
 .cap-card:hover .cap-img {
   border-color: var(--blue);
+  box-shadow: none;
 }
 
 .cap-card:hover .cap-img img {
@@ -1221,6 +1262,7 @@ textarea {
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.35;
+  text-shadow: none;
 }
 
 .cap-card p {
@@ -1229,6 +1271,7 @@ textarea {
   color: #b8c0c8;
   font-size: 1.05rem;
   line-height: 1.7;
+  text-shadow: none;
 }
 
 /* ---------- 21. PRODUCT GALLERY ---------- */
@@ -1238,6 +1281,7 @@ textarea {
   background: #f4f6f8;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
+  box-shadow: none;
 }
 
 .gallery .main-img img {
@@ -1246,6 +1290,7 @@ textarea {
   height: 100%;
   max-height: 420px;
   object-fit: contain;
+  box-shadow: none;
 }
 
 .pthumbs {
@@ -1260,15 +1305,17 @@ textarea {
   border: 1px solid var(--border);
   border-radius: 3px;
   cursor: pointer;
+  box-shadow: none;
 }
 
 .pthumbs button:hover,
 .pthumbs button[aria-current="true"] {
   border-color: var(--blue);
+  box-shadow: none;
 }
 
 .pthumbs button[aria-current="true"] {
-  box-shadow: 0 0 0 1px var(--blue);
+  box-shadow: none;
 }
 
 .pthumbs img {
@@ -1292,6 +1339,7 @@ textarea {
 
 .platforms {
   background: var(--white);
+  box-shadow: none;
 }
 
 .platforms h2,
@@ -1306,6 +1354,7 @@ textarea {
   letter-spacing: -0.015em;
   text-transform: none;
   text-align: left;
+  text-shadow: none;
 }
 
 .platforms h2::after,
@@ -1333,7 +1382,7 @@ textarea {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   transition: border-color 0.2s ease;
 }
 
@@ -1359,6 +1408,7 @@ textarea {
 
 .platforms .card:hover {
   border-color: #b7d8ed;
+  box-shadow: none;
 }
 
 .platforms .card h3 {
@@ -1385,15 +1435,12 @@ textarea {
   border-color: var(--blue-text);
 }
 
-/* ---------- 23. PROCUREMENT PROCESS ---------- */
-
-/* .steps styling lives in §13 — this section only needs the heading rule above */
-
 /* ---------- 24. INDUSTRIES ---------- */
 
 section.industries {
   background: #f4f6f8;
   color: var(--navy);
+  box-shadow: none;
 }
 
 .industries h2 {
@@ -1419,12 +1466,13 @@ section.industries {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   transition: border-color 0.2s ease;
 }
 
 .industries .card:hover {
   border-color: #b7d8ed;
+  box-shadow: none;
 }
 
 .industries .card h3 {
@@ -1447,7 +1495,7 @@ section.industries {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 #about input,
@@ -1456,13 +1504,14 @@ section.industries {
   transition:
     border-color 0.2s ease,
     background 0.2s ease;
+  box-shadow: none;
 }
 
 #about input:focus,
 #about textarea:focus {
   background: var(--white);
   border-color: var(--blue);
-  box-shadow: 0 0 0 2px rgba(0, 154, 255, 0.1);
+  box-shadow: none;
 }
 
 .industries .intro,
@@ -1660,6 +1709,7 @@ section.industries {
     line-height: 1;
     cursor: pointer;
     z-index: 70;
+    box-shadow: none;
   }
 
   /* ---------- TYPOGRAPHY ---------- */

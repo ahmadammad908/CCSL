@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rack-Scale AI Infrastructure | CCSL</title>
+<meta name="description" content="Explore enterprise rack-scale AI infrastructure, NVIDIA GPU platforms, high-speed interconnects, liquid cooling, power distribution and large-scale AI computing procurement with CCSL.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/responsive.css" />
+
+<style>
+/* =========================================================
+   CCSL - CORPORATE ENTERPRISE DESIGN SYSTEM
+   Design direction: Microway-inspired enterprise aesthetic
+   Typography: Lato
+   Brand: CCSL Blue + Charcoal + Navy
+   ========================================================= */
+
+:root {
+  --white: #ffffff;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --navy: #1b1d21;
+  --deep: #013352;
+  --blue: #0079cc;
+  --blue-solid: #009aff;
+  --blue-hover: #0068b5;
+  --blue-text: #0079cc;
+  --accent: #7fd0ff;
+  --slate: #647180;
+  --text: #303b48;
+  --border: #e1e5e9;
+  --border-dark: #cbd2da;
+  --max: 1200px;
+
+  --font: "Lato", Arial, sans-serif;
+
+  --radius: 4px;
+  --radius-card: 6px;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+
+  --section-space: 72px;
+}
+
+/* ---------- RESET & GLOBAL ---------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--blue-text);
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-solid);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(var(--max), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+p {
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--slate);
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font);
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 0;
+  text-wrap: balance;
+  text-shadow: none;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  line-height: 1.18;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+h4 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+section {
+  padding: var(--section-space) 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.section {
+  padding: var(--section-space) 0;
+  box-shadow: none;
+}
+
+.section-light {
+  background: var(--bg);
+  box-shadow: none;
+}
+
+/* ---------- EYEBROW ---------- */
+
+.eyebrow {
+  display: inline-block;
+  color: var(--blue-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  text-shadow: none;
+}
+
+/* ---------- SECTION HEADING ---------- */
+
+.section-heading {
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  line-height: 1.3;
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 18px;
+  text-wrap: balance;
+  text-shadow: none;
+}
+
+.section-intro {
+  max-width: 760px;
+  color: var(--slate);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 42px;
+  text-shadow: none;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  min-height: 46px;
+
+  background: var(--blue);
+  color: var(--white);
+
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: none;
+  text-shadow: none;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+  color: var(--white);
+  box-shadow: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue-text);
+  border-color: var(--border-dark);
+}
+
+.btn-outline:hover {
+  background: var(--bg);
+  border-color: var(--blue);
+  color: var(--blue-hover);
+  box-shadow: none;
+}
+
+/* ---------- BREADCRUMB ---------- */
+
+.breadcrumb {
+  padding: 18px 0;
+  font-size: 13px;
+  color: var(--slate);
+  letter-spacing: 0.02em;
+}
+
+.breadcrumb span {
+  color: var(--blue-text);
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+  padding: 56px 0 64px;
+  background: #f5f7f9;
+  box-shadow: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  color: #000000;
+  margin-bottom: 18px;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.hero h1 span {
+  color: #000000;
+}
+
+.hero-description {
+  font-size: 16px;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 54ch;
+  text-shadow: none;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-image {
+  min-height: 390px;
+  background: #e5edf3;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+/* ---------- IMAGE PLACEHOLDER ---------- */
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  background: #f0f2f4;
+  border: 1px dashed #c5ccd3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  color: var(--slate);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.image-placeholder .placeholder-icon {
+  font-size: 35px;
+  margin-bottom: 10px;
+  color: #91a8bb;
+}
+
+.image-placeholder strong {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.image-placeholder small {
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--slate);
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  box-shadow: none;
+}
+
+/* ---------- OVERVIEW ---------- */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.overview-text p {
+  font-size: 16px;
+  color: var(--slate);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  text-shadow: none;
+}
+
+.overview-image {
+  min-height: 350px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+/* ---------- CAPABILITY CARDS ---------- */
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.capability-card {
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  transition: border-color 0.2s ease;
+}
+
+.capability-card:hover {
+  border-color: #b7d8ed;
+  box-shadow: none;
+}
+
+.card-number {
+  color: var(--blue-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.capability-card h3 {
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+  text-shadow: none;
+}
+
+.capability-card p {
+  font-size: 14px;
+  color: var(--slate);
+  line-height: 1.65;
+  margin: 0;
+  text-shadow: none;
+}
+
+/* ---------- ARCHITECTURE ---------- */
+
+.architecture-intro {
+  max-width: 780px;
+  margin-bottom: 45px;
+}
+
+.architecture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.architecture-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  background: var(--white);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.architecture-item:nth-child(even) .architecture-image {
+  order: 2;
+}
+
+.architecture-image {
+  min-height: 290px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.architecture-content h3 {
+  font-size: 1.35rem;
+  color: var(--navy);
+  margin-bottom: 12px;
+  text-shadow: none;
+}
+
+.architecture-content p {
+  font-size: 14px;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-bottom: 14px;
+  text-shadow: none;
+}
+
+.architecture-content ul {
+  padding-left: 20px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.architecture-content li {
+  margin: 4px 0;
+}
+
+/* ---------- PLATFORM ---------- */
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.platform-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: none;
+}
+
+.platform-image {
+  height: 300px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.platform-info {
+  padding: 26px;
+}
+
+.platform-info h3 {
+  color: var(--navy);
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  text-shadow: none;
+}
+
+.platform-info p {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  text-shadow: none;
+}
+
+.spec-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.spec-item {
+  background: var(--bg);
+  padding: 12px;
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.spec-item strong {
+  display: block;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.spec-item span {
+  color: var(--slate);
+  font-size: 12px;
+}
+
+/* ---------- DEPLOYMENT ---------- */
+
+.deployment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.deployment-card {
+  padding: 26px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.deployment-card h3 {
+  color: var(--navy);
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  text-shadow: none;
+}
+
+.deployment-card p {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+  text-shadow: none;
+}
+
+/* ---------- SCALE ---------- */
+
+.scale-banner {
+  background: var(--navy);
+  padding: 56px 36px;
+  border-radius: var(--radius-card);
+  color: var(--white);
+  text-align: center;
+  box-shadow: none;
+}
+
+.scale-banner h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  color: var(--white);
+  margin-bottom: 15px;
+  text-shadow: none;
+}
+
+.scale-banner p {
+  color: #c4d0dd;
+  max-width: 750px;
+  margin: 0 auto 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  text-shadow: none;
+}
+
+.scale-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.scale-number {
+  padding: 20px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.scale-number strong {
+  font-size: 2rem;
+  display: block;
+  color: var(--white);
+  font-weight: 700;
+}
+
+.scale-number span {
+  color: #c4d0dd;
+  font-size: 12px;
+}
+
+/* ---------- READINESS TABLE ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+  background: var(--white);
+  box-shadow: none;
+}
+
+th, td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+th {
+  background: var(--deep);
+  color: var(--white);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+td {
+  color: var(--slate);
+}
+
+td:first-child {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* ---------- PROCUREMENT ---------- */
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.process-card {
+  padding: 26px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.process-card .step {
+  color: var(--blue-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.process-card h3 {
+  color: var(--navy);
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  text-shadow: none;
+}
+
+.process-card p {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+  text-shadow: none;
+}
+
+/* ---------- DOCUMENTATION ---------- */
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.doc-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--navy);
+  font-weight: 700;
+  background: var(--white);
+  transition: border-color 0.2s ease, color 0.2s ease;
+  box-shadow: none;
+}
+
+.doc-link:hover {
+  border-color: var(--blue);
+  color: var(--blue-text);
+  box-shadow: none;
+}
+
+/* ---------- CTA ---------- */
+
+.cta {
+  padding: 72px 0;
+  background: #edf4f9;
+  box-shadow: none;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.cta-image {
+  min-height: 320px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.cta h2 {
+  color: var(--navy);
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  line-height: 1.3;
+  margin-bottom: 16px;
+  text-shadow: none;
+}
+
+.cta p {
+  color: var(--slate);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  text-shadow: none;
+}
+
+/* ---------- ANIMATION ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1000px) {
+  .hero-grid,
+  .overview-grid,
+  .cta-grid {
+    gap: 32px;
+  }
+
+  .architecture-item {
+    gap: 28px;
+  }
+
+  .capability-grid,
+  .deployment-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-space: 56px;
+  }
+
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .hero {
+    padding: 40px 0;
+  }
+
+  .hero-grid,
+  .overview-grid,
+  .cta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    min-height: 300px;
+  }
+
+  .architecture-item {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .architecture-item:nth-child(even) .architecture-image {
+    order: 0;
+  }
+
+  .architecture-image {
+    min-height: 250px;
+  }
+
+  .platform-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-image {
+    height: 270px;
+  }
+
+  .scale-banner {
+    padding: 40px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.85rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .capability-grid,
+  .deployment-grid,
+  .process-grid,
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scale-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .scale-banner h2 {
+    font-size: 1.5rem;
+  }
+
+  .section-heading {
+    font-size: 1.5rem;
+  }
+
+  .spec-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Image heights ---------- */
+.hero-image { height: 420px; }
+.overview-image { height: 380px; }
+.architecture-image { height: 320px; }
+.platform-image { height: 320px; }
+.cta-image { height: 340px; }
+
+@media (max-width: 768px) {
+  .hero-image, .overview-image, .architecture-image,
+  .platform-image, .cta-image { height: 260px; }
+}
+
+/* ---------- Image heights ---------- */
+.hero-image { height: 420px; }
+.overview-image { height: 380px; }
+.architecture-image { height: 320px; }
+.platform-image { height: 320px; }
+.cta-image { height: 340px; }
+
+@media (max-width: 768px) {
+  .hero-image, .overview-image, .architecture-image,
+  .platform-image, .cta-image { height: 260px; }
+}
+
+/* ---------- Mobile: header button hide ---------- */
+@media (max-width: 1000px) {
+  .header-cta { display: none !important; }
+}
+</style>
+</head>
+
+<body>
+     <div id="site-header"></div>
+
+<!-- BREADCRUMB -->
+<div class="container breadcrumb">
+    Home / Solutions / <span>Rack-Scale AI Infrastructure</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="reveal">
+            <span class="eyebrow">Enterprise AI Infrastructure</span>
+
+            <h1>
+                Rack-Scale <span>AI Infrastructure</span>
+            </h1>
+
+            <p class="hero-description">
+                Integrated computing architecture for large-scale
+                artificial intelligence and high-performance computing.
+                Explore enterprise GPU racks, high-speed interconnects,
+                advanced cooling and infrastructure procurement.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#architecture" class="btn">
+                    Explore Architecture →
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image reveal">
+            <div class="image-placeholder">
+                <img src="../../images/rack-scale-structure/rack-scale-1.webp"/>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+    <div class="container overview-grid">
+
+        <div class="overview-text reveal">
+            <span class="eyebrow">01 / Infrastructure Overview</span>
+
+            <h2 class="section-heading">
+                Beyond Individual GPU Servers
+            </h2>
+
+            <p>
+                Rack-scale AI infrastructure brings multiple computing
+                components together into an integrated architecture
+                designed to operate as a coordinated computing environment.
+            </p>
+
+            <p>
+                These platforms combine GPU compute trays, dedicated
+                GPU interconnects, networking equipment, power
+                distribution and advanced cooling within a coordinated
+                rack-level design.
+            </p>
+
+            <p>
+                This architecture is particularly relevant for
+                organizations developing large language models,
+                operating GPU cloud environments, conducting scientific
+                research and deploying enterprise AI platforms.
+            </p>
+        </div>
+
+        <div class="overview-image reveal">
+            <div class="image-placeholder">
+                 <img src="../../images/rack-scale-structure/rack-scale-2.webp"/>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="section section-light">
+    <div class="container">
+
+        <span class="eyebrow">Infrastructure Capabilities</span>
+        <h2 class="section-heading">
+            Integrated Infrastructure Components
+        </h2>
+
+        <p class="section-intro">
+            Rack-scale computing requires coordination across
+            multiple hardware and infrastructure layers.
+        </p>
+
+        <div class="capability-grid">
+
+            <div class="capability-card reveal">
+                <div class="card-number">01</div>
+                <h3>GPU Computing</h3>
+                <p>
+                    High-density GPU computing infrastructure
+                    supporting demanding AI training and inference workloads.
+                </p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">02</div>
+                <h3>High-Speed Interconnect</h3>
+                <p>
+                    GPU communication architecture using supported
+                    NVLink, NVSwitch and external networking technologies.
+                </p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">03</div>
+                <h3>Enterprise Networking</h3>
+                <p>
+                    High-bandwidth networking infrastructure connecting
+                    compute, storage and external systems.
+                </p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">04</div>
+                <h3>Liquid Cooling</h3>
+                <p>
+                    Advanced thermal management using liquid cooling
+                    and supporting coolant distribution infrastructure.
+                </p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">05</div>
+                <h3>Power Infrastructure</h3>
+                <p>
+                    Rack-level electrical distribution, power shelves
+                    and monitoring architecture.
+                </p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">06</div>
+                <h3>Storage & Management</h3>
+                <p>
+                    Enterprise storage, monitoring and management
+                    infrastructure supporting AI operations.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="section" id="architecture">
+    <div class="container">
+
+        <div class="architecture-intro reveal">
+            <span class="eyebrow">02 / Technical Architecture</span>
+
+            <h2 class="section-heading">
+                Inside a Rack-Scale AI System
+            </h2>
+
+            <p class="section-intro">
+                A rack-scale platform consists of multiple
+                interconnected infrastructure layers. Each layer
+                performs a dedicated function while contributing
+                to the overall computing architecture.
+            </p>
+        </div>
+
+        <div class="architecture-list">
+
+            <!-- COMPONENT 01 -->
+            <div class="architecture-item reveal">
+
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                        <img src="../../images/rack-scale-structure/rack-scale-3.webp"/>
+                    </div>
+                </div>
+
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 01</span>
+                    <h3>GPU Compute Infrastructure</h3>
+
+                    <p>
+                        Compute trays contain the processors, GPU
+                        accelerators, memory and supporting hardware
+                        responsible for executing AI and HPC workloads.
+                    </p>
+
+                    <p>
+                        Depending on the platform, these trays integrate
+                        multiple GPUs and CPUs connected through
+                        high-bandwidth interconnect technologies.
+                    </p>
+
+                    <ul>
+                        <li>GPU accelerators</li>
+                        <li>CPU processors</li>
+                        <li>High-bandwidth memory</li>
+                        <li>Compute tray architecture</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- COMPONENT 02 -->
+            <div class="architecture-item reveal">
+
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                         <img src="../../images/rack-scale-structure/rack-scale-4.webp"/>
+                    </div>
+                </div>
+
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 02</span>
+                    <h3>NVLink & GPU Interconnect</h3>
+
+                    <p>
+                        High-speed GPU interconnect technology enables
+                        communication between processors across
+                        multiple compute trays.
+                    </p>
+
+                    <p>
+                        NVIDIA NVLink and NVSwitch provide the
+                        scale-up communication fabric used in
+                        supported rack-scale platforms.
+                    </p>
+
+                    <ul>
+                        <li>NVLink communication fabric</li>
+                        <li>NVSwitch architecture</li>
+                        <li>GPU-to-GPU communication</li>
+                        <li>Rack-level connectivity</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- COMPONENT 03 -->
+            <div class="architecture-item reveal">
+
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                         <img src="../../images/rack-scale-structure/rack-scale-5.webp"/>
+                    </div>
+                </div>
+
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 03</span>
+                    <h3>Enterprise Networking</h3>
+
+                    <p>
+                        Networking connects rack-scale computing
+                        infrastructure to external systems,
+                        storage environments and other computing resources.
+                    </p>
+
+                    <ul>
+                        <li>NVIDIA InfiniBand</li>
+                        <li>Ethernet networking</li>
+                        <li>High-speed network adapters</li>
+                        <li>Top-of-rack switches</li>
+                        <li>Management networking</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- COMPONENT 04 -->
+            <div class="architecture-item reveal">
+
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                         <img src="../../images/rack-scale-structure/rack-scale-6.webp"/>
+                    </div>
+                </div>
+
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 04</span>
+                    <h3>Liquid Cooling Infrastructure</h3>
+
+                    <p>
+                        High-density GPU infrastructure generates
+                        substantial thermal loads. Direct liquid
+                        cooling can transfer heat from supported
+                        processors and accelerators.
+                    </p>
+
+                    <ul>
+                        <li>Direct liquid cooling</li>
+                        <li>Cold plates</li>
+                        <li>Coolant distribution manifolds</li>
+                        <li>Coolant distribution units (CDUs)</li>
+                        <li>Facility water interfaces</li>
+                        <li>Leak detection and monitoring</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- COMPONENT 05 -->
+            <div class="architecture-item reveal">
+
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                         <img src="../../images/rack-scale-structure/rack-scale-7.webp"/>
+                    </div>
+                </div>
+
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 05</span>
+                    <h3>Power Distribution</h3>
+
+                    <p>
+                        Rack-scale systems require carefully engineered
+                        electrical infrastructure to support
+                        high-density computing.
+                    </p>
+
+                    <ul>
+                        <li>Rack power shelves</li>
+                        <li>Redundant power supplies</li>
+                        <li>DC busbar distribution</li>
+                        <li>Electrical input infrastructure</li>
+                        <li>Power monitoring</li>
+                        <li>Data center capacity planning</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- COMPONENT 06 -->
+            <div class="architecture-item reveal">
+
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                        <img src="../../images/rack-scale-structure/rack-scale-8.webp"/>
+                    </div>
+                </div>
+
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 06</span>
+                    <h3>Storage & Infrastructure Management</h3>
+
+                    <p>
+                        Storage and management infrastructure supports
+                        data movement, monitoring and operational
+                        requirements of large-scale AI deployments.
+                    </p>
+
+                    <ul>
+                        <li>NVMe storage</li>
+                        <li>Enterprise storage systems</li>
+                        <li>Management nodes</li>
+                        <li>Hardware monitoring</li>
+                        <li>Out-of-band management</li>
+                        <li>Infrastructure orchestration</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- NVIDIA PLATFORMS -->
+<section class="section section-light" id="platforms">
+    <div class="container">
+
+        <span class="eyebrow">03 / NVIDIA Platforms</span>
+
+        <h2 class="section-heading">
+            NVIDIA Rack-Scale Platforms
+        </h2>
+
+        <p class="section-intro">
+            Explore representative NVIDIA Blackwell rack-scale
+            architectures designed for advanced AI training,
+            inference and large-scale computing environments.
+        </p>
+
+        <div class="platform-grid">
+
+            <!-- GB200 -->
+            <article class="platform-card reveal">
+
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                         <img src="../../images/rack-scale-structure/rack-scale-11.webp"/>
+                    </div>
+                </div>
+
+                <div class="platform-info">
+
+                    <span class="eyebrow">NVIDIA Blackwell</span>
+
+                    <h3>NVIDIA GB200 NVL72</h3>
+
+                    <p>
+                        Rack-scale AI computing architecture
+                        integrating NVIDIA Blackwell GPUs and
+                        Grace CPUs within a high-speed NVLink
+                        interconnected system.
+                    </p>
+
+                    <div class="spec-list">
+
+                        <div class="spec-item">
+                            <strong>72</strong>
+                            <span>Blackwell GPUs</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <strong>36</strong>
+                            <span>Grace CPUs</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <strong>5th Gen</strong>
+                            <span>NVLink</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <strong>Liquid</strong>
+                            <span>Cooling Architecture</span>
+                        </div>
+
+                    </div>
+
+                    <a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+                       target="_blank" rel="noopener"
+                       class="btn btn-outline">
+                        NVIDIA Official Information →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- GB300 -->
+            <article class="platform-card reveal">
+
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">▧</div>
+                             <img src="../../images/rack-scale-structure/rack-scale-1.webp"/>
+                    </div>
+                </div>
+
+                <div class="platform-info">
+
+                    <span class="eyebrow">NVIDIA Blackwell Ultra</span>
+
+                    <h3>NVIDIA GB300 NVL72</h3>
+
+                    <p>
+                        Advanced rack-scale computing platform
+                        featuring Blackwell Ultra GPUs and
+                        Grace CPUs for demanding AI reasoning,
+                        training and inference workloads.
+                    </p>
+
+                    <div class="spec-list">
+
+                        <div class="spec-item">
+                            <strong>72</strong>
+                            <span>Blackwell Ultra GPUs</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <strong>36</strong>
+                            <span>Grace CPUs</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <strong>5th Gen</strong>
+                            <span>NVLink</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <strong>Liquid</strong>
+                            <span>Cooling Architecture</span>
+                        </div>
+
+                    </div>
+
+                    <a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+                       target="_blank" rel="noopener"
+                       class="btn btn-outline">
+                        NVIDIA Official Information →
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- DEPLOYMENT -->
+<section class="section" id="deployment">
+    <div class="container">
+
+        <span class="eyebrow">04 / Deployment Applications</span>
+
+        <h2 class="section-heading">
+            Infrastructure for Advanced Computing Environments
+        </h2>
+
+        <p class="section-intro">
+            Rack-scale infrastructure can support different
+            deployment models depending on workload requirements,
+            infrastructure capacity and operational objectives.
+        </p>
+
+        <div class="deployment-grid">
+
+            <div class="deployment-card reveal">
+                <h3>AI Model Training</h3>
+                <p>
+                    Infrastructure for large-scale model training,
+                    distributed GPU workloads and advanced
+                    deep learning.
+                </p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>AI Inference</h3>
+                <p>
+                    Computing resources for production inference,
+                    high-volume AI applications and large
+                    language models.
+                </p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>GPU Cloud Providers</h3>
+                <p>
+                    GPU infrastructure designed for cloud
+                    service providers offering accelerated
+                    computing resources.
+                </p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>Scientific Research & HPC</h3>
+                <p>
+                    Computing environments supporting simulation,
+                    scientific computing, engineering and research.
+                </p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>Enterprise AI</h3>
+                <p>
+                    Integrated infrastructure for organizations
+                    developing internal AI platforms and
+                    data-intensive applications.
+                </p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>Data Center Infrastructure</h3>
+                <p>
+                    High-density computing infrastructure
+                    designed around data center power,
+                    cooling and networking requirements.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SCALE -->
+<section class="section section-light">
+    <div class="container">
+
+        <div class="scale-banner reveal">
+
+            <span class="eyebrow" style="color:#a8d4fa;">
+                Infrastructure Scalability
+            </span>
+
+            <h2>From Individual Racks to Multi-Rack Environments</h2>
+
+            <p>
+                Infrastructure requirements vary according to
+                compute density, GPU architecture, networking
+                topology, storage requirements and facility capacity.
+                CCSL can evaluate different illustrative
+                procurement scales.
+            </p>
+
+            <div class="scale-grid">
+
+                <div class="scale-number">
+                    <strong>8</strong>
+                    <span>Server Nodes</span>
+                </div>
+
+                <div class="scale-number">
+                    <strong>32</strong>
+                    <span>Server Nodes</span>
+                </div>
+
+                <div class="scale-number">
+                    <strong>64</strong>
+                    <span>Server Nodes</span>
+                </div>
+
+                <div class="scale-number">
+                    <strong>128+</strong>
+                    <span>Server Nodes</span>
+                </div>
+
+            </div>
+
+            <p style="font-size:12px;margin-top:25px;">
+                Illustrative procurement scales only. These figures
+                do not represent inventory, confirmed orders or
+                previously completed deployments. Server node counts
+                are not equivalent to rack counts.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- READINESS -->
+<section class="section">
+    <div class="container">
+
+        <span class="eyebrow">05 / Infrastructure Planning</span>
+
+        <h2 class="section-heading">
+            Data Center Infrastructure Readiness
+        </h2>
+
+        <p class="section-intro">
+            Before acquiring high-density computing infrastructure,
+            organizations should evaluate whether their data center
+            environment can support the intended configuration.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Infrastructure Area</th>
+                        <th>Evaluation Considerations</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Power</td>
+                        <td>Electrical capacity, redundancy and distribution.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cooling</td>
+                        <td>Liquid cooling and facility compatibility.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Networking</td>
+                        <td>Bandwidth, interconnect and network topology.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Physical Space</td>
+                        <td>Rack dimensions, weight and floor loading.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Storage</td>
+                        <td>Storage capacity, bandwidth and connectivity.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Operations</td>
+                        <td>Monitoring, management and operational requirements.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Deployment</td>
+                        <td>Installation and commissioning requirements.</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PROCUREMENT -->
+<section class="section section-light" id="procurement">
+    <div class="container">
+
+        <span class="eyebrow">06 / Procurement Capabilities</span>
+
+        <h2 class="section-heading">
+            Coordinating Complex Infrastructure Requirements
+        </h2>
+
+        <p class="section-intro">
+            Rack-scale procurement involves evaluating multiple
+            hardware and facility requirements before finalizing
+            a commercial configuration.
+        </p>
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+                <div class="step">STEP 01</div>
+                <h3>Requirements Assessment</h3>
+                <p>
+                    Understand GPU requirements, workload
+                    characteristics, target infrastructure scale
+                    and deployment objectives.
+                </p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 02</div>
+                <h3>Technical Configuration</h3>
+                <p>
+                    Evaluate compatible computing platforms,
+                    networking, storage, cooling and power
+                    requirements.
+                </p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 03</div>
+                <h3>Commercial & Compliance Review</h3>
+                <p>
+                    Review manufacturer documentation,
+                    configuration details, commercial terms
+                    and applicable procurement requirements.
+                </p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 04</div>
+                <h3>Sourcing & Allocation</h3>
+                <p>
+                    Coordinate sourcing opportunities and
+                    allocation subject to manufacturer
+                    and supplier confirmation.
+                </p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 05</div>
+                <h3>Production & Validation</h3>
+                <p>
+                    Coordinate applicable manufacturer
+                    production information, configuration
+                    validation and documentation.
+                </p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 06</div>
+                <h3>Delivery Coordination</h3>
+                <p>
+                    Review delivery arrangements, logistics
+                    requirements and separately agreed
+                    deployment or support services.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- IMAGE GALLERY -->
+<section class="section">
+    <div class="container">
+
+        <span class="eyebrow">Infrastructure Gallery</span>
+
+        <h2 class="section-heading">
+            Rack-Scale Infrastructure in Detail
+        </h2>
+
+        <p class="section-intro">
+            Manufacturer product photography and technical
+            infrastructure views.
+        </p>
+
+        <div class="platform-grid">
+
+            <div class="platform-card">
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                         <img src="../../images/rack-scale-structure/rack-scale-9.webp"/>
+                    </div>
+                </div>
+                <div class="platform-info">
+                    <h3>Rack Front View</h3>
+                    <p>Complete rack-level computing architecture.</p>
+                </div>
+            </div>
+
+            <div class="platform-card">
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/rack-scale-structure/rack-scale-13.webp"/>
+                    </div>
+                </div>
+                <div class="platform-info">
+                    <h3>Rack Rear View</h3>
+                    <p>Power distribution, cooling and connectivity.</p>
+                </div>
+            </div>
+
+            <div class="platform-card">
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/rack-scale-structure/rack-scale-14.webp"/>
+                    </div>
+                </div>
+                <div class="platform-info">
+                    <h3>Compute Tray Architecture</h3>
+                    <p>GPU and CPU compute components.</p>
+                </div>
+            </div>
+
+            <div class="platform-card">
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                         <img src="../../images/rack-scale-structure/rack-scale-15.webp"/>
+                    </div>
+                </div>
+                <div class="platform-info">
+                    <h3>Cooling Infrastructure</h3>
+                    <p>Rack-level thermal management components.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DOCUMENTATION -->
+<section class="section section-light">
+    <div class="container">
+
+        <span class="eyebrow">07 / Technical Resources</span>
+
+        <h2 class="section-heading">
+            Manufacturer Documentation
+        </h2>
+
+        <p class="section-intro">
+            Explore official manufacturer information and
+            technical architecture documentation.
+        </p>
+
+        <div class="docs-grid">
+
+            <a class="doc-link"
+               href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+               target="_blank" rel="noopener">
+                NVIDIA GB200 NVL72
+                <span>↗</span>
+            </a>
+
+            <a class="doc-link"
+               href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+               target="_blank" rel="noopener">
+                NVIDIA GB300 NVL72
+                <span>↗</span>
+            </a>
+
+            <a class="doc-link"
+               href="https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html"
+               target="_blank" rel="noopener">
+                NVIDIA DGX GB Hardware Guide
+                <span>↗</span>
+            </a>
+
+            <a class="doc-link"
+               href="https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/components"
+               target="_blank" rel="noopener">
+                NVIDIA GB300 Reference Architecture
+                <span>↗</span>
+            </a>
+
+            <a class="doc-link"
+               href="https://www.supermicro.com/en/products/rack/srs-gb200-nvl72"
+               target="_blank" rel="noopener">
+                Supermicro GB200 NVL72
+                <span>↗</span>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+ <div id="site-footer"></div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+
+
+</body>
+</html>

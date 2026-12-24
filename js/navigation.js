@@ -2,7 +2,11 @@
   var root = document.documentElement.dataset.root || '';
   var NAV = [
     ['Solutions', [
-      ['Turnkey GPU Clusters', 'pages/turnkey-gpu-clusters.html']
+      ['Enterprise AI Infrastructure.', '../pages/solutions/enterprise -infrastructure.html'],
+      ['Turnkey GPU Clusters', 'pages/turnkey-gpu-clusters.html'],
+      ['GPU Servers', '../pages/solutions/gpu-server.html'],
+      ['Rack-Scale AI Infrastructure', '../pages/solutions/rack-scale-ai-infrastructure.html'],
+
     ]],
     ['Systems & Components', [
       ['HGX B300 Systems', '../pages/hgx-b300.html'],
