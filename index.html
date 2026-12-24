@@ -42,7 +42,7 @@
             <h1>Enterprise AI Infrastructure &amp; HPC Procurement</h1>
             <p class="muted">
               Explore enterprise GPU systems, scalable AI infrastructure and high-performance
-  computing solutions, with procurement support tailored to your business needs.
+              computing solutions, with procurement support tailored to your business needs.
             </p>
             <div class="actions">
               <a class="btn" href="#capabilities">Explore Capabilities</a>
@@ -76,7 +76,7 @@
         </div>
       </section>
 
-      <!-- Capabilities -->
+      <!-- Capabilities (BLACK BACKGROUND, LARGE IMAGES) -->
       <section id="capabilities" class="caps">
         <div class="wrap">
           <h2>Infrastructure Capabilities</h2>
@@ -136,30 +136,116 @@
         </div>
       </section>
 
-      <!-- NVIDIA platforms -->
-      <section class="alt platforms">
+      <!-- NVIDIA GPU Platforms (DARK TAB LAYOUT - RUBIN & AVAILABLE BADGES REMOVED) -->
+      <section class="nv-platforms" aria-labelledby="nv-platforms-title">
         <div class="wrap">
-          <h2>NVIDIA GPU Platforms</h2>
-          <p class="muted intro">
-            Explore NVIDIA GPU platform families relevant to enterprise AI and HPC
-            infrastructure. Specific system configurations, availability and lead
-            times are subject to confirmation.
-          </p>
+          <div class="nv-head">
+            <span class="nv-eyebrow">NVIDIA GPU PLATFORMS</span>
+            <h2 id="nv-platforms-title">Enterprise GPU Platform Families</h2>
+            <p class="nv-sub">
+              Explore NVIDIA GPU platform families relevant to enterprise AI and HPC
+              infrastructure. Specific system configurations, availability and lead
+              times are subject to confirmation.
+            </p>
+          </div>
 
-          <div class="grid g2">
-            <div class="card">
-              <h3>NVIDIA Blackwell</h3>
-              <p class="muted">
-                HGX B300 and HGX B200 platform options for enterprise AI workloads.
-                System configurations and availability require confirmation.
-              </p>
+          <!-- Tabs (Only Blackwell & Hopper) -->
+          <div class="nv-tabs nv-tabs-2" role="tablist" aria-label="NVIDIA GPU Platform Families">
+            <button
+              class="nv-tab is-active"
+              id="nv-tab-blackwell"
+              role="tab"
+              aria-selected="true"
+              aria-controls="nv-panel-blackwell"
+              data-nv-tab="blackwell"
+              type="button"
+            >
+              <span class="nv-tab-title">NVIDIA BLACKWELL</span>
+            </button>
+
+            <button
+              class="nv-tab"
+              id="nv-tab-hopper"
+              role="tab"
+              aria-selected="false"
+              aria-controls="nv-panel-hopper"
+              data-nv-tab="hopper"
+              type="button"
+            >
+              <span class="nv-tab-title">NVIDIA HOPPER</span>
+            </button>
+          </div>
+
+          <!-- Panel: Blackwell (Active by default) -->
+          <div
+            class="nv-panel is-active"
+            id="nv-panel-blackwell"
+            role="tabpanel"
+            aria-labelledby="nv-tab-blackwell"
+            data-nv-panel="blackwell"
+          >
+            <div class="nv-grid">
+              <div class="nv-media">
+                <img
+                  src="images/branding/blackwell.webp"
+                  alt="NVIDIA Blackwell GPU platform"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="nv-content">
+                <h3>NVIDIA BLACKWELL</h3>
+                <p class="nv-desc">
+                  Current-generation GPU platforms delivering high-performance AI
+                  infrastructure for training, inference, and production workloads.
+                  Multiple form factors available, from individual servers to
+                  rack-scale systems.
+                </p>
+                <div class="nv-label">AVAILABLE PLATFORMS</div>
+                <ul class="nv-chips">
+                  <li>GB300 NVL72</li>
+                  <li>HGX B300</li>
+                  <li>HGX B200</li>
+                  <li>RTX PRO 6000</li>
+                </ul>
+                
+              </div>
             </div>
-            <div class="card">
-              <h3>NVIDIA Hopper</h3>
-              <p class="muted">
-                HGX H200 and HGX H100 platform options for AI and HPC workloads.
-                System configurations and availability require confirmation.
-              </p>
+          </div>
+
+          <!-- Panel: Hopper -->
+          <div
+            class="nv-panel"
+            id="nv-panel-hopper"
+            role="tabpanel"
+            aria-labelledby="nv-tab-hopper"
+            data-nv-panel="hopper"
+            hidden
+          >
+            <div class="nv-grid">
+              <div class="nv-media">
+                <img
+                  src="images/branding/Hopper.webp"
+                  alt="NVIDIA Hopper GPU platform"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="nv-content">
+                <h3>NVIDIA HOPPER</h3>
+                <p class="nv-desc">
+                  Proven GPU platforms for AI and HPC workloads, offering reliable
+                  performance for enterprise training, inference and simulation.
+                </p>
+                <div class="nv-label">AVAILABLE PLATFORMS</div>
+                <ul class="nv-chips">
+                  <li>HGX H200</li>
+                  <li>HGX H100</li>
+                  <li>H200 NVL</li>
+                  <li>L40S</li>
+                </ul>
+               
+              </div>
             </div>
           </div>
         </div>
@@ -299,5 +385,37 @@
 
     <script src="js/navigation.js"></script>
     <script src="js/main.js"></script>
+
+    <!-- NVIDIA Platforms Tabs Script -->
+    <script>
+      (function () {
+        var tabs = document.querySelectorAll("[data-nv-tab]");
+        var panels = document.querySelectorAll("[data-nv-panel]");
+        if (!tabs.length || !panels.length) return;
+
+        function activate(name) {
+          tabs.forEach(function (tab) {
+            var isMatch = tab.getAttribute("data-nv-tab") === name;
+            tab.classList.toggle("is-active", isMatch);
+            tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+          });
+          panels.forEach(function (panel) {
+            var isMatch = panel.getAttribute("data-nv-panel") === name;
+            panel.classList.toggle("is-active", isMatch);
+            if (isMatch) {
+              panel.removeAttribute("hidden");
+            } else {
+              panel.setAttribute("hidden", "");
+            }
+          });
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            activate(tab.getAttribute("data-nv-tab"));
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
