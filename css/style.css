@@ -227,10 +227,11 @@ section {
   border-bottom: 1px solid var(--border);
 }
 
+/* 3-column grid: logo | nav (center) | CTA */
 .site-header .wrap {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   min-height: 100px;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -241,7 +242,7 @@ section {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: none;
+  justify-self: start;
   color: var(--navy);
   font-family: var(--font);
   font-size: 1rem;
@@ -264,6 +265,10 @@ section {
   color: var(--white);
   font-size: 0.8rem;
   border-radius: 3px;
+}
+
+.nav {
+  justify-self: center;
 }
 
 .nav-list {
@@ -345,6 +350,10 @@ section {
   color: var(--blue-text);
 }
 
+.header-cta {
+  justify-self: end;
+}
+
 /* ---------- 6. MOBILE MENU ---------- */
 
 .menu-toggle {
@@ -403,6 +412,11 @@ section {
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(3) {
   top: 7px;
   transform: rotate(-45deg);
+}
+
+/* Mobile nav overlay base */
+.nav-overlay {
+  display: none;
 }
 
 /* ---------- 7. LEGACY HERO ---------- */
@@ -1532,21 +1546,123 @@ section.industries {
   }
 
   .wrap {
-    width: calc(100% - 36px);
+    width: calc(100% - 32px);
   }
 
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  /* ---------- HEADER: back to flex for mobile drawer ---------- */
   .site-header .wrap {
-    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 12px;
+  }
+
+  .logo {
+    gap: 8px;
+    font-size: 0.9rem;
   }
 
   .logo img {
-    height: 60px;
+    height: 48px;
   }
 
   .menu-toggle {
     display: grid;
+    width: 42px;
+    height: 42px;
+    flex: none;
   }
 
+  .header-cta {
+    display: none;
+  }
+
+  /* Mobile nav drawer — FULL SCREEN */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--white);
+    border: 0;
+    box-shadow: none;
+    padding: 76px 20px 24px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 60;
+    justify-self: auto;
+  }
+
+  .nav.open {
+    transform: translateX(0);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 4px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dropdown {
+    position: static;
+    display: none;
+    min-width: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 4px 0 8px 16px;
+    background: var(--bg);
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+
+  .nav-item.open .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* Close button inside drawer */
+  .nav-close {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--navy);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 70;
+  }
+
+  /* ---------- TYPOGRAPHY ---------- */
   h1 {
     font-size: clamp(1.75rem, 7vw, 2.2rem);
   }
@@ -1555,6 +1671,7 @@ section.industries {
     font-size: 1.55rem;
   }
 
+  /* ---------- HERO ---------- */
   .hero {
     padding: 48px 0;
   }
@@ -1565,7 +1682,12 @@ section.industries {
   }
 
   .hero2 {
-    padding: 42px 0;
+    padding: 32px 0 36px;
+  }
+
+  .hero2 .wrap {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .hero2-text {
@@ -1574,16 +1696,22 @@ section.industries {
 
   .hero2 h1 {
     font-size: clamp(1.8rem, 8vw, 2.35rem);
+    margin-bottom: 12px;
+  }
+
+  .hero2-text .muted {
+    font-size: 1rem;
   }
 
   .hero2-art {
-    min-height: 280px;
+    min-height: 240px;
   }
 
   .hero2 .actions {
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px;
+    margin-top: 20px;
   }
 
   .hero2 .actions .btn {
@@ -1591,14 +1719,16 @@ section.industries {
     min-height: 48px;
   }
 
+  /* ---------- PROMO CARDS ---------- */
   .promo-row {
     gap: 12px;
+    margin-top: 8px;
   }
 
   .promo {
-    min-height: 125px;
-    padding: 12px;
-    gap: 12px;
+    min-height: 110px;
+    padding: 14px;
+    gap: 14px;
     border-radius: 5px;
     overflow: hidden;
   }
@@ -1606,21 +1736,21 @@ section.industries {
   .promo .img-ph,
   .promo > img:not(.promo-brand) {
     flex: none;
-    width: 92px;
-    min-height: 100px;
+    width: 80px;
+    min-height: 80px;
     padding: 0;
     object-fit: contain;
   }
 
   .promo .img-ph img {
-    max-height: 105px;
+    max-height: 80px;
   }
 
   .promo-brand {
     top: auto;
-    bottom: 9px;
-    right: 10px;
-    width: 40px;
+    bottom: 8px;
+    right: 8px;
+    width: 36px;
     height: auto;
     padding: 2px 4px;
     box-sizing: border-box;
@@ -1632,8 +1762,9 @@ section.industries {
   }
 
   .promo h3 {
-    font-size: 0.98rem;
-    margin-bottom: 7px;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+    line-height: 1.3;
   }
 
   .promo p {
@@ -1641,14 +1772,15 @@ section.industries {
   }
 
   .promo .more {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
   .promo-art {
-    width: 86px;
-    height: 86px;
+    width: 80px;
+    height: 80px;
   }
 
+  /* ---------- GRIDS ---------- */
   .g4,
   .g3,
   .g2,
@@ -1662,7 +1794,7 @@ section.industries {
     grid-template-columns: 1fr;
     max-width: none;
     margin-inline: auto;
-    gap: 32px;
+    gap: 28px;
   }
 
   .cap-img {
@@ -1671,34 +1803,36 @@ section.industries {
   }
 
   .cap-card h3 {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 
   .cap-card p {
-    font-size: 1.02rem;
+    font-size: 0.98rem;
   }
 
   .card {
-    padding: 20px;
+    padding: 18px;
   }
 
+  /* ---------- SPLIT / PDP ---------- */
   .split {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .pdp {
-    padding: 48px 0;
+    padding: 40px 0;
   }
 
   .pdp-grid {
-    gap: 28px;
+    gap: 24px;
   }
 
   .pdp .stage {
     aspect-ratio: 4 / 3;
   }
 
+  /* ---------- FORMS ---------- */
   form {
     grid-template-columns: 1fr;
   }
@@ -1708,29 +1842,46 @@ section.industries {
   }
 
   #about form {
-    padding: 20px;
+    padding: 18px;
   }
 
+  /* ---------- FOOTER ---------- */
   .site-footer {
-    padding-top: 48px;
+    padding-top: 40px;
+    padding-bottom: 20px;
   }
 
   .site-footer .grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .footer-logo {
-    height: 56px;
+    height: 52px;
+    margin-bottom: 12px;
+  }
+
+  .site-footer h4 {
+    margin-bottom: 12px;
+  }
+
+  .site-footer ul {
+    gap: 8px;
   }
 
   .legal {
-    margin-top: 28px;
+    margin-top: 24px;
+    padding-top: 16px;
   }
 
+  /* ---------- GALLERY THUMBS ---------- */
   .thumbs,
   .pthumbs {
     gap: 6px;
+  }
+
+  .pthumbs img {
+    height: 56px;
   }
 }
 
