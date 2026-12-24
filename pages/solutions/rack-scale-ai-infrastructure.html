@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="../../css/style.css" />
     <link rel="stylesheet" href="../../css/components.css" />
     <link rel="stylesheet" href="../../css/responsive.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
 
 <style>
 /* =========================================================
@@ -966,7 +966,50 @@ td:first-child {
 @media (max-width: 1000px) {
   .header-cta { display: none !important; }
 }
+
+/* ---------- Image heights ---------- */
+.hero-image { height: 420px; }
+.overview-image { height: 380px; }
+.architecture-image { height: 320px; }
+.platform-image { height: 320px; }
+.cta-image { height: 340px; }
+
+@media (max-width: 768px) {
+  .hero-image, .overview-image, .architecture-image,
+  .platform-image, .cta-image { height: 260px; }
+}
+
+/* ---------- Mobile: header button hide ---------- */
+@media (max-width: 1000px) {
+  .header-cta { display: none !important; }
+}
+/* ---------- Section shadows remove ---------- */
+section, section::before, section::after,
+section > .container, section > .wrap {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+@media (min-width: 601px) {
+  .gpu-hero-stage {
+    background: url("../../images/infrastructure/bs200-1.webp") center / cover no-repeat !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .gpu-hero-stage::before {
+    background: url("../../images/infrastructure/bs200-1.webp") center / cover no-repeat !important;
+  }
+}
+
+/* ---------- Poppins font ---------- */
+:root { --font: "Poppins", Arial, sans-serif !important; }
+body,
+body *:not(i):not([class*="icon"]):not([class^="fa"]) {
+  font-family: "Poppins", Arial, sans-serif !important;
+}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>

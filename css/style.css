@@ -4,7 +4,7 @@
    Typography: Lato
    Brand: CCSL Blue + Charcoal + Navy
    ========================================================= */
-
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
 /* ---------- 1. DESIGN TOKENS ---------- */
 
 :root {
@@ -24,7 +24,7 @@
   --border-dark: #cbd2da;
   --max: 1200px;
 
-  --font: "Lato", Arial, sans-serif;
+  --font: "Poppins", Arial, sans-serif;
 
   --radius: 4px;
   --radius-card: 6px;
