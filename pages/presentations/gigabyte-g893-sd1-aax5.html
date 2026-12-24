@@ -1,47 +1,123 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>GIGABYTE G893-SD1-AAX5 — Presentation | CCSL</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/responsive.css" />
-    <link rel="stylesheet" href="../../css/presentation.css" />
-  </head>
-  <body>
-    <section id="presentation">
-      <div class="wrap split">
-        <div>
-          <h2>About GIGABYTE G893-SD1-AAX5</h2>
-          <p class="lead">
-            8U Enterprise AI &amp; HPC server on the NVIDIA HGX B200 8-GPU platform with NVIDIA BlueField-3 DPU compatibility.
-          </p>
-          <p>
-            The GIGABYTE G893-SD1-AAX5 integrates 8× NVIDIA B200 SXM GPUs (1,440 GB total GPU memory) with NVIDIA NVLink and NVSwitch at 1,800 GB/s GPU-to-GPU bandwidth, delivering balanced compute and DPU-ready networking in an 8U chassis.
-          </p>
-          <dl class="pres-stats">
-            <div><dt>GPU Memory</dt><dd>1,440 GB Total</dd></div>
-            <div><dt>GPU Bandwidth</dt><dd>1,800 GB/s</dd></div>
-            <div><dt>Power (6+6)</dt><dd>3000 W Titanium</dd></div>
-          </dl>
-          <ul>
-            <li><strong>Compute &amp; Memory:</strong> Dual 4th/5th Gen Intel Xeon Scalable processors on Intel C741 chipset with 32 DDR5 RDIMM slots.</li>
-            <li><strong>Storage &amp; Networking:</strong> 8× 2.5-inch NVMe/SATA bays, 2× M.2 slots, 2× 10GbE, PCIe Gen5 expansion, and NVIDIA BlueField-3 DPU compatibility.</li>
-            <li><strong>Power &amp; Chassis:</strong> 8U rackmount form factor with server cooling configuration and 6+6 3000 W Titanium redundant power supplies.</li>
-          </ul>
-        </div>
-        <figure class="pres-media">
-          <div class="img-ph">
-            <!-- Replace with product presentation image -->
-           <img src="https://www.gigabyte.com/FileUpload/Global/MicroSite/584/innergigabyteimages/G893-SD1-AAX5_ProductOverview_01.jpg">
-          </div>
-          <figcaption>GIGABYTE G893-SD1-AAX5 (8U HGX B200)</figcaption>
-        </figure>
+<div id="presentation">
+<section class="pres">
+  <div class="pres-wrap">
+
+    <!-- Row 1: Overview -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>GIGABYTE G893-SD1-AAX5 — 8U HGX B200 Server</h2>
+        <p>The GIGABYTE G893-SD1-AAX5 is an 8U server built on the NVIDIA HGX B200 8-GPU platform. It pairs 8× NVIDIA HGX B200 SXM GPUs at 180 GB HBM3e each (1,440 GB total) with dual 4th/5th Gen Intel Xeon Scalable processors and 32 DDR5 RDIMM slots for large-scale AI and HPC workloads.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>8× NVIDIA HGX B200 SXM GPUs</strong>
+            180 GB HBM3e per GPU (1,440 GB total) with 1,800 GB/s GPU-to-GPU bandwidth.
+          </li>
+          <li>
+            <strong>NVIDIA NVLink and NVSwitch</strong>
+            High-bandwidth GPU interconnect for multi-GPU workloads.
+          </li>
+          <li>
+            <strong>Dual 4th/5th Gen Intel Xeon Scalable</strong>
+            Intel C741 chipset with 32 DDR5 RDIMM slots.
+          </li>
+          <li>
+            <strong>NVIDIA BlueField-3 DPU compatibility</strong>
+            Enterprise AI and HPC architecture support.
+          </li>
+        </ul>
       </div>
-    </section>
-  </body>
-</html>
+      <div class="pres-media">
+        <img src="../images/b200/b200-7.webp" alt="GIGABYTE G893-SD1-AAX5" />
+      </div>
+    </div>
+
+    <!-- Row 2: Technical Deep Dive -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Technical Deep Dive</h2>
+        <p>The G893-SD1-AAX5 integrates the NVIDIA HGX B200 8-GPU baseboard with GIGABYTE's 8U chassis — storage, expansion and redundant power built around the GPU platform.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>GPU subsystem</strong>
+            8× NVIDIA HGX B200 SXM GPUs.
+          </li>
+          <li>
+            <strong>Memory &amp; interconnect</strong>
+            1,440 GB HBM3e total; NVLink and NVSwitch at 1,800 GB/s GPU-to-GPU.
+          </li>
+          <li>
+            <strong>Storage</strong>
+            8× 2.5-inch NVMe/SATA bays plus 2× M.2.
+          </li>
+          <li>
+            <strong>Power &amp; cooling</strong>
+            6+6 3000 W Titanium PSUs; server cooling configuration.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/b200/b200-8.webp" alt="GIGABYTE G893-SD1-AAX5 architecture" />
+      </div>
+    </div>
+
+    <!-- Row 3: Use Cases -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Use Cases</h2>
+        <p>The G893-SD1-AAX5 is deployed for large-scale AI training, generative AI, high-performance computing and inference workloads where a dense 8-GPU platform is required.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>LLM Training &amp; Inference</strong>
+            Train and serve large language models with sustained GPU performance.
+          </li>
+          <li>
+            <strong>Generative AI</strong>
+            Diffusion, image, video and multimodal models with Blackwell acceleration.
+          </li>
+          <li>
+            <strong>High-Performance Computing</strong>
+            Scientific computing, molecular dynamics and simulation workloads.
+          </li>
+          <li>
+            <strong>Enterprise AI &amp; HPC Architecture</strong>
+            8U rackmount with BlueField-3 DPU compatibility.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/b200/b200-9.webp" alt="GIGABYTE G893-SD1-AAX5 use cases" />
+      </div>
+    </div>
+
+    <!-- Row 4: Deployment & Procurement -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Deployment &amp; Procurement</h2>
+        <p>The G893-SD1-AAX5 is a complete GIGABYTE HGX B200 server. CCSL coordinates sourcing, configuration review, compliance assessment and delivery.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>Facility &amp; rack planning</strong>
+            8U rackmount — plan rack space, airflow and power accordingly.
+          </li>
+          <li>
+            <strong>Networking &amp; expansion</strong>
+            2× 10GbE networking and PCIe Gen5 expansion.
+          </li>
+          <li>
+            <strong>Procurement support</strong>
+            CCSL reviews requirements, configurations and compliance needs.
+          </li>
+          <li>
+            <strong>Power &amp; reliability</strong>
+            6+6 3000 W Titanium PSUs for enterprise-grade redundancy.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/b200/b200-7.webp" alt="GIGABYTE G893-SD1-AAX5 deployment" />
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>

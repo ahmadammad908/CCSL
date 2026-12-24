@@ -13,8 +13,6 @@
 <style>
 /* =========================================================
    CATALOG (NVIDIA HGX H200 Systems)
-   Aligned to CCSL design system: Lato, restrained weights,
-   clean borders, subtle shadows, consistent radii.
    ========================================================= */
 .catalog {
   padding: 32px 24px 64px;
@@ -135,7 +133,7 @@
   .catalog .grid { grid-template-columns: 1fr; }
 }
 
-/* ===== SIMPLE MODERN BANNER (taller hero + larger heading) ===== */
+/* ===== SIMPLE MODERN BANNER ===== */
 .banner {
   background: #07090c;
   color: #fff;
@@ -163,7 +161,6 @@
   line-height: 1.75;
   max-width: 620px;
 }
-/* Hero image: untouched — same wrapper, same 16/10 frame, same 14px radius */
 .banner .media {
   border-radius: 14px;
   overflow: hidden;
@@ -193,7 +190,7 @@
 }
 .banner[hidden] { display: none !important; }
 
-/* ===== DETAIL PAGE: IMAGE SIZE FIX ===== */
+/* ===== DETAIL PAGE ===== */
 .product-block .wrap.split {
   display: grid !important;
   grid-template-columns: 1.2fr 1fr !important;
@@ -291,7 +288,7 @@
   .gallery .thumbs { gap: 8px; }
 }
 
-/* ===== SPECS (unified with section h2 treatment) ===== */
+/* ===== SPECS ===== */
 #product #specs {
   font-family: var(--font, Lato, Arial, sans-serif);
   padding-block: clamp(1.5rem, 4vw, 3.5rem);
@@ -570,7 +567,6 @@ function detail(p) {
   const rows = [
     ["GPU", "8× NVIDIA H200 SXM (HGX H200)"], ["GPU memory", "1,128GB HBM3e total"], ...p.rows,
     ["Cooling", p.cooling], ["Form factor", p.formFactor],
-    ["Warranty and support", '<span class="tag">Pending client approval</span>'],
     ["Product page", `<a href="${p.url}" target="_blank" rel="noopener">View datasheet / product page</a>`],
   ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
   const imgs = (p.images && p.images.length) ? p.images : [p.image];

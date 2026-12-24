@@ -677,7 +677,6 @@ function detail(p) {
   const rows = [
     ...p.rows,
     ["Cooling", p.cooling], ["Form factor", p.formFactor],
-    ["Warranty and support", '<span class="tag">Pending client approval</span>'],
     ["Product page", `<a href="${p.url}" target="_blank" rel="noopener">View datasheet / product page</a>`],
   ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
   const imgs = (p.images && p.images.length) ? p.images : [p.image];

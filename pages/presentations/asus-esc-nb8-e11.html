@@ -1,47 +1,123 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ASUS ESC NB8-E11 — Presentation | CCSL</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/responsive.css" />
-    <link rel="stylesheet" href="../../css/presentation.css" />
-  </head>
-  <body>
-    <section id="presentation">
-      <div class="wrap split">
-        <div>
-          <h2>About ASUS ESC NB8-E11</h2>
-          <p class="lead">
-            10U air-cooled Enterprise AI Factory server built on the NVIDIA Blackwell HGX B200 8-GPU platform.
-          </p>
-          <p>
-            Engineered with dedicated GPU-to-NIC topology and an air-cooled 10U thermal design, the ASUS ESC NB8-E11 combines 8× NVIDIA B200 GPUs (180 GB each, 1,440 GB total) with 1,800 GB/s GPU-to-GPU bandwidth for high-scale AI training and inference.
-          </p>
-          <dl class="pres-stats">
-            <div><dt>GPU Memory</dt><dd>1,440 GB Total</dd></div>
-            <div><dt>GPU Bandwidth</dt><dd>1,800 GB/s</dd></div>
-            <div><dt>Form Factor</dt><dd>10U Air-Cooled</dd></div>
-          </dl>
-          <ul>
-            <li><strong>Compute &amp; Memory:</strong> Dual 4th/5th Gen Intel Xeon Scalable processors paired with 32 DDR5 DIMM slots supporting up to 8 TB RAM.</li>
-            <li><strong>Storage &amp; Expansion:</strong> 10× 2.5-inch hot-swap bays, 2× M.2 drives, 2× 10GbE networking, and up to 11 PCIe slots.</li>
-            <li><strong>Power &amp; Cooling:</strong> Air-cooled 10U chassis equipped with 5+1 3000 W Titanium redundant power supplies.</li>
-          </ul>
-        </div>
-        <figure class="pres-media">
-          <div class="img-ph">
-            <!-- Replace with product presentation image -->
-          <img src="https://dlcdnwebimgs.asus.com/gain/d2edc9b9-d598-41e4-a543-7f62b65a95e7/"/>
-          </div>
-          <figcaption>ASUS ESC NB8-E11 (10U Air-Cooled HGX B200)</figcaption>
-        </figure>
+<div id="presentation">
+<section class="pres">
+  <div class="pres-wrap">
+
+    <!-- Row 1: Overview -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>ASUS ESC NB8-E11 — 10U HGX B200 Server</h2>
+        <p>The ASUS ESC NB8-E11 is a 10U air-cooled server built on the NVIDIA HGX B200 8-GPU platform. It pairs 8× NVIDIA B200 GPUs at 180 GB HBM3e each (1,440 GB total) with dual 4th/5th Gen Intel Xeon processors and up to 8 TB DDR5 for large-scale AI and HPC workloads.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>8× NVIDIA HGX B200 GPUs</strong>
+            180 GB HBM3e per GPU (1,440 GB total) with 1,800 GB/s GPU-to-GPU bandwidth.
+          </li>
+          <li>
+            <strong>Dedicated GPU-to-NIC topology</strong>
+            Optimized data path between GPUs and network interfaces.
+          </li>
+          <li>
+            <strong>Dual 4th/5th Gen Intel Xeon</strong>
+            32 DDR5 DIMM slots, up to 8 TB memory capacity.
+          </li>
+          <li>
+            <strong>10U air-cooled rackmount</strong>
+            Enterprise AI Factory architecture from ASUS.
+          </li>
+        </ul>
       </div>
-    </section>
-  </body>
-</html>
+      <div class="pres-media">
+        <img src="../images/b200/b200-4.webp" alt="ASUS ESC NB8-E11" />
+      </div>
+    </div>
+
+    <!-- Row 2: Technical Deep Dive -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Technical Deep Dive</h2>
+        <p>The ESC NB8-E11 integrates the NVIDIA HGX B200 8-GPU baseboard with ASUS' air-cooled 10U chassis — storage, expansion and redundant power built around the GPU platform.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>GPU subsystem</strong>
+            8× NVIDIA B200 GPUs on the NVIDIA HGX B200 platform.
+          </li>
+          <li>
+            <strong>Memory &amp; interconnect</strong>
+            1,440 GB HBM3e total; NVLink with NVSwitch at 1,800 GB/s GPU-to-GPU.
+          </li>
+          <li>
+            <strong>Storage</strong>
+            10× 2.5-inch hot-swap bays plus 2× M.2.
+          </li>
+          <li>
+            <strong>Power &amp; cooling</strong>
+            5+1 3000 W Titanium PSUs; air-cooled thermal design.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/b200/b200-5.webp" alt="ASUS ESC NB8-E11 architecture" />
+      </div>
+    </div>
+
+    <!-- Row 3: Use Cases -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Use Cases</h2>
+        <p>The ESC NB8-E11 is deployed for large-scale AI training, generative AI, high-performance computing and inference workloads where a dense 8-GPU platform is required.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>LLM Training &amp; Inference</strong>
+            Train and serve large language models with sustained GPU performance.
+          </li>
+          <li>
+            <strong>Generative AI</strong>
+            Diffusion, image, video and multimodal models with Blackwell acceleration.
+          </li>
+          <li>
+            <strong>High-Performance Computing</strong>
+            Scientific computing, molecular dynamics and simulation workloads.
+          </li>
+          <li>
+            <strong>Enterprise AI Factory</strong>
+            10U rackmount form factor with GPU-to-NIC topology for optimized AI infrastructure.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/b200/b200-6.webp" alt="ASUS ESC NB8-E11 use cases" />
+      </div>
+    </div>
+
+    <!-- Row 4: Deployment & Procurement -->
+    <div class="pres-row">
+      <div class="pres-col">
+        <h2>Deployment &amp; Procurement</h2>
+        <p>The ESC NB8-E11 is a complete ASUS HGX B200 server. CCSL coordinates sourcing, configuration review, compliance assessment and delivery.</p>
+        <ul class="pres-bullets">
+          <li>
+            <strong>Facility &amp; rack planning</strong>
+            10U rackmount — plan rack space, airflow and power accordingly.
+          </li>
+          <li>
+            <strong>Networking &amp; expansion</strong>
+            2× 10GbE networking and up to 11 PCIe slots.
+          </li>
+          <li>
+            <strong>Procurement support</strong>
+            CCSL reviews requirements, configurations and compliance needs.
+          </li>
+          <li>
+            <strong>Power &amp; reliability</strong>
+            5+1 3000 W Titanium PSUs for enterprise-grade redundancy.
+          </li>
+        </ul>
+      </div>
+      <div class="pres-media">
+        <img src="../images/b200/b200-4.webp" alt="ASUS ESC NB8-E11 deployment" />
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>

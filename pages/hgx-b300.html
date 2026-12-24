@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>NVIDIA HGX B300 Systems | CCSL</title>
+    <title>HGX B300 Systems | CCSL</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap"
       rel="stylesheet"
@@ -15,9 +15,7 @@
     <link rel="stylesheet" href="../css/presentation.css" />
     <style>
       /* =========================================================
-         CATALOG (NVIDIA HGX B300 Systems)
-         Aligned to CCSL design system: Lato, restrained weights,
-         clean borders, subtle shadows, consistent radii.
+         CATALOG (HGX B300 Systems)
          ========================================================= */
       .catalog {
         padding: 32px 24px 64px;
@@ -166,7 +164,7 @@
         }
       }
 
-      /* ===== SIMPLE MODERN BANNER (matches other catalog pages) ===== */
+      /* ===== SIMPLE MODERN BANNER ===== */
       .banner {
         background: #07090c;
         color: #fff;
@@ -428,7 +426,7 @@
         }
       }
 
-      /* ===== SPECIFICATIONS (unified with section h2 treatment) ===== */
+      /* ===== SPECIFICATIONS ===== */
       #product #specs {
         font-family: var(--font, Lato, Arial, sans-serif);
         padding-block: clamp(1.5rem, 4vw, 3.5rem);
@@ -534,14 +532,14 @@
     <div class="banner">
       <div class="wrap">
         <div class="copy">
-          <h1>NVIDIA HGX B300 Systems</h1>
+          <h1>HGX B300 Systems</h1>
           <p>
             8-GPU Blackwell Ultra servers for enterprise AI and HPC workloads. Built on NVIDIA HGX B300 platforms with 8× B300 SXM GPUs at 288 GB HBM3e each (up to 2.3 TB total) and 5th-generation NVLink with NVSwitch at 1.8 TB/s GPU-to-GPU bandwidth. Air-cooled 8U and 10U rackmount configurations from Supermicro and Aivres pair dual Intel Xeon 6700-series processors, DDR5 memory and PCIe 5.0 expansion with redundant enterprise power — designed for large language model training, generative AI, scientific simulation and high-throughput inference.
           </p>
         </div>
         <div class="media">
           <img
-            src="../images/branding/hero3.webp"
+            src="../images/b300/b300-6.webp"
             alt="NVIDIA HGX B300 8-GPU system"
             loading="eager"
           />
@@ -641,11 +639,8 @@
     <script src="../js/main.js"></script>
     <script>
       /* ===== HGX B300 SYSTEMS =====
-         Two distinct products:
          1. Supermicro SYS-822GS-NB3RT  — 8U air-cooled HGX B300 server
-         2. Aivres KR9288-X3            — 10U air-cooled HGX B300 server
-         All values should be re-verified against the linked datasheet
-         before publication. */
+         2. Aivres KR9288-X3            — 10U air-cooled HGX B300 server */
 
       const item = (brand, model, description, specs = {}, datasheet = "") => ({
         brand,
@@ -690,7 +685,12 @@
         "Supermicro SYS-822GS-NB3RT": {
           sub: "8U air-cooled | 8× HGX B300 · 288 GB HBM3e each (2.3 TB total)",
           note: "8U rackmount air-cooled server built on the NVIDIA HGX B300 platform. Specs below match the linked Supermicro HGX B300 air-cooled datasheet.",
-          image: "../images/branding/hero3.webp",
+          image: "../images/b300/b300-1.webp",
+          gallery: [
+            "../images/b300/b300-1.webp",
+            "../images/b300/b300-2.webp",
+            "../images/b300/b300-6.webp",
+          ],
           rows: [
             ["Reference system SKU", "SYS-822GS-NB3RT"],
             ["Form factor", "8U rackmount, air cooled; enclosure approx. 449 × 356 × 950 mm (17.6 × 13.8 × 37.4 in)"],
@@ -704,14 +704,18 @@
             ["Cooling", "Air cooled; up to 12 heavy-duty fans"],
             ["Power", "6× 6600 W redundant (3+3) Titanium Level (96%)"],
             ["Weight", "Net 119 kg (263 lb); gross 137 kg (302 lb)"],
-            ["Warranty and support", '<span class="tag">Pending client approval</span>'],
             ["Datasheet", pdfLink("https://www.cisco.com/c/dam/en/us/solutions/collateral/global-partners/supermicro/nvidia-hgx-b300-air-cooled-ds.pdf")],
           ],
         },
         "Aivres HGX B300 GPU Server": {
           sub: "KR9288-X3 10U | 8× B300 · Dual Xeon 6740P 48C · 32× 96 GB DDR5",
-          note: "Specs below match the linked Aivres datasheet for KR9288-X3.",
-          image: "../images/branding/hero4copy.webp",
+          note: "The Aivres KR9288-X3 is a 10U rackmount server built around the NVIDIA HGX B300 8-GPU platform, designed for large-scale AI training, generative AI, high-performance computing and inference workloads. It pairs 8× NVIDIA Blackwell Ultra GPUs (up to 1,200 W each, up to 2.3 TB total HBM3e) over NVLink and NVSwitch with dual 48-core Intel Xeon 6740P processors and 32× 96 GB DDR5 ECC REG RDIMM for substantial host-side memory capacity. Storage is provided by 2× 960 GB M.2 NVMe SSDs and 8× 3.84 TB 2.5-inch U.2 NVMe SSDs, and the platform is air-cooled with redundant enterprise power. Specs below match the linked Aivres datasheet for KR9288-X3.",
+          image: "../images/b300/b300-4.webp",
+          gallery: [
+            "../images/b300/b300-4.webp",
+            "../images/b300/b300-5.webp",
+            "../images/b300/b300-3.webp",
+          ],
           rows: [
             ["Reference system model", "KR9288-X3 10U"],
             ["Form factor", "10U rack server (447 mm H × 440 mm W × 890 mm D)"],
@@ -723,16 +727,13 @@
             ["Networking", "See datasheet / configuration options"],
             ["Cooling", "Air-cooled platform"],
             ["Warranty (datasheet)", "3-year labour / parts terms as stated on datasheet; 3-year on-site NBD service listed on sheet"],
-            ["CCSL commercial terms", '<span class="tag">Pending client approval</span>'],
           ],
         },
       };
 
-      const GALLERY = {};
-
       const IMAGES = {
-        "Supermicro SYS-822GS-NB3RT": "../images/branding/hero3.webp",
-        "Aivres HGX B300 GPU Server": "../images/branding/hero4copy.webp",
+        "Supermicro SYS-822GS-NB3RT": "../images/b300/b300-6.webp",
+        "Aivres HGX B300 GPU Server": "../images/b300/b300-4.webp",
       };
 
       const LABELS = {
@@ -805,7 +806,7 @@
         const main = d.image
           ? `<div class="img-ph main-img has-img" style="min-height:340px"><img src="${d.image}" alt="${p.model}"></div>`
           : `<div class="img-ph main-img" style="min-height:340px">Image pending</div>`;
-        const photos = [d.image, ...(GALLERY[p.model] || [])].filter(Boolean);
+        const photos = (d.gallery && d.gallery.length) ? d.gallery : [d.image].filter(Boolean);
         const thumbs = photos.length
           ? `<div class="pthumbs">${photos
               .map(
@@ -880,7 +881,7 @@
         document.querySelector(".banner").hidden = false;
         $("product").hidden = true;
         document.querySelector("main.catalog").hidden = false;
-        document.title = "NVIDIA HGX B300 Systems | CCSL";
+        document.title = "HGX B300 Systems | CCSL";
         $("view").innerHTML = cards();
       }
 

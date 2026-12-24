@@ -16,8 +16,6 @@
     <style>
       /* =========================================================
          CATALOG (NVIDIA HGX B200 Systems)
-         Aligned to CCSL design system: Lato, restrained weights,
-         clean borders, subtle shadows, consistent radii.
          ========================================================= */
       .catalog {
         padding: 32px 24px 64px;
@@ -166,7 +164,7 @@
         }
       }
 
-      /* ===== SIMPLE MODERN BANNER (matches other catalog pages) ===== */
+      /* ===== SIMPLE MODERN BANNER ===== */
       .banner {
         background: #07090c;
         color: #fff;
@@ -428,7 +426,7 @@
         }
       }
 
-      /* ===== SPECIFICATIONS (unified with section h2 treatment) ===== */
+      /* ===== SPECIFICATIONS ===== */
       #product #specs {
         font-family: var(--font, Lato, Arial, sans-serif);
         padding-block: clamp(1.5rem, 4vw, 3.5rem);
@@ -695,8 +693,8 @@
       const PAGE = {
         "Supermicro GPU SuperServer SYS-822GS-NBRT": {
           sub: "8U air-cooled | 8× B200 · 180 GB each (1,440 GB total)",
-          note: "NVIDIA HGX B200 8-GPU platform with NVIDIA NVLink with NVSwitch, Dual Intel Xeon 6700/6500 series processors, and air-cooled 8U rackmount design.",
-          image: "../images/infrastructure/bs200-2.webp",
+          note: "The Supermicro SYS-822GS-NBRT is an 8U rackmount GPU server built on the NVIDIA HGX B200 8-GPU platform, designed for large-scale AI training, generative AI, high-performance computing and high-throughput inference workloads. It integrates 8× NVIDIA B200 SXM GPUs at 180 GB HBM3e each (1,440 GB total) connected over NVIDIA NVLink with NVSwitch at up to 1,800 GB/s GPU-to-GPU bandwidth, paired with dual Intel Xeon 6700/6500 series processors, 32 DDR5 ECC RDIMM slots (up to 8 TB), 8× E1.S NVMe bays plus 2× M.2 storage, PCIe 5.0 expansion, 2× 10GbE networking and 6× 6600 W redundant Titanium power supplies in an air-cooled 8U chassis with up to 12 heavy-duty fans. Specs below match the linked Supermicro HGX B200 datasheet.",
+          image: "../images/b200/b200-1.webp",
           rows: [
             ["GPU", "8× B200 SXM6"],
             ["GPU memory", "1,440GB total"],
@@ -709,14 +707,13 @@
             ["Power supply", "6× 6600W redundant"],
             ["Cooling", "Air-cooled"],
             ["Form factor", "8U"],
-            ["Warranty and support", '<span class="tag">Pending client approval</span>'],
             ["Datasheet", pdfLink("https://www.supermicro.com/en/products/system/datasheet/sys-822gs-nbrt?utm_source=chatgpt.com")],
           ],
         },
         "ASUS ESC NB8-E11": {
           sub: "10U air-cooled | 8× NVIDIA B200 · 180 GB each (1,440 GB total)",
-          note: "NVIDIA Blackwell HGX B200 8-GPU platform with 1,800GB/s GPU-to-GPU bandwidth, dedicated GPU-to-NIC topology, air-cooled thermal design, and Enterprise AI Factory architecture.",
-          image: "../images/infrastructure/bs200.webp",
+          note: "The ASUS ESC NB8-E11 is a 10U air-cooled server built on the NVIDIA HGX B200 8-GPU platform, designed for large-scale AI training, generative AI, high-performance computing and high-throughput inference workloads. It integrates 8× NVIDIA B200 GPUs with 180 GB HBM3e each (1,440 GB total) connected over NVIDIA NVLink with NVSwitch at up to 1,800 GB/s GPU-to-GPU bandwidth, paired with dual 4th/5th Gen Intel Xeon processors, 32 DDR5 DIMM slots (up to 8 TB), 10× 2.5-inch hot-swap bays plus 2× M.2 storage, up to 11 PCIe slots, 2× 10GbE networking and 5+1 3000 W Titanium power supplies in an air-cooled 10U chassis. The platform features a dedicated GPU-to-NIC topology and ASUS Enterprise AI Factory architecture for optimized AI infrastructure deployments. Specs below match the linked ASUS ESC NB8-E11 datasheet.",
+          image: "../images/b200/b200-4.webp",
           rows: [
             ["GPU", "8× NVIDIA B200"],
             ["GPU memory", "1,440GB total"],
@@ -730,14 +727,13 @@
             ["Power supply", "5+1 3000W Titanium"],
             ["Cooling", "Air-cooled"],
             ["Form factor", "10U"],
-            ["Warranty and support", '<span class="tag">Pending client approval</span>'],
             ["Datasheet", pdfLink("https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NB8-E11/DataSheet/DataSheet_ESC_NB8-E11_20250529.pdf?utm_source=chatgpt.com")],
           ],
         },
         "GIGABYTE G893-SD1-AAX5": {
           sub: "8U | 8× NVIDIA HGX B200 SXM · 1,800 GB/s GPU-to-GPU",
-          note: "NVIDIA HGX B200 8-GPU platform with NVIDIA NVLink and NVSwitch, Dual Intel Xeon Scalable processors, and compatibility with NVIDIA BlueField-3 DPUs for Enterprise AI and HPC architecture.",
-          image: "../images/infrastructure/bs200-1.webp",
+          note: "The GIGABYTE G893-SD1-AAX5 is an 8U rackmount GPU server built on the NVIDIA HGX B200 8-GPU platform, designed for large-scale AI training, generative AI, high-performance computing and high-throughput inference workloads. It integrates 8× NVIDIA HGX B200 SXM GPUs at 180 GB HBM3e each (1,440 GB total) connected over NVIDIA NVLink with NVSwitch at up to 1,800 GB/s GPU-to-GPU bandwidth, paired with dual 4th/5th Gen Intel Xeon Scalable processors on the Intel C741 chipset, 32 DDR5 RDIMM slots, 8× 2.5-inch NVMe/SATA storage bays plus 2× M.2, PCIe Gen5 expansion, 2× 10GbE networking and 6+6 3000 W Titanium power supplies in an 8U server cooling configuration. The platform is compatible with NVIDIA BlueField-3 DPUs for Enterprise AI and HPC architecture deployments. Specs below match the linked GIGABYTE G893-SD1-AAX5 datasheet.",
+          image: "../images/b200/b200-7.webp",
           rows: [
             ["GPU", "8× NVIDIA HGX B200"],
             ["GPU memory", "1,440GB total"],
@@ -751,13 +747,25 @@
             ["Power supply", "6+6 3000W Titanium"],
             ["Cooling", "Server cooling configuration"],
             ["Form factor", "8U"],
-            ["Warranty and support", '<span class="tag">Pending client approval</span>'],
             ["Datasheet", pdfLink("https://download.gigabyte.com/FileList/DataSheet/g893-sd1-aax5_datasheet_v1.0.pdf?utm_source=chatgpt.com")],
           ],
         },
       };
 
-      const GALLERY = {};
+      const GALLERY = {
+        "Supermicro GPU SuperServer SYS-822GS-NBRT": [
+          "../images/b200/b200-2.webp",
+          "../images/b200/b200-3.webp",
+        ],
+        "ASUS ESC NB8-E11": [
+          "../images/b200/b200-5.webp",
+          "../images/b200/b200-6.webp",
+        ],
+        "GIGABYTE G893-SD1-AAX5": [
+          "../images/b200/b200-8.webp",
+          "../images/b200/b200-9.webp",
+        ],
+      };
 
       const IMAGES = {
         "Supermicro GPU SuperServer SYS-822GS-NBRT":
