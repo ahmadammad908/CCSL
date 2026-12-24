@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Storage Systems | CCSL</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+<link rel="stylesheet" href="../css/presentation.css" />
+<style>
+/* =========================================================
+   GLOBAL SAFETY
+   ========================================================= */
+html, body { max-width: 100%; overflow-x: hidden; }
+img { max-width: 100%; height: auto; }
+
+/* =========================================================
+   CATALOG (Storage Systems)
+   ========================================================= */
+.catalog {
+  padding: 32px 24px 64px;
+}
+.catalog h1 {
+  margin-bottom: 4px;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.catalog .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.catalog button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border-dark, #dde2e7);
+  background: var(--white, #fff);
+  border-radius: var(--radius, 4px);
+  padding: 9px 14px;
+  color: var(--navy, #1b1d21);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.catalog .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.catalog .card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #e1e5e9);
+  border-radius: var(--radius-card, 6px);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04));
+  transition: border-color 0.2s ease;
+}
+.catalog .card:hover {
+  border-color: var(--blue, #0079cc);
+}
+.catalog .card h3,
+.catalog .card p {
+  margin: 0;
+}
+.catalog .card button {
+  margin-top: auto;
+  border-color: var(--blue, #0079cc);
+  color: var(--blue-text, #0079cc);
+  font-weight: 700;
+}
+.catalog .card button:hover {
+  background: var(--blue, #0079cc);
+  border-color: var(--blue-hover, #0068b5);
+  color: var(--white, #fff);
+}
+.catalog .ph {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--bg, #f4f6f8);
+  border-bottom: 1px solid var(--border, #e1e5e9);
+  overflow: hidden;
+}
+.catalog .ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.catalog .card .body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 20px;
+}
+.catalog .card .meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--blue-text, #0079cc);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.catalog .card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy, #1b1d21);
+}
+.catalog .card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--slate, #647180);
+}
+.catalog .chips {
+  margin: 0;
+}
+.catalog .chips li {
+  background: var(--bg, #f4f6f8);
+  border-color: var(--border, #e1e5e9);
+  color: var(--navy, #1b1d21);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+@media (max-width: 900px) {
+  .catalog .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .catalog { padding: 24px 16px 48px; }
+  .catalog .grid { grid-template-columns: 1fr; gap: 20px; }
+  .catalog .card .body { padding: 16px; }
+  .catalog .card h3 { font-size: 1.05rem; }
+  .catalog .card p { font-size: 0.9rem; line-height: 1.6; }
+}
+
+/* =========================================================
+   HERO (refined spacing, transparent image)
+   ========================================================= */
+.banner {
+  background: #07090c;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.banner .wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 64px;
+  padding-block: 88px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.banner .copy h1 {
+  color: #fff;
+  margin: 0 0 18px;
+  font-size: clamp(2.3rem, 4.2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.banner .copy p {
+  margin: 0;
+  color: #9fb0bf;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  max-width: 560px;
+}
+.banner .media {
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.banner .media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  mix-blend-mode: lighten;
+}
+@media (max-width: 900px) {
+  .banner .wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-block: 64px;
+    padding-inline: 20px;
+    text-align: left;
+  }
+  .banner .copy p { max-width: none; }
+  .banner .media { order: 2; }
+  .banner .copy { order: 1; }
+  .banner .media img { max-height: 340px; }
+}
+@media (max-width: 600px) {
+  .banner .wrap {
+    padding-block: 44px;
+    gap: 28px;
+    padding-inline: 16px;
+  }
+  .banner .copy h1 {
+    font-size: 1.85rem;
+    line-height: 1.12;
+    margin-bottom: 12px;
+    letter-spacing: -0.015em;
+  }
+  .banner .copy p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+  .banner .media img { max-height: 240px; }
+}
+@media (max-width: 380px) {
+  .banner .copy h1 { font-size: 1.6rem; }
+  .banner .media img { max-height: 200px; }
+}
+.banner[hidden] { display: none !important; }
+
+/* =========================================================
+   DETAIL PAGE
+   ========================================================= */
+.product-block .wrap.split {
+  display: grid !important;
+  grid-template-columns: 1.2fr 1fr !important;
+  gap: 2rem !important;
+  align-items: start;
+}
+.product-block .gallery {
+  width: 100%;
+  min-width: 0;
+}
+.product-block .main-img {
+  overflow: hidden;
+  border-radius: var(--radius-card, 6px);
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--bg, #f4f6f8);
+  width: 100%;
+  border: 1px solid var(--border, #e1e5e9);
+}
+.product-block .main-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-card, 6px);
+}
+.gallery .thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.gallery .thumbs button {
+  padding: 0;
+  border: 1px solid var(--border, #e1e5e9);
+  border-radius: var(--radius-card, 6px);
+  overflow: hidden;
+  background: var(--white, #fff);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gallery .thumbs button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery .thumbs button:hover {
+  border-color: var(--blue, #0079cc);
+}
+.gallery .thumbs button.active {
+  border-color: var(--blue, #0079cc);
+  box-shadow: 0 0 0 1px var(--blue, #0079cc);
+}
+.product-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 20px;
+}
+.product-block .product-title {
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  word-wrap: break-word;
+  margin: 0 0 8px;
+}
+.product-sub {
+  margin: 0 0 14px;
+  color: var(--blue-text, #0079cc);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.crumbs {
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--slate, #647180);
+  word-break: break-word;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (max-width: 980px) {
+  .product-block .wrap.split {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+  }
+}
+@media (max-width: 640px) {
+  .crumbs {
+    font-size: 0.82rem;
+    padding-inline: 16px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.4rem;
+  }
+  .product-block .wrap.split {
+    gap: 1.5rem !important;
+  }
+  .product-actions {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .product-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .product-block .product-title { font-size: 1.5rem; }
+  .product-block .main-img { border-radius: var(--radius, 4px); }
+  .gallery .thumbs { gap: 8px; margin-top: 8px; }
+  .product-sub { font-size: 0.9rem; }
+}
+
+/* =========================================================
+   INQUIRY FORM
+   ========================================================= */
+form[data-inquiry] {
+  display: grid;
+  gap: 1rem;
+}
+form[data-inquiry] label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy, #1b1d21);
+}
+form[data-inquiry] input,
+form[data-inquiry] textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--navy, #1b1d21);
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #e1e5e9);
+  border-radius: var(--radius, 4px);
+  box-sizing: border-box;
+}
+form[data-inquiry] textarea { resize: vertical; min-height: 96px; }
+form[data-inquiry] .full { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  form[data-inquiry] { gap: 0.85rem; }
+  form[data-inquiry] input,
+  form[data-inquiry] textarea { font-size: 1rem; }
+}
+
+/* =========================================================
+   SPECS
+   ========================================================= */
+#product #specs {
+  font-family: var(--font, Lato, Arial, sans-serif);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+#product #specs h2 {
+  position: relative;
+  padding-bottom: 15px;
+  margin: 0 0 32px;
+  color: var(--navy, #1b1d21);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+#product #specs h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  background: var(--blue, #0079cc);
+}
+#product #specs .table-scroll {
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #e1e5e9);
+  border-radius: var(--radius-card, 6px);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.04));
+  overflow-x: auto;
+}
+#product #specs table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#product #specs tr + tr {
+  border-top: 1px solid var(--border, #e1e5e9);
+}
+#product #specs th,
+#product #specs td {
+  border: 0;
+  background: transparent;
+  padding: 1rem clamp(0.9rem, 2vw, 1.5rem);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#product #specs th {
+  width: 30%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy, #1b1d21);
+}
+#product #specs td {
+  line-height: 1.65;
+  color: var(--text, #303b48);
+}
+#product #specs td a {
+  font-weight: 700;
+  color: var(--blue-text, #0079cc);
+}
+@media (max-width: 640px) {
+  #product #specs h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  #product #specs .table-scroll { overflow-x: visible; }
+  #product #specs table,
+  #product #specs tbody,
+  #product #specs tr,
+  #product #specs th,
+  #product #specs td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #product #specs tr {
+    padding: 0.85rem 1rem;
+  }
+  #product #specs tr + tr { border-top: 1px solid var(--border, #e1e5e9); }
+  #product #specs th,
+  #product #specs td { padding: 0; }
+  #product #specs th {
+    width: auto;
+    margin-bottom: 0.25rem;
+    font-size: 0.72rem;
+    line-height: 1.6;
+  }
+  #product #specs td { font-size: 0.92rem; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="banner">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Storage Systems</h1>
+      <p>Enterprise all-flash and high-capacity storage servers for data centers, software-defined storage, HPC and AI infrastructure. Featuring PCIe 5.0 E3.S NVMe, high-density U.2/U.3 NVMe expansion, and 4U SAS/SATA hybrid storage platforms — built for high-speed, low-latency data access and scalable capacity.</p>
+    </div>
+    <div class="media">
+      <img src="../images/storage/banner.webp" alt="Storage server" loading="eager" />
+    </div>
+  </div>
+</div>
+
+<main id="product" hidden>
+  <div class="wrap crumbs">
+    <a href="../index.html">Home</a> / <a id="back" href="#">Storage Systems</a> / <span id="product-crumb"></span>
+  </div>
+  <div id="product-view"></div>
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Procurement inquiry</h2>
+        <p class="muted">Tell us the quantity, location and timeline for your storage deployment, and share any configuration or networking requirements you already have.</p>
+        <p class="muted">Our team will assess your requirements, review the configuration and compliance needs, and coordinate sourcing and delivery with you.</p>
+      </div>
+      <div>
+        <form data-inquiry novalidate aria-label="Procurement inquiry">
+          <label>Name<input name="name" required autocomplete="name" /><span class="err"></span></label>
+          <label>Company<input name="company" required autocomplete="organization" /><span class="err"></span></label>
+          <label>Business email<input type="email" name="email" required autocomplete="email" /><span class="err"></span></label>
+          <label>Quantity<input name="qty" inputmode="numeric" required /><span class="err"></span></label>
+          <label class="full">Product or infrastructure requirement<input name="req" required /><span class="err"></span></label>
+          <label>Deployment country or location<input name="loc" required /><span class="err"></span></label>
+          <label>Required delivery timeframe<input name="time" required /><span class="err"></span></label>
+          <label class="full">Additional technical or compliance notes<textarea name="notes" rows="4"></textarea></label>
+          <div class="full"><button class="btn" type="submit">Submit requirement</button></div>
+          <p class="form-status full" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="wrap catalog">
+  <div class="layout"><div><div id="view"></div></div></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../js/navigation.js"></script>
+<script src="../js/main.js"></script>
+<script>
+/* ===== STORAGE SYSTEMS ONLY ===== */
+const TBC = "To be confirmed with vendor";
+const PRODUCTS = [
+  {
+    brand: "Supermicro",
+    model: "Supermicro SSG-122B-NE316R",
+    title: "1U All-Flash E3.S NVMe Storage Server",
+    description: "High-performance all-flash storage server designed for enterprise data centers, software-defined storage, high-performance computing and AI infrastructure. Its 1U rackmount architecture supports 16 hot-swap E3.S NVMe drives with PCIe 5.0 connectivity, delivering high-speed storage access and low-latency performance.",
+    short: "1U all-flash server with 16 hot-swap E3.S NVMe bays and PCIe 5.0 connectivity for low-latency enterprise storage.",
+    formFactor: "1U Rackmount",
+    cooling: "OEM configuration",
+    image: "../images/storage/storage-1.webp",
+    images: [
+      "../images/storage/storage-1.webp",
+      "../images/storage/storage-2.webp",
+      "../images/storage/storage-3.webp",
+    ],
+    url: "https://www.supermicro.com/en/products/system/datasheet/ssg-122b-ne316r",
+    rows: [
+      ["Form factor", "1U Rackmount"],
+      ["Drive bays", "16 hot-swap E3.S"],
+      ["Storage technology", "NVMe SSD"],
+      ["Interface", "PCIe 5.0"],
+      ["Processor", "Dual Intel Xeon 6"],
+      ["Memory", "Up to 4TB DDR5"],
+      ["Memory slots", "32 DIMM"],
+      ["Networking", "Up to 2 OCP 3.0 AIOM"],
+      ["Expansion", "PCIe 5.0 x16"],
+      ["Power supply", "2 × 2000W redundant"],
+    ],
+  },
+  {
+    brand: "Supermicro",
+    model: "Supermicro SSG-136R-4MU32JBF",
+    title: "1U High-Density NVMe Storage Enclosure",
+    description: "High-density all-flash storage enclosure designed for enterprise storage expansion and data-intensive infrastructure. Featuring 32 hot-swap U.2/U.3 NVMe drive bays in a compact 1U rackmount design, it provides scalable storage connectivity for compatible host systems and enterprise deployments.",
+    short: "1U high-density enclosure with 32 hot-swap U.2/U.3 NVMe bays for scalable storage expansion.",
+    formFactor: "1U Rackmount",
+    cooling: "OEM configuration",
+    image: "../images/storage/storage-4.webp",
+    images: [
+      "../images/storage/storage-4.webp",
+      "../images/storage/storage-5.webp",
+      "../images/storage/storage-6.webp",
+    ],
+    url: "https://www.supermicro.com/en/products/system/datasheet/ssg-136r-4mu32jbf",
+    rows: [
+      ["Form factor", "1U Rackmount"],
+      ["Drive bays", "32 hot-swap"],
+      ["Drive type", "2.5-inch U.2/U.3"],
+      ["Storage technology", "NVMe SSD"],
+      ["Interface", "PCIe Gen4"],
+      ["Expansion slots", "2 PCIe Gen4 x16"],
+      ["Networking", "2 × 1GbE"],
+      ["Power supply", "2 × 1000W redundant"],
+      ["Management", "IPMI"],
+      ["Application", "NVMe Storage Expansion"],
+    ],
+  },
+  {
+    brand: "Supermicro",
+    model: "Supermicro SSG-641E-E1CR24H",
+    title: "4U High-Capacity Enterprise Storage Server",
+    description: "High-capacity enterprise storage server designed for data centers, corporate databases, high-performance computing and enterprise storage infrastructure. Its 4U rackmount architecture supports 24 hot-swap SAS/SATA drive bays, optional NVMe storage and redundant power supplies, providing flexible storage capacity for demanding enterprise environments.",
+    short: "4U storage server with 24 hot-swap SAS/SATA bays, optional NVMe and redundant power for enterprise workloads.",
+    formFactor: "4U Rackmount",
+    cooling: "5 hot-swap fans",
+    image: "../images/storage/storage-7.webp",
+    images: [
+      "../images/storage/storage-7.webp",
+      "../images/storage/storage-8.webp",
+      "../images/storage/storage-9.webp",
+    ],
+    url: "https://www.supermicro.com/en/products/system/storage/4u/ssg-641e-e1cr24h",
+    rows: [
+      ["Form factor", "4U Rackmount"],
+      ["Processor", "Dual Intel Xeon Scalable"],
+      ["Generation", "4th / 5th Gen"],
+      ["Memory", "Up to 4TB DDR5 ECC RDIMM"],
+      ["Memory slots", "16 DIMM"],
+      ["Front drive bays", "24 × 3.5-inch SAS/SATA"],
+      ["Rear drive bays", "2 × 2.5-inch SATA"],
+      ["NVMe", "2 × M.2 NVMe"],
+      ["Networking", "2 × 10GbE"],
+      ["Management", "IPMI 2.0"],
+      ["RAID", "Broadcom 3908 hardware RAID"],
+      ["Cooling", "5 hot-swap fans"],
+      ["Power supply", "2 × 1200W redundant Titanium"],
+    ],
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function cards() {
+  return `<div class="grid">${PRODUCTS.map((p, i) => `
+    <article class="card">
+      <div class="ph"><img src="${p.image}" alt="${p.model}" loading="lazy" /></div>
+      <div class="body">
+        <span class="meta">${p.brand} · Storage</span>
+        <h3>${p.model}</h3>
+        <p><strong>${p.title}</strong></p>
+        <p>${p.short || p.description}</p>
+        <ul class="chips"><li>Form factor: ${p.formFactor}</li><li>Bays: ${p.rows.find(r => r[0].toLowerCase().includes("drive bays"))?.[1] || "—"}</li></ul>
+        <button type="button" data-id="${i}">View details</button>
+      </div>
+    </article>`).join("")}</div>`;
+}
+
+let active = "";
+function loadPresentation(name) {
+  active = name;
+  fetch(`presentations/${name}.html`)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((html) => {
+      const slot = $("presentation-slot");
+      const section = new DOMParser().parseFromString(html, "text/html").querySelector("#presentation");
+      if (slot && section && active === name) slot.innerHTML = section.outerHTML;
+    })
+    .catch(() => {});
+}
+
+function detail(p) {
+  document.querySelector(".banner").hidden = true;
+  document.querySelector("main.catalog").hidden = true;
+  $("product").hidden = false;
+  $("product-crumb").textContent = p.model;
+  document.title = p.model + " | CCSL";
+  const rows = [
+    ...p.rows,
+    ["Cooling", p.cooling], ["Form factor", p.formFactor],
+    ["Warranty and support", '<span class="tag">Pending client approval</span>'],
+    ["Product page", `<a href="${p.url}" target="_blank" rel="noopener">View datasheet / product page</a>`],
+  ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  const imgs = (p.images && p.images.length) ? p.images : [p.image];
+  const thumbs = imgs.map((src, i) => `
+    <button type="button" class="thumb${i === 0 ? " active" : ""}" data-src="${src}" aria-label="View image ${i + 1}">
+      <img src="${src}" alt="${p.model} image ${i + 1}" loading="lazy" />
+    </button>`).join("");
+  $("product-view").innerHTML = `
+    <div class="product-block">
+      <section>
+        <div class="wrap split">
+          <div class="gallery">
+            <div class="main-img"><img id="gallery-main" src="${imgs[0]}" alt="${p.model}" /></div>
+            <div class="thumbs">${thumbs}</div>
+          </div>
+          <div>
+            <h1 class="product-title">${p.model}</h1>
+            <p class="product-sub">${p.title}</p>
+            <p class="muted">${p.description}</p>
+            <div class="product-actions">
+              <a class="btn" href="../index.html#quote">Request a Quotation</a>
+              <a class="btn ghost" id="view-specs" href="#specs">View Specifications</a>
+              <a class="btn ghost" href="${p.url}" target="_blank" rel="noopener">View datasheet</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="alt" id="specs">
+        <div class="wrap">
+          <h2>Specifications</h2>
+          <div class="table-scroll"><table><tbody>${rows}</tbody></table></div>
+        </div>
+      </section>
+      <div id="presentation-slot"></div>
+    </div>`;
+  loadPresentation(slug(p.model));
+  $("view-specs").onclick = (e) => {
+    e.preventDefault();
+    $("specs").scrollIntoView({ behavior: "smooth" });
+  };
+  const main = $("gallery-main");
+  const thumbWrap = document.querySelector(".gallery .thumbs");
+  if (thumbWrap && main) {
+    thumbWrap.addEventListener("click", (e) => {
+      const b = e.target.closest(".thumb");
+      if (!b) return;
+      main.src = b.dataset.src;
+      thumbWrap.querySelectorAll(".thumb").forEach((t) => t.classList.remove("active"));
+      b.classList.add("active");
+    });
+  }
+  scrollTo(0, 0);
+}
+
+function route() {
+  const p = PRODUCTS.find((x) => "#p/" + slug(x.model) === location.hash);
+  if (p) return detail(p);
+  document.querySelector(".banner").hidden = false;
+  $("product").hidden = true;
+  document.querySelector("main.catalog").hidden = false;
+  document.title = "Storage Systems | CCSL";
+  $("view").innerHTML = cards();
+}
+
+$("view").onclick = (e) => {
+  const b = e.target.closest("[data-id]");
+  if (b) location.hash = "p/" + slug(PRODUCTS[+b.dataset.id].model);
+};
+$("back").onclick = (e) => { e.preventDefault(); location.hash = ""; };
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

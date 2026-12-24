@@ -12,8 +12,8 @@
       ['GB300 Rack-Scale Systems', '../pages/GB300-systems.html'],
       ['Enterprise GPU Accelerators', '../pages/enterprise-gpu-accelerators.html'],
       ['Networking', '../pages/networking.html'],
-      // ['Storage', 'pages/catalog.html#storage'],
-      // ['Associated Server Components', 'pages/catalog.html#components']
+      ['Storage', '../pages/storage.html'],
+      ['Associated Server Components', '../pages/server-components.html']
     ]],
     ['Company', [
       ['Contact Us', 'index.html#contact']
