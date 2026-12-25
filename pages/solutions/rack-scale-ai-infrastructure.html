@@ -2,24 +2,21 @@
 <html lang="en" data-root="../../">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 
 <title>Rack-Scale AI Infrastructure | CCSL</title>
 <meta name="description" content="Explore enterprise rack-scale AI infrastructure, NVIDIA GPU platforms, high-speed interconnects, liquid cooling, power distribution and large-scale AI computing procurement with CCSL.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/components.css" />
-    <link rel="stylesheet" href="../../css/responsive.css" />
-    <link rel="stylesheet" href="../../css/style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/components.css" />
+<link rel="stylesheet" href="../../css/responsive.css" />
+<link rel="stylesheet" href="../../css/style.css" />
 
 <style>
 /* =========================================================
    CCSL - CORPORATE ENTERPRISE DESIGN SYSTEM
-   Design direction: Microway-inspired enterprise aesthetic
-   Typography: Lato
-   Brand: CCSL Blue + Charcoal + Navy
    ========================================================= */
 
 :root {
@@ -39,13 +36,10 @@
   --border-dark: #cbd2da;
   --max: 1200px;
 
-  --font: "Lato", Arial, sans-serif;
+  --font: "Poppins", Arial, sans-serif;
 
   --radius: 4px;
   --radius-card: 6px;
-
-  --shadow-sm: none;
-  --shadow-md: none;
 
   --section-space: 72px;
 }
@@ -61,6 +55,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
+  overflow-x: hidden;
 }
 
 body {
@@ -73,6 +68,8 @@ body {
   letter-spacing: 0.012em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 img {
@@ -114,12 +111,7 @@ p {
 
 /* ---------- TYPOGRAPHY ---------- */
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font);
   color: var(--navy);
   font-weight: 700;
@@ -213,31 +205,22 @@ section {
   gap: 8px;
   padding: 12px 22px;
   min-height: 46px;
-
   background: var(--blue);
   color: var(--white);
-
   border: 1px solid var(--blue);
   border-radius: var(--radius);
-
   font-family: var(--font);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0;
   text-transform: none;
-
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-
   box-shadow: none;
   text-shadow: none;
-
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn:hover {
@@ -317,7 +300,8 @@ section {
 }
 
 .hero-image {
-  min-height: 390px;
+  height: 420px;
+  min-height: 320px;
   background: #e5edf3;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -325,7 +309,7 @@ section {
   box-shadow: none;
 }
 
-/* ---------- IMAGE PLACEHOLDER ---------- */
+/* ---------- IMAGE PLACEHOLDER (FIXED) ---------- */
 
 .image-placeholder {
   width: 100%;
@@ -364,12 +348,11 @@ section {
 }
 
 .image-placeholder img {
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
-  object-fit: cover;
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   box-shadow: none;
 }
 
@@ -391,7 +374,8 @@ section {
 }
 
 .overview-image {
-  min-height: 350px;
+  height: 380px;
+  min-height: 320px;
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: none;
@@ -472,7 +456,8 @@ section {
 }
 
 .architecture-image {
-  min-height: 290px;
+  height: 320px;
+  min-height: 260px;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: none;
@@ -521,7 +506,8 @@ section {
 }
 
 .platform-image {
-  height: 300px;
+  height: 320px;
+  min-height: 260px;
   overflow: hidden;
   box-shadow: none;
 }
@@ -662,6 +648,7 @@ section {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -781,7 +768,8 @@ td:first-child {
 }
 
 .cta-image {
-  min-height: 320px;
+  height: 340px;
+  min-height: 280px;
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: none;
@@ -816,7 +804,9 @@ td:first-child {
   transform: translateY(0);
 }
 
-/* ---------- RESPONSIVE ---------- */
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 1000px) {
   .hero-grid,
@@ -833,6 +823,10 @@ td:first-child {
   .deployment-grid,
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-cta {
+    display: none !important;
   }
 }
 
@@ -859,39 +853,79 @@ td:first-child {
     grid-template-columns: 1fr;
   }
 
-  .hero-image {
-    min-height: 300px;
+  .hero-image,
+  .overview-image,
+  .architecture-image,
+  .platform-image,
+  .cta-image {
+    height: 260px;
+    min-height: 220px;
   }
 
   .architecture-item {
     grid-template-columns: 1fr;
     gap: 20px;
+    padding: 16px;
   }
 
   .architecture-item:nth-child(even) .architecture-image {
     order: 0;
   }
 
-  .architecture-image {
-    min-height: 250px;
-  }
-
   .platform-grid {
     grid-template-columns: 1fr;
   }
 
-  .platform-image {
-    height: 270px;
+  .platform-info {
+    padding: 18px;
   }
 
   .scale-banner {
     padding: 40px 20px;
   }
+
+  .scale-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .scale-number strong {
+    font-size: 1.5rem;
+  }
+
+  .section-heading {
+    font-size: 1.5rem;
+  }
+
+  .section-intro {
+    margin-bottom: 28px;
+  }
+
+  table {
+    min-width: 480px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
 }
 
 @media (max-width: 480px) {
+  :root {
+    --section-space: 44px;
+  }
+
+  .container {
+    width: calc(100% - 24px);
+  }
+
   .hero h1 {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
+  }
+
+  .hero-description {
+    font-size: 15px;
   }
 
   .hero-buttons {
@@ -909,20 +943,49 @@ td:first-child {
     grid-template-columns: 1fr;
   }
 
+  .capability-card,
+  .deployment-card,
+  .process-card {
+    padding: 20px;
+  }
+
+  .spec-list {
+    grid-template-columns: 1fr;
+  }
+
+  .scale-banner {
+    padding: 30px 16px;
+  }
+
+  .scale-banner h2 {
+    font-size: 1.35rem;
+  }
+
   .scale-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .scale-banner h2 {
-    font-size: 1.5rem;
-  }
-
   .section-heading {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
 
-  .spec-list {
-    grid-template-columns: 1fr 1fr;
+  .architecture-content h3,
+  .platform-info h3 {
+    font-size: 1.15rem;
+  }
+
+  .architecture-content ul {
+    padding-left: 18px;
+    font-size: 13px;
+  }
+
+  table {
+    min-width: 420px;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    font-size: 12px;
   }
 }
 
@@ -938,78 +1001,13 @@ td:first-child {
   }
 }
 
-/* ---------- Image heights ---------- */
-.hero-image { height: 420px; }
-.overview-image { height: 380px; }
-.architecture-image { height: 320px; }
-.platform-image { height: 320px; }
-.cta-image { height: 340px; }
-
-@media (max-width: 768px) {
-  .hero-image, .overview-image, .architecture-image,
-  .platform-image, .cta-image { height: 260px; }
-}
-
-/* ---------- Image heights ---------- */
-.hero-image { height: 420px; }
-.overview-image { height: 380px; }
-.architecture-image { height: 320px; }
-.platform-image { height: 320px; }
-.cta-image { height: 340px; }
-
-@media (max-width: 768px) {
-  .hero-image, .overview-image, .architecture-image,
-  .platform-image, .cta-image { height: 260px; }
-}
-
-/* ---------- Mobile: header button hide ---------- */
-@media (max-width: 1000px) {
-  .header-cta { display: none !important; }
-}
-
-/* ---------- Image heights ---------- */
-.hero-image { height: 420px; }
-.overview-image { height: 380px; }
-.architecture-image { height: 320px; }
-.platform-image { height: 320px; }
-.cta-image { height: 340px; }
-
-@media (max-width: 768px) {
-  .hero-image, .overview-image, .architecture-image,
-  .platform-image, .cta-image { height: 260px; }
-}
-
-/* ---------- Mobile: header button hide ---------- */
-@media (max-width: 1000px) {
-  .header-cta { display: none !important; }
-}
 /* ---------- Section shadows remove ---------- */
 section, section::before, section::after,
 section > .container, section > .wrap {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-
-@media (min-width: 601px) {
-  .gpu-hero-stage {
-    background: url("../../images/infrastructure/bs200-1.webp") center / cover no-repeat !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .gpu-hero-stage::before {
-    background: url("../../images/infrastructure/bs200-1.webp") center / cover no-repeat !important;
-  }
-}
-
-/* ---------- Poppins font ---------- */
-:root { --font: "Poppins", Arial, sans-serif !important; }
-body,
-body *:not(i):not([class*="icon"]):not([class^="fa"]) {
-  font-family: "Poppins", Arial, sans-serif !important;
-}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -1047,7 +1045,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
 
         <div class="hero-image reveal">
             <div class="image-placeholder">
-                <img src="../../images/rack-scale-structure/rack-scale-1.webp"/>
+                <img src="../../images/rack-scale-structure/rack-scale-1.webp" alt="Rack-Scale AI Infrastructure"/>
             </div>
         </div>
 
@@ -1088,7 +1086,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
 
         <div class="overview-image reveal">
             <div class="image-placeholder">
-                 <img src="../../images/rack-scale-structure/rack-scale-2.webp"/>
+                 <img src="../../images/rack-scale-structure/rack-scale-2.webp" alt="Rack-Scale Overview"/>
             </div>
         </div>
 
@@ -1196,7 +1194,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                 <div class="architecture-image">
                     <div class="image-placeholder">
                         <div class="placeholder-icon">▧</div>
-                        <img src="../../images/rack-scale-structure/rack-scale-3.webp"/>
+                        <img src="../../images/rack-scale-structure/rack-scale-3.webp" alt="GPU Compute Infrastructure"/>
                     </div>
                 </div>
 
@@ -1232,7 +1230,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                 <div class="architecture-image">
                     <div class="image-placeholder">
                         <div class="placeholder-icon">▧</div>
-                         <img src="../../images/rack-scale-structure/rack-scale-4.webp"/>
+                         <img src="../../images/rack-scale-structure/rack-scale-4.webp" alt="NVLink GPU Interconnect"/>
                     </div>
                 </div>
 
@@ -1268,7 +1266,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                 <div class="architecture-image">
                     <div class="image-placeholder">
                         <div class="placeholder-icon">▧</div>
-                         <img src="../../images/rack-scale-structure/rack-scale-5.webp"/>
+                         <img src="../../images/rack-scale-structure/rack-scale-5.webp" alt="Enterprise Networking"/>
                     </div>
                 </div>
 
@@ -1299,7 +1297,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                 <div class="architecture-image">
                     <div class="image-placeholder">
                         <div class="placeholder-icon">▧</div>
-                         <img src="../../images/rack-scale-structure/rack-scale-6.webp"/>
+                         <img src="../../images/rack-scale-structure/rack-scale-6.webp" alt="Liquid Cooling Infrastructure"/>
                     </div>
                 </div>
 
@@ -1332,7 +1330,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                 <div class="architecture-image">
                     <div class="image-placeholder">
                         <div class="placeholder-icon">▧</div>
-                         <img src="../../images/rack-scale-structure/rack-scale-7.webp"/>
+                         <img src="../../images/rack-scale-structure/rack-scale-7.webp" alt="Power Distribution"/>
                     </div>
                 </div>
 
@@ -1364,7 +1362,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                 <div class="architecture-image">
                     <div class="image-placeholder">
                         <div class="placeholder-icon">▧</div>
-                        <img src="../../images/rack-scale-structure/rack-scale-8.webp"/>
+                        <img src="../../images/rack-scale-structure/rack-scale-8.webp" alt="Storage Infrastructure Management"/>
                     </div>
                 </div>
 
@@ -1418,7 +1416,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                 <div class="platform-image">
                     <div class="image-placeholder">
                         <div class="placeholder-icon">▧</div>
-                         <img src="../../images/rack-scale-structure/rack-scale-11.webp"/>
+                         <img src="../../images/rack-scale-structure/rack-scale-11.webp" alt="NVIDIA GB200 NVL72"/>
                     </div>
                 </div>
 
@@ -1474,7 +1472,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                 <div class="platform-image">
                     <div class="image-placeholder">
                         <div class="placeholder-icon">▧</div>
-                             <img src="../../images/rack-scale-structure/rack-scale-1.webp"/>
+                             <img src="../../images/rack-scale-structure/rack-scale-1.webp" alt="NVIDIA GB300 NVL72"/>
                     </div>
                 </div>
 
@@ -1834,7 +1832,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
             <div class="platform-card">
                 <div class="platform-image">
                     <div class="image-placeholder">
-                         <img src="../../images/rack-scale-structure/rack-scale-9.webp"/>
+                         <img src="../../images/rack-scale-structure/rack-scale-9.webp" alt="Rack Front View"/>
                     </div>
                 </div>
                 <div class="platform-info">
@@ -1846,7 +1844,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
             <div class="platform-card">
                 <div class="platform-image">
                     <div class="image-placeholder">
-                        <img src="../../images/rack-scale-structure/rack-scale-13.webp"/>
+                        <img src="../../images/rack-scale-structure/rack-scale-13.webp" alt="Rack Rear View"/>
                     </div>
                 </div>
                 <div class="platform-info">
@@ -1858,7 +1856,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
             <div class="platform-card">
                 <div class="platform-image">
                     <div class="image-placeholder">
-                        <img src="../../images/rack-scale-structure/rack-scale-14.webp"/>
+                        <img src="../../images/rack-scale-structure/rack-scale-14.webp" alt="Compute Tray Architecture"/>
                     </div>
                 </div>
                 <div class="platform-info">
@@ -1870,7 +1868,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
             <div class="platform-card">
                 <div class="platform-image">
                     <div class="image-placeholder">
-                         <img src="../../images/rack-scale-structure/rack-scale-15.webp"/>
+                         <img src="../../images/rack-scale-structure/rack-scale-15.webp" alt="Cooling Infrastructure"/>
                     </div>
                 </div>
                 <div class="platform-info">
@@ -1944,7 +1942,6 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
 
     <script src="../../js/navigation.js"></script>
     <script src="../../js/main.js"></script>
-
 
 </body>
 </html>
