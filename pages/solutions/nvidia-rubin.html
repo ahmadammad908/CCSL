@@ -1,399 +1,1649 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="../../">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
 <title>NVIDIA Rubin AI Platform | CCSL</title>
 <meta name="description" content="Explore the NVIDIA Vera Rubin platform, Rubin GPUs, Vera CPUs, NVLink 6, rack-scale systems, networking, storage and enterprise AI infrastructure procurement with CCSL.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://www.nvidia.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/components.css" />
+<link rel="stylesheet" href="../../css/responsive.css" />
+<link rel="stylesheet" href="../../css/style.css" />
+
 <style>
-:root{--navy:#013352;--blue:#008fe5;--blue2:#006fb8;--ink:#202b38;--muted:#617386;--pale:#f3f7fa;--line:#e0e8ef;--white:#fff;--max:1200px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Poppins,Arial,sans-serif;color:var(--ink);line-height:1.75;background:#fff}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.container{width:min(var(--max),91%);margin:auto}
-.section{padding:86px 0}
-.soft{background:var(--pale)}
-.eyebrow{display:inline-block;color:var(--blue2);font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:13px}
-h1,h2,h3{line-height:1.28;color:var(--navy)}
-h2{font-size:clamp(28px,3.5vw,40px);margin-bottom:16px}
-h3{font-size:19px;margin-bottom:12px}
-p{color:var(--muted);font-size:14px}
-.intro{max-width:790px;margin-bottom:38px}
-.intro p{font-size:15px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:4px;background:var(--blue);color:white;font-size:12px;font-weight:600;border:1px solid var(--blue);transition:.2s}
-.btn:hover{background:var(--blue2);transform:translateY(-2px)}
-.btn.alt{background:transparent;color:var(--navy);border-color:#b9c9d6}
-.btn.alt:hover{background:var(--navy);color:white}
-.header{height:74px;position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:25px;font-weight:800;color:var(--navy);letter-spacing:.5px}
-.logo span{color:var(--blue)}
-.links{display:flex;gap:24px;align-items:center;list-style:none}
-.links a{font-size:11px;font-weight:500;color:#344054}
-.links a:hover{color:var(--blue)}
-.links .contact{background:var(--navy);color:#fff;padding:10px 15px;border-radius:3px}
-.toggle{display:none;border:0;background:none;font-size:26px;color:var(--navy);cursor:pointer}
-.crumb{padding:15px 0;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
-.crumb span{color:var(--blue)}
-.hero{padding:72px 0;background:linear-gradient(110deg,#f7fafc,#edf4f9)}
-.hero-grid,.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(36px,4.6vw,55px);margin:8px 0 20px;letter-spacing:-1.4px}
-.hero h1 span{color:var(--blue)}
-.hero-copy{font-size:15px;max-width:590px;margin-bottom:27px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.visual{min-height:330px;border-radius:7px;overflow:hidden}
-.ph{min-height:230px;width:100%;height:100%;background:#eaf0f5;border:1px dashed #9fb3c4;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;position:relative;color:#667b8e}
-.ph .symbol{font-size:34px;color:#8ba4b8;margin-bottom:8px}
-.ph strong{font-size:12px;color:var(--navy);letter-spacing:.3px}
-.ph small{font-size:10px;margin-top:7px;max-width:330px}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#070b10}
-.caption{font-size:10px;color:#75879a;margin-top:8px}
-.two-col .visual{min-height:320px}
-.points{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{border:1px solid var(--line);border-radius:5px;padding:24px;background:#fff;transition:.22s}
-.card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 12px 26px #0133520d}
-.card .num{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
-.card p{font-size:12px}
-.arch-list{display:flex;flex-direction:column;gap:22px}
-.arch{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:white;border:1px solid var(--line);padding:20px;border-radius:6px}
-.arch:nth-child(even) .ph-wrap{order:2}
-.ph-wrap{min-height:260px;overflow:hidden;border-radius:4px}
-.arch p{margin-bottom:12px}
-.arch ul{padding-left:18px;color:#526579;font-size:12px}
-.arch li{margin:5px 0}
-.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.platform{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.platform .ph{height:270px}
-.platform-body{padding:23px}
-.platform-body p{font-size:12px}
-.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
-.spec{background:var(--pale);padding:12px;border-radius:4px}
-.spec strong{display:block;color:var(--navy);font-size:15px}
-.spec span{font-size:10px;color:var(--muted)}
-.platform-note{font-size:10px;margin-top:12px}
-.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.stack-card{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
-.stack-card .ph{height:190px;min-height:190px}
-.stack-card .body{padding:19px}
-.stack-card p{font-size:12px}
-.band{background:var(--navy);color:white;border-radius:7px;padding:48px 32px;text-align:center}
-.band h2{color:white}
-.band p{color:#d0dce6;max-width:780px;margin:0 auto}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:28px}
-.metric{border:1px solid #ffffff42;border-radius:4px;padding:18px 10px}
-.metric strong{font-size:25px;display:block;color:white}
-.metric span{font-size:10px;color:#d0dce6}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:5px}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{text-align:left;padding:15px 17px;border-bottom:1px solid var(--line);font-size:12px}
-th{background:var(--navy);color:white}
-td{color:var(--muted)}
-td:first-child{font-weight:600;color:var(--navy)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.step{padding:23px;border:1px solid var(--line);background:#fff;border-radius:5px}
-.step b{display:block;color:var(--blue);font-size:11px;margin-bottom:10px}
-.step p{font-size:12px}
-.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.doc{border:1px solid var(--line);border-radius:4px;padding:17px;display:flex;justify-content:space-between;gap:15px;font-size:12px;font-weight:600;color:var(--navy)}
-.doc:hover{border-color:var(--blue);color:var(--blue)}
-.callout{background:#edf4f9;padding:70px 0}
-.callout-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.callout .ph{min-height:280px}
-.callout h2{font-size:32px}
-.callout p{margin:14px 0 22px}
-.footer{background:#092c43;color:#fff;padding:48px 0 20px}
-.footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px;padding-bottom:30px}
-.footer h3,.footer h4{color:#fff;margin-bottom:13px}
-.footer p,.footer a{font-size:11px;color:#c6d3de}
-.footer li{list-style:none;margin:8px 0}
-.footbottom{border-top:1px solid #ffffff26;padding-top:17px;display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#c6d3de}
-.reveal{opacity:0;transform:translateY(18px);transition:.6s}
-.reveal.show{opacity:1;transform:none}
-.note{font-size:10px;color:#718296;margin-top:13px}
-@media(max-width:900px){.links{gap:12px}.links a{font-size:10px}.hero-grid,.two-col,.callout-grid{gap:25px}.arch{gap:22px}}
-@media(max-width:760px){
-.section{padding:62px 0}.header{height:66px}.toggle{display:block}
-.links{display:none;position:absolute;top:66px;left:0;width:100%;background:#fff;padding:12px 5% 20px;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line);box-shadow:0 10px 20px #0000000d}
-.links.open{display:flex}.links a{display:block;padding:11px 0;font-size:12px}.links .contact{text-align:center}
-.hero{padding:52px 0}.hero-grid,.two-col,.callout-grid{grid-template-columns:1fr}.visual{min-height:260px}
-.points,.stack-grid,.steps{grid-template-columns:repeat(2,1fr)}
-.arch{grid-template-columns:1fr}.arch:nth-child(even) .ph-wrap{order:0}.ph-wrap{min-height:230px}
-.platforms{grid-template-columns:1fr}.platform .ph{height:250px}
-.metrics{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}
+/* =========================================================
+   CCSL - CORPORATE ENTERPRISE DESIGN SYSTEM
+   Optimized version
+   ========================================================= */
+
+:root {
+  --white: #ffffff;
+  --bg: #f4f6f8;
+  --navy: #1b1d21;
+  --deep: #013352;
+  --blue: #0079cc;
+  --blue-solid: #009aff;
+  --blue-hover: #0068b5;
+  --slate: #647180;
+  --text: #303b48;
+  --border: #e1e5e9;
+  --border-dark: #cbd2da;
+  --max: 1200px;
+  --font: "Poppins", Arial, sans-serif;
+  --radius: 4px;
+  --radius-card: 6px;
+  --section-space: 72px;
 }
-@media(max-width:480px){
-.container{width:92%}.hero h1{font-size:36px}.actions{flex-direction:column}.actions .btn{width:100%}
-.points,.stack-grid,.steps,.docs,.footgrid{grid-template-columns:1fr}
-.band{padding:35px 18px}.band h2{font-size:25px}.callout h2{font-size:27px}
-.footbottom{flex-direction:column}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
-.image-credit{font-size:10px;color:#718296;margin-top:8px}.ph img{padding:8px}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: var(--font);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-solid);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(var(--max), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+p {
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font);
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  line-height: 1.18;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+section, .section {
+  padding: var(--section-space) 0;
+}
+
+.section-light {
+  background: var(--bg);
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  line-height: 1.3;
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+
+.section-intro {
+  max-width: 760px;
+  color: var(--slate);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 42px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  min-height: 46px;
+  background: var(--blue);
+  color: var(--white);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+  border-color: var(--border-dark);
+}
+
+.btn-outline:hover {
+  background: var(--bg);
+  border-color: var(--blue);
+  color: var(--blue-hover);
+}
+
+.breadcrumb {
+  padding: 18px 0;
+  font-size: 13px;
+  color: var(--slate);
+  letter-spacing: 0.02em;
+}
+
+.breadcrumb span {
+  color: var(--blue);
+}
+
+.hero {
+  padding: 56px 0 64px;
+  background: #f5f7f9;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  color: #000000;
+}
+
+.hero-description {
+  font-size: 16px;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 54ch;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-image {
+  height: 420px;
+  min-height: 320px;
+  background: #e5edf3;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  background: #f0f2f4;
+  border: 1px dashed #c5ccd3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  color: var(--slate);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-placeholder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #070b10;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.overview-text p {
+  font-size: 16px;
+  color: var(--slate);
+  line-height: 1.75;
+}
+
+.overview-image {
+  height: 380px;
+  min-height: 320px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+@media (min-width: 769px) {
+  .overview-grid {
+    direction: rtl;
+  }
+  .overview-grid > * {
+    direction: ltr;
+  }
+}
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.capability-card {
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  transition: border-color 0.2s ease;
+}
+
+.capability-card:hover {
+  border-color: #b7d8ed;
+}
+
+.card-number {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.capability-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.capability-card p {
+  font-size: 14px;
+  color: var(--slate);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.architecture-intro {
+  max-width: 780px;
+  margin-bottom: 45px;
+}
+
+.architecture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.architecture-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  background: var(--white);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.architecture-item:nth-child(even) .architecture-image {
+  order: 2;
+}
+
+.architecture-image {
+  height: 320px;
+  min-height: 260px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.architecture-content h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.architecture-content p {
+  font-size: 14px;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.architecture-content ul {
+  padding-left: 20px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.architecture-content li {
+  margin: 4px 0;
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.platform-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.platform-image {
+  height: 320px;
+  min-height: 260px;
+  overflow: hidden;
+}
+
+.platform-info {
+  padding: 26px;
+}
+
+.platform-info h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.platform-info p {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.spec-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.spec-item {
+  background: var(--bg);
+  padding: 12px;
+  border-radius: var(--radius);
+}
+
+.spec-item strong {
+  display: block;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.spec-item span {
+  color: var(--slate);
+  font-size: 12px;
+}
+
+.deployment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.deployment-card {
+  padding: 26px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.deployment-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.deployment-card p {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.scale-banner {
+  background: var(--navy);
+  padding: 56px 36px;
+  border-radius: var(--radius-card);
+  color: var(--white);
+  text-align: center;
+}
+
+.scale-banner h2 {
+  color: var(--white);
+  margin-bottom: 15px;
+}
+
+.scale-banner p {
+  color: #c4d0dd;
+  max-width: 750px;
+  margin: 0 auto 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.scale-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.scale-number {
+  padding: 20px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+}
+
+.scale-number strong {
+  font-size: 2rem;
+  display: block;
+  color: var(--white);
+  font-weight: 700;
+}
+
+.scale-number span {
+  color: #c4d0dd;
+  font-size: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+  background: var(--white);
+}
+
+th, td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+th {
+  background: var(--deep);
+  color: var(--white);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+td {
+  color: var(--slate);
+}
+
+td:first-child {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.process-card {
+  padding: 26px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius-card);
+}
+
+.process-card .step {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.process-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.process-card p {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.doc-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--navy);
+  font-weight: 700;
+  background: var(--white);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.doc-link:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.cta {
+  padding: 72px 0;
+  background: #edf4f9;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.cta-image {
+  height: 340px;
+  min-height: 280px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.cta h2 {
+  margin-bottom: 16px;
+}
+
+.cta p {
+  color: var(--slate);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+@media (max-width: 1000px) {
+  .hero-grid,
+  .overview-grid,
+  .cta-grid {
+    gap: 32px;
+  }
+
+  .architecture-item {
+    gap: 28px;
+  }
+
+  .capability-grid,
+  .deployment-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-cta {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-space: 56px;
+  }
+
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .hero {
+    padding: 40px 0;
+  }
+
+  .hero-grid,
+  .overview-grid,
+  .cta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid {
+    direction: ltr;
+  }
+
+  .hero-image,
+  .overview-image,
+  .architecture-image,
+  .platform-image,
+  .cta-image {
+    height: 260px;
+    min-height: 220px;
+  }
+
+  .architecture-item {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .architecture-item:nth-child(even) .architecture-image {
+    order: 0;
+  }
+
+  .platform-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-info {
+    padding: 18px;
+  }
+
+  .scale-banner {
+    padding: 40px 20px;
+  }
+
+  .scale-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .scale-number strong {
+    font-size: 1.5rem;
+  }
+
+  .section-heading {
+    font-size: 1.5rem;
+  }
+
+  .section-intro {
+    margin-bottom: 28px;
+  }
+
+  table {
+    min-width: 480px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-space: 44px;
+  }
+
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .capability-grid,
+  .deployment-grid,
+  .process-grid,
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .capability-card,
+  .deployment-card,
+  .process-card {
+    padding: 20px;
+  }
+
+  .spec-list {
+    grid-template-columns: 1fr;
+  }
+
+  .scale-banner {
+    padding: 30px 16px;
+  }
+
+  .scale-banner h2 {
+    font-size: 1.35rem;
+  }
+
+  .scale-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-heading {
+    font-size: 1.35rem;
+  }
+
+  .architecture-content h3,
+  .platform-info h3 {
+    font-size: 1.15rem;
+  }
+
+  .architecture-content ul {
+    padding-left: 18px;
+    font-size: 13px;
+  }
+
+  table {
+    min-width: 420px;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
 </style>
 </head>
-<body>
-<header class="header">
-  <div class="container nav">
-    <a class="logo" href="/">CCSL<span>.</span></a>
-    <button class="toggle" id="toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-    <ul class="links" id="links">
-      <li><a href="#overview">Overview</a></li>
-      <li><a href="#architecture">Architecture</a></li>
-      <li><a href="#systems">Systems</a></li>
-      <li><a href="#applications">Applications</a></li>
-      <li><a href="#procurement">Procurement</a></li>
-      <li><a class="contact" href="/contact-us/">Contact CCSL</a></li>
-    </ul>
-  </div>
-</header>
 
-<div class="container crumb">Home / Solutions / <span>NVIDIA Rubin</span></div>
+<body>
+<div id="site-header"></div>
+
+<div class="container breadcrumb">
+    Home / Solutions / <span>NVIDIA Rubin</span>
+</div>
 
 <section class="hero">
-  <div class="container hero-grid">
-    <div class="reveal">
-      <span class="eyebrow">Solutions / NVIDIA Rubin Platform</span>
-      <h1>NVIDIA <span>Rubin</span> AI Computing Platform</h1>
-      <p class="hero-copy">A next-generation, co-designed AI infrastructure platform built to accelerate advanced model training, post-training, reasoning and agentic AI workloads. Explore the compute, interconnect, networking and rack-scale systems that form the NVIDIA Vera Rubin ecosystem.</p>
-      <div class="actions">
-        <a class="btn" href="#systems">Explore Rubin Systems →</a>
-        <a class="btn alt" href="#contact">Discuss Infrastructure</a>
-      </div>
+    <div class="container hero-grid">
+
+        <div class="reveal">
+            <span class="eyebrow">Solutions / NVIDIA Rubin Platform</span>
+
+            <h1>NVIDIA <span>Rubin</span> AI Computing Platform</h1>
+
+            <p class="hero-description">
+                A next-generation, co-designed AI infrastructure platform built to accelerate
+                advanced model training, post-training, reasoning and agentic AI workloads.
+                Explore the compute, interconnect, networking and rack-scale systems that form
+                the NVIDIA Vera Rubin ecosystem.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#systems" class="btn">Explore Rubin Systems →</a>
+                <a href="#contact" class="btn btn-outline">Discuss Infrastructure</a>
+            </div>
+        </div>
+
+        <div class="hero-image reveal">
+            <div class="image-placeholder">
+                <img src="../../images/nvidia-rubin/nvidia-rubin-1.webp"
+                     alt="NVIDIA Vera Rubin NVL72 rack-scale AI system"
+                     width="600" height="420"
+                     loading="eager" decoding="async"
+                     referrerpolicy="no-referrer">
+            </div>
+        </div>
+
     </div>
-    <!-- IMAGE 01: HERO. Use official NVIDIA Vera Rubin NVL72 full-rack image.
-         Suggested source: https://www.nvidia.com/en-us/data-center/technologies/rubin/
-         Replace this placeholder with: <img src="images/vera-rubin-nvl72-hero.jpg" alt="NVIDIA Vera Rubin NVL72 rack-scale AI system"> -->
-    <div class="visual ph reveal"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co/nv_image.coreimg.jpeg/1792507735711/nvidia-vera-rubin-nl72-ari.jpeg" alt="NVIDIA Vera Rubin NVL72 rack-scale AI system" loading="lazy"></div>
-  </div>
 </section>
 
 <section class="section" id="overview">
-  <div class="container two-col">
-    <div class="reveal">
-      <span class="eyebrow">01 / Platform Overview</span>
-      <h2>Designed for the Next Era of AI</h2>
-      <p>The NVIDIA Vera Rubin platform is a full-stack, co-designed computing architecture intended for demanding AI workloads, including multi-step reasoning, long-context processing, model training and agentic inference.</p><br>
-      <p>Rather than treating a data center as a collection of independent servers, the platform combines compute, scale-up interconnect, scale-out networking, data movement and storage technologies into coordinated infrastructure. NVIDIA describes Vera Rubin as a multi-rack, pod-scale system that brings purpose-built rack systems together as a coherent AI supercomputer.</p><br>
-      <p>For infrastructure planners, this means evaluating not only GPU capacity, but also CPU resources, GPU communication, network topology, storage paths, power, cooling, security and operational management.</p>
+    <div class="container overview-grid">
+
+        <div class="overview-text reveal">
+            <span class="eyebrow">01 / Platform Overview</span>
+
+            <h2 class="section-heading">Designed for the Next Era of AI</h2>
+
+            <p>
+                The NVIDIA Vera Rubin platform is a full-stack, co-designed computing architecture
+                intended for demanding AI workloads, including multi-step reasoning, long-context
+                processing, model training and agentic inference.
+            </p>
+
+            <p>
+                Rather than treating a data center as a collection of independent servers, the
+                platform combines compute, scale-up interconnect, scale-out networking, data
+                movement and storage technologies into coordinated infrastructure. NVIDIA describes
+                Vera Rubin as a multi-rack, pod-scale system that brings purpose-built rack systems
+                together as a coherent AI supercomputer.
+            </p>
+
+            <p>
+                For infrastructure planners, this means evaluating not only GPU capacity, but also
+                CPU resources, GPU communication, network topology, storage paths, power, cooling,
+                security and operational management.
+            </p>
+        </div>
+
+        <div class="overview-image reveal">
+            <div class="image-placeholder">
+                <img src="../../images/nvidia-rubin/nvidia-rubin-2.webp"
+                     alt="NVIDIA Vera Rubin multi-rack AI infrastructure"
+                     width="600" height="380"
+                     loading="lazy" decoding="async"
+                     referrerpolicy="no-referrer">
+            </div>
+        </div>
+
     </div>
-    <!-- IMAGE 02: Platform overview / multi-rack Vera Rubin pod illustration. -->
-    <div class="visual ph reveal"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container_copy/nv_container_copy_co/nv_teaser_copy_1079993627.coreimg.jpeg/1792507736589/nvidia-product-dgx-vera-rubin-nvl72-ari-1920x1080.jpeg" alt="NVIDIA Vera Rubin multi-rack AI infrastructure" loading="lazy"></div>
-  </div>
 </section>
 
-<section class="section soft">
-  <div class="container">
-    <div class="intro">
-      <span class="eyebrow">Platform Design Principles</span>
-      <h2>One Co-Designed Infrastructure Platform</h2>
-      <p>The platform combines purpose-built processors, interconnects and data-center components. These technologies work together to reduce bottlenecks across compute, memory movement and communication.</p>
+<section class="section section-light">
+    <div class="container">
+
+        <span class="eyebrow">Platform Design Principles</span>
+        <h2 class="section-heading">One Co-Designed Infrastructure Platform</h2>
+
+        <p class="section-intro">
+            The platform combines purpose-built processors, interconnects and data-center components.
+            These technologies work together to reduce bottlenecks across compute, memory movement and communication.
+        </p>
+
+        <div class="capability-grid">
+
+            <div class="capability-card reveal">
+                <div class="card-number">01 / COMPUTE</div>
+                <h3>Accelerated GPU Computing</h3>
+                <p>NVIDIA Rubin GPUs provide accelerated compute for AI training, post-training and inference workloads.</p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">02 / CPU</div>
+                <h3>Agentic CPU Processing</h3>
+                <p>NVIDIA Vera CPUs support orchestration, data processing, tool execution and CPU-intensive parts of AI workflows.</p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">03 / SCALE-UP</div>
+                <h3>NVLink 6 Fabric</h3>
+                <p>Sixth-generation NVLink and NVLink Switch technology connect GPUs within supported scale-up systems.</p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">04 / SCALE-OUT</div>
+                <h3>High-Speed Networking</h3>
+                <p>ConnectX SuperNICs, InfiniBand and Spectrum-X Ethernet technologies support communication across systems and racks.</p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">05 / DATA MOVEMENT</div>
+                <h3>BlueField DPUs</h3>
+                <p>Data processing units support infrastructure services, data movement and security functions in supported architectures.</p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="card-number">06 / SOFTWARE</div>
+                <h3>Full-Stack Integration</h3>
+                <p>Hardware, networking and optimized software are designed to operate as an integrated AI computing environment.</p>
+            </div>
+
+        </div>
     </div>
-    <div class="points">
-      <article class="card reveal"><div class="num">01 / COMPUTE</div><h3>Accelerated GPU Computing</h3><p>NVIDIA Rubin GPUs provide accelerated compute for AI training, post-training and inference workloads.</p></article>
-      <article class="card reveal"><div class="num">02 / CPU</div><h3>Agentic CPU Processing</h3><p>NVIDIA Vera CPUs support orchestration, data processing, tool execution and CPU-intensive parts of AI workflows.</p></article>
-      <article class="card reveal"><div class="num">03 / SCALE-UP</div><h3>NVLink 6 Fabric</h3><p>Sixth-generation NVLink and NVLink Switch technology connect GPUs within supported scale-up systems.</p></article>
-      <article class="card reveal"><div class="num">04 / SCALE-OUT</div><h3>High-Speed Networking</h3><p>ConnectX SuperNICs, InfiniBand and Spectrum-X Ethernet technologies support communication across systems and racks.</p></article>
-      <article class="card reveal"><div class="num">05 / DATA MOVEMENT</div><h3>BlueField DPUs</h3><p>Data processing units support infrastructure services, data movement and security functions in supported architectures.</p></article>
-      <article class="card reveal"><div class="num">06 / SOFTWARE</div><h3>Full-Stack Integration</h3><p>Hardware, networking and optimized software are designed to operate as an integrated AI computing environment.</p></article>
-    </div>
-  </div>
 </section>
 
 <section class="section" id="architecture">
-  <div class="container">
-    <div class="intro">
-      <span class="eyebrow">02 / Core Architecture</span>
-      <h2>Inside the NVIDIA Vera Rubin Platform</h2>
-      <p>Explore the major building blocks and understand how each contributes to a complete AI infrastructure environment. Final configurations vary by system and deployment design.</p>
+    <div class="container">
+
+        <div class="architecture-intro reveal">
+            <span class="eyebrow">02 / Core Architecture</span>
+            <h2 class="section-heading">Inside the NVIDIA Vera Rubin Platform</h2>
+            <p class="section-intro">
+                Explore the major building blocks and understand how each contributes to a complete
+                AI infrastructure environment. Final configurations vary by system and deployment design.
+            </p>
+        </div>
+
+        <div class="architecture-list">
+
+            <div class="architecture-item reveal">
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-3.webp"
+                             alt="NVIDIA Rubin GPU module"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 01</span>
+                    <h3>NVIDIA Rubin GPU</h3>
+                    <p>
+                        The Rubin GPU is the platform's primary accelerated compute engine. NVIDIA
+                        describes it as featuring a third-generation Transformer Engine with
+                        hardware-accelerated adaptive compression, designed to support demanding
+                        AI inference and training workloads.
+                    </p>
+                    <ul>
+                        <li>Accelerated AI computation</li>
+                        <li>Third-generation Transformer Engine</li>
+                        <li>Hardware-accelerated adaptive compression</li>
+                        <li>High-bandwidth GPU memory architecture</li>
+                        <li>Integration with sixth-generation NVLink</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="architecture-item reveal">
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-4.webp"
+                             alt="NVIDIA Vera CPU rack"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 02</span>
+                    <h3>NVIDIA Vera CPU</h3>
+                    <p>
+                        Vera is designed for data-center workloads associated with agentic AI,
+                        including orchestration, code execution, tool use, data processing and
+                        reinforcement-learning workflows. NVIDIA identifies 88 custom Olympus CPU
+                        cores and NVLink-C2C connectivity in its platform announcement.
+                    </p>
+                    <ul>
+                        <li>CPU-side AI workflow execution</li>
+                        <li>Data preparation and orchestration</li>
+                        <li>NVLink-C2C coherent CPU-GPU connectivity</li>
+                        <li>Designed for high-throughput data-center environments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="architecture-item reveal">
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-5.webp"
+                             alt="NVIDIA NVLink 6 switch tray"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 03</span>
+                    <h3>Sixth-Generation NVIDIA NVLink</h3>
+                    <p>
+                        NVLink 6 provides the high-bandwidth scale-up fabric for supported Rubin GPU
+                        systems. It enables tightly coupled GPU communication within a rack-scale
+                        configuration, while NVLink Switch technology forms the switching layer of
+                        that fabric.
+                    </p>
+                    <ul>
+                        <li>GPU-to-GPU scale-up communication</li>
+                        <li>NVLink Switch architecture</li>
+                        <li>In-network compute capabilities described by NVIDIA</li>
+                        <li>Designed for large multi-GPU workloads</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="architecture-item reveal">
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-6.webp"
+                             alt="NVIDIA Spectrum-6 SPX Ethernet rack"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 04</span>
+                    <h3>Scale-Out Networking</h3>
+                    <p>
+                        Scale-out networking connects compute systems and racks into larger AI
+                        infrastructure environments. NVIDIA's Vera Rubin platform identifies
+                        ConnectX-9 SuperNICs and supports networking architectures based on
+                        Quantum-X800 InfiniBand and Spectrum-X Ethernet.
+                    </p>
+                    <ul>
+                        <li>ConnectX-9 SuperNIC connectivity</li>
+                        <li>InfiniBand scale-out networking</li>
+                        <li>Spectrum-X Ethernet networking</li>
+                        <li>Rack-to-rack communication architecture</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="architecture-item reveal">
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-7.webp"
+                             alt="NVIDIA Vera BlueField-4 STX storage rack"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 05</span>
+                    <h3>BlueField-4 DPU and AI-Native Storage</h3>
+                    <p>
+                        BlueField DPUs provide programmable infrastructure processing. In NVIDIA's
+                        Vera Rubin ecosystem, BlueField-4 also appears in the Vera BlueField-4 STX
+                        rack-scale storage architecture, designed to support data-intensive AI
+                        workflows and storage services.
+                    </p>
+                    <ul>
+                        <li>Infrastructure data processing</li>
+                        <li>Storage data-path acceleration</li>
+                        <li>Security and infrastructure services</li>
+                        <li>AI-native storage architecture options</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="architecture-item reveal">
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-9.webp"
+                             alt="NVIDIA Spectrum-6 SPX Ethernet system"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 06</span>
+                    <h3>Spectrum-6 Ethernet Infrastructure</h3>
+                    <p>
+                        Spectrum-6 SPX is part of NVIDIA's rack-scale networking ecosystem for AI
+                        factories. Ethernet switching and photonics technologies contribute to
+                        high-throughput, low-latency connectivity between racks and infrastructure domains.
+                    </p>
+                    <ul>
+                        <li>AI factory Ethernet fabric</li>
+                        <li>Rack-to-rack connectivity</li>
+                        <li>Spectrum-X Ethernet ecosystem</li>
+                        <li>Scale-out network design</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="architecture-item reveal">
+                <div class="architecture-image">
+                    <div class="image-placeholder">
+                        <img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co_1176706335/nv_image.coreimg.jpeg/1792507736021/nvidia-groq-3-lpx-ari.jpeg"
+                             alt="NVIDIA Groq 3 LPX inference rack"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="architecture-content">
+                    <span class="eyebrow">Component 07 / Platform Extension</span>
+                    <h3>NVIDIA Groq 3 LPX</h3>
+                    <p>
+                        NVIDIA positions Groq 3 LPX as an inference accelerator for low-latency and
+                        long-context agentic workloads. It is a complementary system within the
+                        broader Vera Rubin platform ecosystem, not the Rubin GPU itself.
+                    </p>
+                    <ul>
+                        <li>Inference-focused accelerator architecture</li>
+                        <li>Designed for low-latency workloads</li>
+                        <li>Large-context inference use cases</li>
+                        <li>Complementary to Rubin GPU systems</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
     </div>
-    <div class="arch-list">
-      <article class="arch reveal">
-        <!-- IMAGE 03: NVIDIA Rubin GPU close-up / official GPU architecture render. -->
-        <div class="ph-wrap ph"><img src="https://www.nvidia.com/content/nvidiaGDC/sg/en_SG/data-center/vera-rubin-nvl72/jcr%3Acontent/root/responsivegrid/nv_container_1969668944/nv_container/nv_teaser.coreimg.jpeg/1780236490861/rubin-gpu-1920-1080.jpeg" alt="NVIDIA Rubin GPU module" loading="lazy"></div>
-        <div><span class="eyebrow">Component 01</span><h3>NVIDIA Rubin GPU</h3><p>The Rubin GPU is the platform's primary accelerated compute engine. NVIDIA describes it as featuring a third-generation Transformer Engine with hardware-accelerated adaptive compression, designed to support demanding AI inference and training workloads.</p><ul><li>Accelerated AI computation</li><li>Third-generation Transformer Engine</li><li>Hardware-accelerated adaptive compression</li><li>High-bandwidth GPU memory architecture</li><li>Integration with sixth-generation NVLink</li></ul></div>
-      </article>
-      <article class="arch reveal">
-        <!-- IMAGE 04: Vera CPU product image / CPU rack image. -->
-        <div class="ph-wrap ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co_1848024134/nv_image.coreimg.jpeg/1792507735821/nvidia-vera-cpu-ari.jpeg" alt="NVIDIA Vera CPU rack" loading="lazy"></div>
-        <div><span class="eyebrow">Component 02</span><h3>NVIDIA Vera CPU</h3><p>Vera is designed for data-center workloads associated with agentic AI, including orchestration, code execution, tool use, data processing and reinforcement-learning workflows. NVIDIA identifies 88 custom Olympus CPU cores and NVLink-C2C connectivity in its platform announcement.</p><ul><li>CPU-side AI workflow execution</li><li>Data preparation and orchestration</li><li>NVLink-C2C coherent CPU-GPU connectivity</li><li>Designed for high-throughput data-center environments</li></ul></div>
-      </article>
-      <article class="arch reveal">
-        <!-- IMAGE 05: NVLink 6 switch tray / fabric diagram. -->
-        <div class="ph-wrap ph"><div class="symbol">▧</div><strong>IMAGE 05 — NVLINK 6 SWITCH TRAY</strong><small>Official NVLink 6 switch-tray image: use the rack hardware diagram in NVIDIA DGX Vera Rubin NVL72 documentation. See the official documentation link below.</small></div>
-        <div><span class="eyebrow">Component 03</span><h3>Sixth-Generation NVIDIA NVLink</h3><p>NVLink 6 provides the high-bandwidth scale-up fabric for supported Rubin GPU systems. It enables tightly coupled GPU communication within a rack-scale configuration, while NVLink Switch technology forms the switching layer of that fabric.</p><ul><li>GPU-to-GPU scale-up communication</li><li>NVLink Switch architecture</li><li>In-network compute capabilities described by NVIDIA</li><li>Designed for large multi-GPU workloads</li></ul></div>
-      </article>
-      <article class="arch reveal">
-        <!-- IMAGE 06: ConnectX-9 SuperNIC / InfiniBand or Spectrum-X switch image. -->
-        <div class="ph-wrap ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co_324817679/nv_image.coreimg.jpeg/1792507736400/nvidia-spectrum-6-spx-ethernet-ari.jpeg" alt="NVIDIA Spectrum-6 SPX Ethernet rack" loading="lazy"></div>
-        <div><span class="eyebrow">Component 04</span><h3>Scale-Out Networking</h3><p>Scale-out networking connects compute systems and racks into larger AI infrastructure environments. NVIDIA's Vera Rubin platform identifies ConnectX-9 SuperNICs and supports networking architectures based on Quantum-X800 InfiniBand and Spectrum-X Ethernet.</p><ul><li>ConnectX-9 SuperNIC connectivity</li><li>InfiniBand scale-out networking</li><li>Spectrum-X Ethernet networking</li><li>Rack-to-rack communication architecture</li></ul></div>
-      </article>
-      <article class="arch reveal">
-        <!-- IMAGE 07: BlueField-4 DPU or STX storage rack image. -->
-        <div class="ph-wrap ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co_1036718058/nv_image.coreimg.jpeg/1792507736090/nvidia-vera-bluefield-4-stx-ari.jpeg" alt="NVIDIA Vera BlueField-4 STX storage rack" loading="lazy"></div>
-        <div><span class="eyebrow">Component 05</span><h3>BlueField-4 DPU and AI-Native Storage</h3><p>BlueField DPUs provide programmable infrastructure processing. In NVIDIA's Vera Rubin ecosystem, BlueField-4 also appears in the Vera BlueField-4 STX rack-scale storage architecture, designed to support data-intensive AI workflows and storage services.</p><ul><li>Infrastructure data processing</li><li>Storage data-path acceleration</li><li>Security and infrastructure services</li><li>AI-native storage architecture options</li></ul></div>
-      </article>
-      <article class="arch reveal">
-        <!-- IMAGE 08: Spectrum-6 SPX Ethernet switch / photonics image. -->
-        <div class="ph-wrap ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co_324817679/nv_image.coreimg.jpeg/1792507736400/nvidia-spectrum-6-spx-ethernet-ari.jpeg" alt="NVIDIA Spectrum-6 SPX Ethernet system" loading="lazy"></div>
-        <div><span class="eyebrow">Component 06</span><h3>Spectrum-6 Ethernet Infrastructure</h3><p>Spectrum-6 SPX is part of NVIDIA's rack-scale networking ecosystem for AI factories. Ethernet switching and photonics technologies contribute to high-throughput, low-latency connectivity between racks and infrastructure domains.</p><ul><li>AI factory Ethernet fabric</li><li>Rack-to-rack connectivity</li><li>Spectrum-X Ethernet ecosystem</li><li>Scale-out network design</li></ul></div>
-      </article>
-      <article class="arch reveal">
-        <!-- IMAGE 09: Groq 3 LPX rack image. -->
-        <div class="ph-wrap ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co_1176706335/nv_image.coreimg.jpeg/1792507736021/nvidia-groq-3-lpx-ari.jpeg" alt="NVIDIA Groq 3 LPX inference rack" loading="lazy"></div>
-        <div><span class="eyebrow">Component 07 / Platform Extension</span><h3>NVIDIA Groq 3 LPX</h3><p>NVIDIA positions Groq 3 LPX as an inference accelerator for low-latency and long-context agentic workloads. It is a complementary system within the broader Vera Rubin platform ecosystem, not the Rubin GPU itself.</p><ul><li>Inference-focused accelerator architecture</li><li>Designed for low-latency workloads</li><li>Large-context inference use cases</li><li>Complementary to Rubin GPU systems</li></ul></div>
-      </article>
-    </div>
-  </div>
 </section>
 
-<section class="section soft" id="systems">
-  <div class="container">
-    <div class="intro">
-      <span class="eyebrow">03 / Rubin-Based Systems</span>
-      <h2>Explore NVIDIA Rubin System Configurations</h2>
-      <p>The Rubin ecosystem includes rack-scale systems and server-level platforms. These categories should remain clearly distinguished: an HGX platform is not the same as a complete OEM server, and a rack-scale system is not an individual GPU or baseboard.</p>
+<section class="section section-light" id="systems">
+    <div class="container">
+
+        <span class="eyebrow">03 / Rubin-Based Systems</span>
+        <h2 class="section-heading">Explore NVIDIA Rubin System Configurations</h2>
+
+        <p class="section-intro">
+            The Rubin ecosystem includes rack-scale systems and server-level platforms. These
+            categories should remain clearly distinguished: an HGX platform is not the same as a
+            complete OEM server, and a rack-scale system is not an individual GPU or baseboard.
+        </p>
+
+        <div class="platform-grid">
+
+            <article class="platform-card reveal">
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-9.webp"
+                             alt="NVIDIA Vera Rubin NVL72 rack"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="platform-info">
+                    <span class="eyebrow">Rack-Scale System</span>
+                    <h3>NVIDIA Vera Rubin NVL72</h3>
+                    <p>
+                        A rack-scale platform combining 72 NVIDIA Rubin GPUs and 36 NVIDIA Vera CPUs,
+                        together with ConnectX-9 SuperNICs, BlueField-4 DPUs and NVLink 6 switching.
+                        Scale-out networking can use Quantum-X800 InfiniBand or Spectrum-X Ethernet,
+                        depending on the architecture.
+                    </p>
+                    <div class="spec-list">
+                        <div class="spec-item"><strong>72</strong><span>Rubin GPUs</span></div>
+                        <div class="spec-item"><strong>36</strong><span>Vera CPUs</span></div>
+                        <div class="spec-item"><strong>NVLink 6</strong><span>Scale-up fabric</span></div>
+                        <div class="spec-item"><strong>Liquid</strong><span>Cooled rack</span></div>
+                    </div>
+                    <a href="https://www.nvidia.com/en-us/data-center/technologies/rubin/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Official platform details →</a>
+                </div>
+            </article>
+
+            <article class="platform-card reveal">
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-10.webp"
+                             alt="NVIDIA DGX Rubin NVL8 system"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="platform-info">
+                    <span class="eyebrow">AI System</span>
+                    <h3>NVIDIA DGX Rubin NVL8</h3>
+                    <p>
+                        A liquid-cooled AI system powered by eight NVIDIA Rubin GPUs and
+                        sixth-generation NVLink. NVIDIA positions this system for training, inference
+                        and post-training workloads. Refer to the relevant DGX documentation for the
+                        exact system configuration and supported deployment requirements.
+                    </p>
+                    <div class="spec-list">
+                        <div class="spec-item"><strong>8</strong><span>Rubin GPUs</span></div>
+                        <div class="spec-item"><strong>NVLink 6</strong><span>GPU interconnect</span></div>
+                        <div class="spec-item"><strong>Liquid</strong><span>Cooling</span></div>
+                        <div class="spec-item"><strong>AI / HPC</strong><span>Workload focus</span></div>
+                    </div>
+                    <a href="https://www.nvidia.com/en-us/data-center/technologies/rubin/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Official platform details →</a>
+                </div>
+            </article>
+
+            <article class="platform-card reveal">
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-11.webp"
+                             alt="NVIDIA HGX Rubin NVL8 platform"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="platform-info">
+                    <span class="eyebrow">GPU Platform / Baseboard</span>
+                    <h3>NVIDIA HGX Rubin NVL8</h3>
+                    <p>
+                        The HGX Rubin NVL8 integrates eight Rubin GPUs with sixth-generation NVLink.
+                        NVIDIA states it can be paired with Vera CPU or x86-based CPU baseboards,
+                        depending on the platform configuration. HGX is a GPU platform component,
+                        not a complete OEM server by itself.
+                    </p>
+                    <div class="spec-list">
+                        <div class="spec-item"><strong>8</strong><span>Rubin GPUs</span></div>
+                        <div class="spec-item"><strong>NVLink 6</strong><span>Interconnect</span></div>
+                        <div class="spec-item"><strong>Vera / x86</strong><span>CPU pairing</span></div>
+                        <div class="spec-item"><strong>HGX</strong><span>Platform category</span></div>
+                    </div>
+                    <a href="https://www.nvidia.com/en-us/data-center/hgx/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Official HGX information →</a>
+                </div>
+            </article>
+
+            <article class="platform-card reveal">
+                <div class="platform-image">
+                    <div class="image-placeholder">
+                        <img src="../../images/nvidia-rubin/nvidia-rubin-12.webp"
+                             alt="NVIDIA Vera CPU rack"
+                             width="600" height="320"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+                <div class="platform-info">
+                    <span class="eyebrow">Rack-Scale CPU System</span>
+                    <h3>NVIDIA Vera CPU Rack</h3>
+                    <p>
+                        A dedicated liquid-cooled CPU rack based on NVIDIA's MGX modular reference
+                        architecture. NVIDIA describes a configuration integrating 256 Vera CPUs,
+                        intended to provide CPU capacity for reinforcement learning, tool calls,
+                        evaluation, data processing and orchestration.
+                    </p>
+                    <div class="spec-list">
+                        <div class="spec-item"><strong>256</strong><span>Vera CPUs</span></div>
+                        <div class="spec-item"><strong>MGX</strong><span>Modular architecture</span></div>
+                        <div class="spec-item"><strong>Liquid</strong><span>Cooling</span></div>
+                        <div class="spec-item"><strong>Agentic AI</strong><span>Workload focus</span></div>
+                    </div>
+                    <a href="https://www.nvidia.com/en-us/data-center/vera-cpu/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Official Vera CPU details →</a>
+                </div>
+            </article>
+
+        </div>
+
     </div>
-    <div class="platforms">
-      <article class="platform reveal">
-        <!-- IMAGE 10: Full NVIDIA Vera Rubin NVL72 rack image. -->
-        <div class="ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co/nv_image.coreimg.jpeg/1792507735711/nvidia-vera-rubin-nl72-ari.jpeg" alt="NVIDIA Vera Rubin NVL72 rack" loading="lazy"></div>
-        <div class="platform-body"><span class="eyebrow">Rack-Scale System</span><h3>NVIDIA Vera Rubin NVL72</h3><p>A rack-scale platform combining 72 NVIDIA Rubin GPUs and 36 NVIDIA Vera CPUs, together with ConnectX-9 SuperNICs, BlueField-4 DPUs and NVLink 6 switching. Scale-out networking can use Quantum-X800 InfiniBand or Spectrum-X Ethernet, depending on the architecture.</p><div class="specs"><div class="spec"><strong>72</strong><span>Rubin GPUs</span></div><div class="spec"><strong>36</strong><span>Vera CPUs</span></div><div class="spec"><strong>NVLink 6</strong><span>Scale-up fabric</span></div><div class="spec"><strong>Liquid-cooled</strong><span>Rack architecture</span></div></div><a class="btn alt" href="https://www.nvidia.com/en-us/data-center/technologies/rubin/" target="_blank" rel="noopener">Official platform details ↗</a></div>
-      </article>
-      <article class="platform reveal">
-        <!-- IMAGE 11: DGX Rubin NVL8 system photograph. -->
-        <div class="ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container_copy/nv_container_copy_co/nv_teaser_copy_1006095922.coreimg.jpeg/1792507736611/nvidia-product-dgx-rubin-nvl8-ari-1920x1080.jpeg" alt="NVIDIA DGX Rubin NVL8 system" loading="lazy"></div>
-        <div class="platform-body"><span class="eyebrow">AI System</span><h3>NVIDIA DGX Rubin NVL8</h3><p>A liquid-cooled AI system powered by eight NVIDIA Rubin GPUs and sixth-generation NVLink. NVIDIA positions this system for training, inference and post-training workloads. Refer to the relevant DGX documentation for the exact system configuration and supported deployment requirements.</p><div class="specs"><div class="spec"><strong>8</strong><span>Rubin GPUs</span></div><div class="spec"><strong>NVLink 6</strong><span>GPU interconnect</span></div><div class="spec"><strong>Liquid</strong><span>Cooling</span></div><div class="spec"><strong>AI / HPC</strong><span>Workload focus</span></div></div><a class="btn alt" href="https://www.nvidia.com/en-us/data-center/technologies/rubin/" target="_blank" rel="noopener">Official platform details ↗</a></div>
-      </article>
-      <article class="platform reveal">
-        <!-- IMAGE 12: HGX Rubin NVL8 baseboard image. Label as baseboard, not complete server. -->
-        <div class="ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container_copy/nv_container_copy_co/nv_teaser_copy_10799_966544784.coreimg.jpeg/1792507736650/nvidia-product-hgx-rubin-nvl8-ari-1920x1080.jpeg" alt="NVIDIA HGX Rubin NVL8 platform" loading="lazy"></div>
-        <div class="platform-body"><span class="eyebrow">GPU Platform / Baseboard</span><h3>NVIDIA HGX Rubin NVL8</h3><p>The HGX Rubin NVL8 integrates eight Rubin GPUs with sixth-generation NVLink. NVIDIA states it can be paired with Vera CPU or x86-based CPU baseboards, depending on the platform configuration. HGX is a GPU platform component, not a complete OEM server by itself.</p><div class="specs"><div class="spec"><strong>8</strong><span>Rubin GPUs</span></div><div class="spec"><strong>NVLink 6</strong><span>Interconnect</span></div><div class="spec"><strong>Vera / x86</strong><span>CPU pairing options</span></div><div class="spec"><strong>HGX</strong><span>Platform category</span></div></div><a class="btn alt" href="https://www.nvidia.com/en-us/data-center/hgx/" target="_blank" rel="noopener">Official HGX information ↗</a></div>
-      </article>
-      <article class="platform reveal">
-        <!-- IMAGE 13: NVIDIA Vera CPU rack photograph. -->
-        <div class="ph"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container/nv_container_copy_co_1848024134/nv_image.coreimg.jpeg/1792507735821/nvidia-vera-cpu-ari.jpeg" alt="NVIDIA Vera CPU rack" loading="lazy"></div>
-        <div class="platform-body"><span class="eyebrow">Rack-Scale CPU System</span><h3>NVIDIA Vera CPU Rack</h3><p>A dedicated liquid-cooled CPU rack based on NVIDIA's MGX modular reference architecture. NVIDIA describes a configuration integrating 256 Vera CPUs, intended to provide CPU capacity for reinforcement learning, tool calls, evaluation, data processing and orchestration.</p><div class="specs"><div class="spec"><strong>256</strong><span>Vera CPUs per described rack</span></div><div class="spec"><strong>MGX</strong><span>Modular architecture</span></div><div class="spec"><strong>Liquid</strong><span>Cooling</span></div><div class="spec"><strong>Agentic AI</strong><span>Workload focus</span></div></div><a class="btn alt" href="https://www.nvidia.com/en-us/data-center/vera-cpu/" target="_blank" rel="noopener">Official Vera CPU details ↗</a></div>
-      </article>
-    </div>
-    <p class="note">Platform configurations above are manufacturer-described reference systems. They are not confirmation of CCSL inventory, supplier allocation, pricing, delivery dates or a specific OEM configuration.</p>
-  </div>
 </section>
 
 <section class="section" id="applications">
-  <div class="container">
-    <div class="intro"><span class="eyebrow">04 / Workload Applications</span><h2>Built for Advanced AI Workloads</h2><p>The platform is designed for workloads that require coordinated compute, memory movement, networking and data services. Actual performance depends on model, software, precision, configuration and deployment environment.</p></div>
-    <div class="stack-grid">
-      <article class="stack-card reveal"><div class="ph"><div class="symbol">▧</div><strong>IMAGE 14 — AI MODEL TRAINING</strong><small>AI training / GPU compute image</small></div><div class="body"><h3>Large-Scale Model Training</h3><p>Accelerated compute and scale-up communication for large models and distributed training workloads.</p></div></article>
-      <article class="stack-card reveal"><div class="ph"><div class="symbol">▧</div><strong>IMAGE 15 — AGENTIC AI WORKLOADS</strong><small>Agentic AI / inference visualization or real infrastructure</small></div><div class="body"><h3>Agentic AI & Reasoning</h3><p>Infrastructure for multi-step reasoning, tool use, long-context workflows and AI agents.</p></div></article>
-      <article class="stack-card reveal"><div class="ph"><div class="symbol">▧</div><strong>IMAGE 16 — AI INFERENCE</strong><small>AI inference data-center image</small></div><div class="body"><h3>High-Throughput Inference</h3><p>GPU and complementary inference architectures for production AI services and demanding inference workloads.</p></div></article>
-      <article class="stack-card reveal"><div class="ph"><div class="symbol">▧</div><strong>IMAGE 17 — SCIENTIFIC COMPUTING</strong><small>Scientific research / simulation image</small></div><div class="body"><h3>Scientific Computing</h3><p>Accelerated computing for simulation, AI-for-science and research workloads.</p></div></article>
-      <article class="stack-card reveal"><div class="ph"><div class="symbol">▧</div><strong>IMAGE 18 — GPU CLOUD INFRASTRUCTURE</strong><small>Enterprise GPU cloud rack image</small></div><div class="body"><h3>GPU Cloud Infrastructure</h3><p>Scalable infrastructure environments for cloud providers and accelerated computing services.</p></div></article>
-      <article class="stack-card reveal"><div class="ph"><div class="symbol">▧</div><strong>IMAGE 19 — AI FACTORY DEPLOYMENT</strong><small>Multi-rack data-center image</small></div><div class="body"><h3>AI Factory Environments</h3><p>Coordinated compute, networking, storage and operational infrastructure across multiple racks.</p></div></article>
+    <div class="container">
+
+        <span class="eyebrow">04 / Workload Applications</span>
+        <h2 class="section-heading">Built for Advanced AI Workloads</h2>
+
+        <p class="section-intro">
+            The platform is designed for workloads that require coordinated compute, memory
+            movement, networking and data services. Actual performance depends on model, software,
+            precision, configuration and deployment environment.
+        </p>
+
+        <div class="deployment-grid">
+
+            <div class="deployment-card reveal">
+                <h3>Large-Scale Model Training</h3>
+                <p>Accelerated compute and scale-up communication for large models and distributed training workloads.</p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>Agentic AI & Reasoning</h3>
+                <p>Infrastructure for multi-step reasoning, tool use, long-context workflows and AI agents.</p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>High-Throughput Inference</h3>
+                <p>GPU and complementary inference architectures for production AI services and demanding inference workloads.</p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>Scientific Computing</h3>
+                <p>Accelerated computing for simulation, AI-for-science and research workloads.</p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>GPU Cloud Infrastructure</h3>
+                <p>Scalable infrastructure environments for cloud providers and accelerated computing services.</p>
+            </div>
+
+            <div class="deployment-card reveal">
+                <h3>AI Factory Environments</h3>
+                <p>Coordinated compute, networking, storage and operational infrastructure across multiple racks.</p>
+            </div>
+
+        </div>
     </div>
-  </div>
 </section>
 
-<section class="section soft">
-  <div class="container">
-    <div class="band reveal">
-      <span class="eyebrow" style="color:#8ed4ff">Platform-Level Infrastructure</span>
-      <h2>From GPU Systems to Multi-Rack AI Infrastructure</h2>
-      <p>Vera Rubin is designed as a broader platform ecosystem. Depending on the project, an infrastructure design may combine GPU racks, CPU racks, inference accelerator systems, storage racks and high-speed network fabrics.</p>
-      <div class="metrics"><div class="metric"><strong>GPU</strong><span>Accelerated compute</span></div><div class="metric"><strong>CPU</strong><span>Orchestration & processing</span></div><div class="metric"><strong>Network</strong><span>Scale-up & scale-out</span></div><div class="metric"><strong>Storage</strong><span>Data infrastructure</span></div></div>
+<section class="section section-light">
+    <div class="container">
+
+        <div class="scale-banner reveal">
+
+            <span class="eyebrow" style="color:#a8d4fa;">Platform-Level Infrastructure</span>
+            <h2>From GPU Systems to Multi-Rack AI Infrastructure</h2>
+
+            <p>
+                Vera Rubin is designed as a broader platform ecosystem. Depending on the project,
+                an infrastructure design may combine GPU racks, CPU racks, inference accelerator
+                systems, storage racks and high-speed network fabrics.
+            </p>
+
+            <div class="scale-grid">
+                <div class="scale-number">
+                    <strong>GPU</strong>
+                    <span>Accelerated compute</span>
+                </div>
+                <div class="scale-number">
+                    <strong>CPU</strong>
+                    <span>Orchestration &amp; processing</span>
+                </div>
+                <div class="scale-number">
+                    <strong>Network</strong>
+                    <span>Scale-up &amp; scale-out</span>
+                </div>
+                <div class="scale-number">
+                    <strong>Storage</strong>
+                    <span>Data infrastructure</span>
+                </div>
+            </div>
+
+        </div>
+
     </div>
-  </div>
 </section>
 
 <section class="section">
-  <div class="container">
-    <div class="intro"><span class="eyebrow">05 / Infrastructure Planning</span><h2>Planning a Rubin-Based Deployment</h2><p>Rack-scale and multi-rack deployments require coordination between the selected system configuration and the data-center environment. Final requirements must be validated against the applicable OEM documentation.</p></div>
-    <div class="table-wrap"><table><thead><tr><th>Planning Area</th><th>Key Considerations</th></tr></thead><tbody>
-      <tr><td>Compute configuration</td><td>GPU system type, GPU count, CPU pairing, memory and intended workload.</td></tr>
-      <tr><td>Scale-up fabric</td><td>NVLink generation, switch architecture and supported system topology.</td></tr>
-      <tr><td>Scale-out networking</td><td>InfiniBand or Ethernet design, SuperNICs, switches, bandwidth and cabling.</td></tr>
-      <tr><td>Storage</td><td>Capacity, throughput, data services and storage network design.</td></tr>
-      <tr><td>Power</td><td>Electrical capacity, rack power distribution, redundancy and facility provisions.</td></tr>
-      <tr><td>Cooling</td><td>Liquid-cooling requirements, coolant distribution and facility-water compatibility.</td></tr>
-      <tr><td>Physical environment</td><td>Rack footprint, weight, access, floor loading and installation constraints.</td></tr>
-      <tr><td>Operations and security</td><td>Monitoring, management, security controls, serviceability and resiliency.</td></tr>
-    </tbody></table></div>
-  </div>
+    <div class="container">
+
+        <span class="eyebrow">05 / Infrastructure Planning</span>
+        <h2 class="section-heading">Planning a Rubin-Based Deployment</h2>
+
+        <p class="section-intro">
+            Rack-scale and multi-rack deployments require coordination between the selected system
+            configuration and the data-center environment. Final requirements must be validated
+            against the applicable OEM documentation.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Planning Area</th>
+                        <th>Key Considerations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Compute configuration</td>
+                        <td>GPU system type, GPU count, CPU pairing, memory and intended workload.</td>
+                    </tr>
+                    <tr>
+                        <td>Scale-up fabric</td>
+                        <td>NVLink generation, switch architecture and supported system topology.</td>
+                    </tr>
+                    <tr>
+                        <td>Scale-out networking</td>
+                        <td>InfiniBand or Ethernet design, SuperNICs, switches, bandwidth and cabling.</td>
+                    </tr>
+                    <tr>
+                        <td>Storage</td>
+                        <td>Capacity, throughput, data services and storage network design.</td>
+                    </tr>
+                    <tr>
+                        <td>Power</td>
+                        <td>Electrical capacity, rack power distribution, redundancy and facility provisions.</td>
+                    </tr>
+                    <tr>
+                        <td>Cooling</td>
+                        <td>Liquid-cooling requirements, coolant distribution and facility-water compatibility.</td>
+                    </tr>
+                    <tr>
+                        <td>Physical environment</td>
+                        <td>Rack footprint, weight, access, floor loading and installation constraints.</td>
+                    </tr>
+                    <tr>
+                        <td>Operations and security</td>
+                        <td>Monitoring, management, security controls, serviceability and resiliency.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
 </section>
 
-<section class="section soft" id="procurement">
-  <div class="container">
-    <div class="intro"><span class="eyebrow">06 / CCSL Procurement Process</span><h2>Coordinating Enterprise Infrastructure Requirements</h2><p>CCSL's role on this page is presented as enterprise infrastructure procurement and coordination. Any integration, commissioning, deployment or ongoing support must be separately confirmed and approved before being represented as a committed service.</p></div>
-    <div class="steps">
-      <article class="step reveal"><b>STEP 01</b><h3>Requirements Assessment</h3><p>Understand the workload, target Rubin system, compute scale, deployment location and delivery expectations.</p></article>
-      <article class="step reveal"><b>STEP 02</b><h3>Configuration Review</h3><p>Identify the appropriate manufacturer platform and review CPU, GPU, networking, storage, power and cooling dependencies.</p></article>
-      <article class="step reveal"><b>STEP 03</b><h3>Technical Documentation</h3><p>Review official datasheets, system documentation, compatibility details and applicable compliance requirements.</p></article>
-      <article class="step reveal"><b>STEP 04</b><h3>Commercial Confirmation</h3><p>Confirm configuration, sourcing route, commercial terms, lead time and availability with relevant suppliers.</p></article>
-      <article class="step reveal"><b>STEP 05</b><h3>Sourcing & Allocation</h3><p>Coordinate procurement and allocation subject to supplier confirmation and applicable commercial approvals.</p></article>
-      <article class="step reveal"><b>STEP 06</b><h3>Delivery Coordination</h3><p>Coordinate agreed delivery arrangements and any separately approved installation or support scope.</p></article>
+<section class="section section-light" id="procurement">
+    <div class="container">
+
+        <span class="eyebrow">06 / CCSL Procurement Process</span>
+        <h2 class="section-heading">Coordinating Enterprise Infrastructure Requirements</h2>
+
+        <p class="section-intro">
+            CCSL's role on this page is presented as enterprise infrastructure procurement and
+            coordination. Any integration, commissioning, deployment or ongoing support must be
+            separately confirmed and approved before being represented as a committed service.
+        </p>
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+                <div class="step">STEP 01</div>
+                <h3>Requirements Assessment</h3>
+                <p>Understand the workload, target Rubin system, compute scale, deployment location and delivery expectations.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 02</div>
+                <h3>Configuration Review</h3>
+                <p>Identify the appropriate manufacturer platform and review CPU, GPU, networking, storage, power and cooling dependencies.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 03</div>
+                <h3>Technical Documentation</h3>
+                <p>Review official datasheets, system documentation, compatibility details and applicable compliance requirements.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 04</div>
+                <h3>Commercial Confirmation</h3>
+                <p>Confirm configuration, sourcing route, commercial terms, lead time and availability with relevant suppliers.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 05</div>
+                <h3>Sourcing &amp; Allocation</h3>
+                <p>Coordinate procurement and allocation subject to supplier confirmation and applicable commercial approvals.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="step">STEP 06</div>
+                <h3>Delivery Coordination</h3>
+                <p>Coordinate agreed delivery arrangements and any separately approved installation or support scope.</p>
+            </div>
+
+        </div>
+
     </div>
-  </div>
 </section>
 
 <section class="section">
-  <div class="container">
-    <div class="intro"><span class="eyebrow">07 / Official Technical Resources</span><h2>NVIDIA Documentation & Platform References</h2><p>Use manufacturer documentation as the primary source for final technical specifications, supported configurations, platform diagrams and system requirements.</p></div>
-    <div class="docs">
-      <a class="doc" href="https://www.nvidia.com/en-us/data-center/technologies/rubin/" target="_blank" rel="noopener">NVIDIA Vera Rubin Platform Overview <span>↗</span></a>
-      <a class="doc" href="https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform" target="_blank" rel="noopener">NVIDIA Vera Rubin Platform Announcement <span>↗</span></a>
-      <a class="doc" href="https://www.nvidia.com/en-us/data-center/hgx/" target="_blank" rel="noopener">NVIDIA HGX Platform <span>↗</span></a>
-      <a class="doc" href="https://www.nvidia.com/en-us/data-center/vera-cpu/" target="_blank" rel="noopener">NVIDIA Vera CPU <span>↗</span></a>
-      <a class="doc" href="https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/" target="_blank" rel="noopener">NVIDIA Rubin GPU Architecture Deep Dive <span>↗</span></a>
-      <a class="doc" href="https://docs.nvidia.com/dgx/dgxvr-user-guide/hardware.html" target="_blank" rel="noopener">DGX Vera Rubin NVL72 Hardware & NVLink Switch Tray Guide <span>↗</span></a>
-      <a class="doc" href="https://www.nvidia.com/en-us/data-center/products/" target="_blank" rel="noopener">NVIDIA Data Center Products <span>↗</span></a>
+    <div class="container">
+
+        <span class="eyebrow">07 / Official Technical Resources</span>
+        <h2 class="section-heading">NVIDIA Documentation &amp; Platform References</h2>
+
+        <p class="section-intro">
+            Use manufacturer documentation as the primary source for final technical
+            specifications, supported configurations, platform diagrams and system requirements.
+        </p>
+
+        <div class="docs-grid">
+
+            <a class="doc-link" href="https://www.nvidia.com/en-us/data-center/technologies/rubin/" target="_blank" rel="noopener noreferrer">
+                NVIDIA Vera Rubin Platform Overview <span>↗</span>
+            </a>
+
+            <a class="doc-link" href="https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform" target="_blank" rel="noopener noreferrer">
+                NVIDIA Vera Rubin Platform Announcement <span>↗</span>
+            </a>
+
+            <a class="doc-link" href="https://www.nvidia.com/en-us/data-center/hgx/" target="_blank" rel="noopener noreferrer">
+                NVIDIA HGX Platform <span>↗</span>
+            </a>
+
+            <a class="doc-link" href="https://www.nvidia.com/en-us/data-center/vera-cpu/" target="_blank" rel="noopener noreferrer">
+                NVIDIA Vera CPU <span>↗</span>
+            </a>
+
+            <a class="doc-link" href="https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/" target="_blank" rel="noopener noreferrer">
+                NVIDIA Rubin GPU Architecture Deep Dive <span>↗</span>
+            </a>
+
+            <a class="doc-link" href="https://docs.nvidia.com/dgx/dgxvr-user-guide/hardware.html" target="_blank" rel="noopener noreferrer">
+                DGX Vera Rubin NVL72 Hardware &amp; NVLink Switch Tray Guide <span>↗</span>
+            </a>
+
+            <a class="doc-link" href="https://www.nvidia.com/en-us/data-center/products/" target="_blank" rel="noopener noreferrer">
+                NVIDIA Data Center Products <span>↗</span>
+            </a>
+
+        </div>
+
     </div>
-    <p class="note">Official NVIDIA product images are embedded from NVIDIA-hosted image assets. Keep image credits and confirm NVIDIA brand/media usage terms before public commercial use. Product names, architecture descriptions and numerical configurations should be rechecked against the latest manufacturer datasheets before publication or quotation.</p>
-  </div>
 </section>
 
-<section class="callout" id="contact">
-  <div class="container callout-grid">
-    <!-- IMAGE 20: Wide official Vera Rubin / AI factory image. -->
-    <div class="ph reveal"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container_copy/nv_container_copy_co/nv_teaser_copy_1079993627.coreimg.jpeg/1792507736589/nvidia-product-dgx-vera-rubin-nvl72-ari-1920x1080.jpeg" alt="NVIDIA Vera Rubin AI factory multi-rack infrastructure" loading="lazy"></div>
-    <div class="reveal"><span class="eyebrow">Discuss Your Requirements</span><h2>Evaluating NVIDIA Rubin Infrastructure?</h2><p>Share your target platform, workload, expected system scale and deployment requirements. CCSL can begin a procurement discussion and coordinate the review of relevant manufacturer configurations, subject to supplier confirmation.</p><a class="btn" href="/contact-us/">Submit a Procurement Inquiry →</a></div>
-  </div>
+<section class="cta" id="contact">
+    <div class="container cta-grid">
+
+        <div class="cta-image reveal">
+            <div class="image-placeholder">
+                <img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/data-center/technologies/rubin/_jcr_content/root/responsivegrid/nv_container_copy/nv_container_copy_co/nv_teaser_copy_1079993627.coreimg.jpeg/1792507736589/nvidia-product-dgx-vera-rubin-nvl72-ari-1920x1080.jpeg"
+                     alt="NVIDIA Vera Rubin AI factory multi-rack infrastructure"
+                     width="600" height="340"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+        </div>
+
+        <div class="reveal">
+            <span class="eyebrow">Discuss Your Requirements</span>
+            <h2>Evaluating NVIDIA Rubin Infrastructure?</h2>
+            <p>
+                Share your target platform, workload, expected system scale and deployment
+                requirements. CCSL can begin a procurement discussion and coordinate the review
+                of relevant manufacturer configurations, subject to supplier confirmation.
+            </p>
+            <a href="/contact-us/" class="btn">Submit a Procurement Inquiry →</a>
+        </div>
+
+    </div>
 </section>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footgrid">
-      <div><h3>CCSL.</h3><p>Central Computers Sub LLC</p><p>Enterprise AI Infrastructure & HPC Procurement</p><p>A Delaware Limited Liability Company | United States</p></div>
-      <div><h4>Solutions</h4><ul><li><a href="/solutions/">Enterprise AI Infrastructure</a></li><li><a href="/solutions/turnkey-gpu-clusters/">Turnkey GPU Clusters</a></li><li><a href="/solutions/gpu-servers/">GPU Servers</a></li><li><a href="/solutions/rack-scale-ai-infrastructure/">Rack-Scale AI Infrastructure</a></li><li><a href="/solutions/nvidia-rubin/">NVIDIA Rubin</a></li></ul></div>
-      <div><h4>Resources</h4><ul><li><a href="/resources/">Technical Documentation</a></li><li><a href="/systems/">Systems & Components</a></li><li><a href="/about-us/">About CCSL</a></li><li><a href="/contact-us/">Contact Us</a></li></ul></div>
-    </div>
-    <div class="footbottom"><span>© <span id="year"></span> Central Computers Sub LLC. All rights reserved.</span><span>Enterprise AI Infrastructure & HPC Procurement</span></div>
-  </div>
-</footer>
+<div id="site-footer"></div>
+
+<script src="../../js/navigation.js" defer></script>
+<script src="../../js/main.js" defer></script>
 
 <script>
-const toggle=document.getElementById('toggle');
-const links=document.getElementById('links');
-toggle.addEventListener('click',()=>{
-  const open=links.classList.toggle('open');
-  toggle.setAttribute('aria-expanded',String(open));
-  toggle.textContent=open?'×':'☰';
-});
-document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{
-  links.classList.remove('open');
-  toggle.setAttribute('aria-expanded','false');
-  toggle.textContent='☰';
-}));
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}
-  });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.getElementById('year').textContent=new Date().getFullYear();
+(function () {
+  'use strict';
+
+  // Reveal on scroll — optimized with rootMargin
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    // Fallback for very old browsers
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.classList.add('visible');
+    });
+  }
+})();
 </script>
+
 </body>
 </html>

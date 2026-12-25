@@ -14,6 +14,10 @@
           "Rack-Scale AI Infrastructure",
           "../pages/solutions/rack-scale-ai-infrastructure.html",
         ],
+        [
+          "NVIDIA Rubin",
+          "../pages/solutions/nvidia-rubin.html",
+        ],
       ],
     ],
     [
