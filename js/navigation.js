@@ -18,6 +18,10 @@
           "NVIDIA Rubin",
           "../pages/solutions/nvidia-rubin.html",
         ],
+        [
+          "NVIADIA Blackwell",
+          "../pages/solutions/nvidia-blackwell.html",
+        ],
       ],
     ],
     [
