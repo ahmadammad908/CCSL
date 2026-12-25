@@ -73,6 +73,45 @@ body,
 body *:not(i):not([class*="icon"]):not([class^="fa"]) {
   font-family: "Poppins", Arial, sans-serif !important;
 }
+
+/* ---------- Tabs: all three on one line ---------- */
+.nv-tabs,
+.nv-tabs-3 {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+.nv-tabs .nv-tab,
+.nv-tabs-3 .nv-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: center;
+}
+.nv-tabs .nv-tab-title,
+.nv-tabs-3 .nv-tab-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .nv-tabs,
+  .nv-tabs-3 { gap: 8px; }
+  .nv-tabs .nv-tab,
+  .nv-tabs-3 .nv-tab {
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 12px;
+  }
+  .nv-tabs .nv-tab-title,
+  .nv-tabs-3 .nv-tab-title {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -200,13 +239,25 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
             </p>
           </div>
 
-          <!-- Tabs (Only Blackwell & Hopper) -->
-          <div class="nv-tabs nv-tabs-2" role="tablist" aria-label="NVIDIA GPU Platform Families">
+          <!-- Tabs (Rubin, Blackwell & Hopper) -->
+          <div class="nv-tabs nv-tabs-3" role="tablist" aria-label="NVIDIA GPU Platform Families">
             <button
               class="nv-tab is-active"
-              id="nv-tab-blackwell"
+              id="nv-tab-rubin"
               role="tab"
               aria-selected="true"
+              aria-controls="nv-panel-rubin"
+              data-nv-tab="rubin"
+              type="button"
+            >
+              <span class="nv-tab-title">NVIDIA RUBIN</span>
+            </button>
+
+            <button
+              class="nv-tab"
+              id="nv-tab-blackwell"
+              role="tab"
+              aria-selected="false"
               aria-controls="nv-panel-blackwell"
               data-nv-tab="blackwell"
               type="button"
@@ -227,13 +278,52 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
             </button>
           </div>
 
-          <!-- Panel: Blackwell (Active by default) -->
+          <!-- Panel: Rubin (Active by default) -->
           <div
             class="nv-panel is-active"
+            id="nv-panel-rubin"
+            role="tabpanel"
+            aria-labelledby="nv-tab-rubin"
+            data-nv-panel="rubin"
+          >
+            <div class="nv-grid">
+              <div class="nv-media">
+                <img
+                  src="/images/nvidia-rubin/banner-1.jpeg"
+                  alt="NVIDIA Rubin GPU platform"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="nv-content">
+                <h3>NVIDIA RUBIN</h3>
+                <p class="nv-desc">
+                  Next-generation GPU platforms engineered for the most demanding AI
+                  infrastructure requirements. Rubin is designed to support advanced
+                  training, inference, and production workloads at scale.
+                  Multiple form factors available, from individual servers to
+                  rack-scale systems.
+                </p>
+                <div class="nv-label">AVAILABLE PLATFORMS</div>
+                <ul class="nv-chips">
+                  <li>VR200 NVL144</li>
+                  <li>VR200 NVL72</li>
+                  <li>HGX Rubin</li>
+                  <li>RTX PRO Rubin</li>
+                </ul>
+                <a class="btn" href="https://ccsl-tau.vercel.app/pages/solutions/nvidia-rubin.html">Explore NVIDIA Rubin</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: Blackwell -->
+          <div
+            class="nv-panel"
             id="nv-panel-blackwell"
             role="tabpanel"
             aria-labelledby="nv-tab-blackwell"
             data-nv-panel="blackwell"
+            hidden
           >
             <div class="nv-grid">
               <div class="nv-media">
@@ -259,7 +349,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                   <li>HGX B200</li>
                   <li>RTX PRO 6000</li>
                 </ul>
-                
+                <a class="btn" href="https://ccsl-tau.vercel.app/pages/solutions/nvidia-blackwell.html">Explore NVIDIA Blackwell</a>
               </div>
             </div>
           </div>
@@ -295,7 +385,7 @@ body *:not(i):not([class*="icon"]):not([class^="fa"]) {
                   <li>H200 NVL</li>
                   <li>L40S</li>
                 </ul>
-               
+                <a class="btn" href="https://ccsl-tau.vercel.app/pages/solutions/nvidia-hopper.html">Explore NVIDIA Hopper</a>
               </div>
             </div>
           </div>

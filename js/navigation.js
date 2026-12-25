@@ -22,6 +22,10 @@
           "NVIADIA Blackwell",
           "../pages/solutions/nvidia-blackwell.html",
         ],
+         [
+          "NVIDIA Hopper",
+          "../pages/solutions/nvidia-hopper.html",
+        ],
       ],
     ],
     [
