@@ -6,7 +6,7 @@
       [
         [
           "Enterprise AI Infrastructure.",
-          "../pages/solutions/enterprise -infrastructure.html",
+          "../pages/solutions/enterprise-infrastructure.html",
         ],
         ["Turnkey GPU Clusters", "pages/turnkey-gpu-clusters.html"],
         ["GPU Servers", "../pages/solutions/gpu-server.html"],
@@ -45,7 +45,7 @@
         ["Associated Server Components", "../pages/server-components.html"],
       ],
     ],
-    ["Company", [["Contact Us", "index.html#contact"]]],
+    ["Company", [["Contact Us", "index.html#contact"],["About Us", "index.html#quote"]]],
   ];
 
   var menu = NAV.map(function (g, i) {
