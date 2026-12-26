@@ -45,7 +45,7 @@
         ["Associated Server Components", "../pages/server-components.html"],
       ],
     ],
-    ["Company", [["Contact Us", "index.html#contact"],["About Us", "index.html#quote"]]],
+    ["Company", [["Contact Us", "index.html#quote"],["About Us", "index.html#about"]]],
   ];
 
   var menu = NAV.map(function (g, i) {
